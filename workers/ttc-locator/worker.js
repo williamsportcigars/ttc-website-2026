@@ -10,7 +10,8 @@ export default {
       return new Response(null, { status: 204, headers: cors });
     }
     if (p.endsWith("/api/stores")) return withCors(await handleStores(request, env, url), cors);
-    if (p.endsWith("/admin") || p === "" || p === "/") return html(ADMIN_HTML);
+    if (p.endsWith("/admin")) return html(ADMIN_HTML);
+    if (p === "" || p === "/") return Response.redirect("https://thetobaccocenter.com/#locator", 302);
     return new Response("Not found", { status: 404 });
   }
 };
