@@ -69,8 +69,26 @@ h1 em{color:var(--mint);font-style:italic}
 .controls{display:flex;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap;align-items:center}
 .sort-btn{padding:5px 12px;border:1px solid rgba(37,159,138,0.2);background:transparent;color:rgba(255,255,255,0.35);font-family:var(--font-sans);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all 0.2s}
 .sort-btn.active,.sort-btn:hover{border-color:var(--mint);color:var(--mint)}
+.view-btn{padding:5px 12px;border:1px solid rgba(37,159,138,0.2);background:transparent;color:rgba(255,255,255,0.35);font-family:var(--font-sans);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all 0.2s}
+.view-btn.active,.view-btn:hover{border-color:var(--mint);color:var(--mint)}
 .item-count{margin-left:auto;font-size:10px;color:rgba(255,255,255,0.2)}
 #purchase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+
+/* TEXT LIST VIEW (no images — faster loading) */
+#purchase-grid.text-list{display:block}
+.text-row{display:flex;flex-direction:column;gap:6px;padding:0.9rem 1rem;border-bottom:1px solid rgba(37,159,138,0.12);border-radius:6px;transition:background 0.2s}
+.text-row:hover{background:rgba(37,159,138,0.05)}
+.text-row.wishlisted{border-left:3px solid rgba(201,168,76,0.5)}
+.text-row-top{display:flex;align-items:baseline;gap:0.75rem;flex-wrap:wrap}
+.text-row-name{font-family:var(--font-display);font-weight:900;color:#fff;flex:1;min-width:120px}
+.text-row-date{font-size:11px;color:var(--mint);font-weight:600}
+.text-row-specs{font-size:10px;color:rgba(37,159,138,0.85);font-weight:600}
+.text-row-bottom{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.text-row-bottom .stars{gap:2px}
+.text-row-bottom .star{font-size:1.2rem}
+.text-row-bottom .rlabel{font-size:9px;min-height:0}
+.text-row-bottom .wish-btn{font-size:10px;padding:5px 10px;margin:0;flex:none;align-self:auto}
+.text-row .pnote-input{margin-top:2px}
 .pcard{background:var(--forest);border:1px solid rgba(37,159,138,0.12);border-radius:10px;padding:1rem;display:flex;flex-direction:column;gap:8px;transition:border-color 0.2s}
 .pcard:hover{border-color:rgba(37,159,138,0.3)}
 .pcard.wishlisted{border-color:rgba(201,168,76,0.35)}
@@ -195,6 +213,8 @@ h1 em{color:var(--mint);font-style:italic}
     <button class="sort-btn" id="sort-rating" onclick="setSort('rating')">By Rating</button>
     <button class="sort-btn" id="sort-name" onclick="setSort('name')">By Name</button>
     <button class="sort-btn" id="sort-wish" onclick="setSort('wish')">Wishlist</button>
+    <button class="view-btn active" id="view-cards" onclick="setView('cards')" style="margin-left:12px">Cards</button>
+    <button class="view-btn" id="view-list" onclick="setView('list')">List</button>
     <div class="item-count" id="item-count"></div>
   </div>
   <div id="purchase-grid"></div>
@@ -204,7 +224,16 @@ h1 em{color:var(--mint);font-style:italic}
 var API = 'https://ttc-customer.williamsportcigars.workers.dev';
 var SK = 'ttc_cust_v2';
 var purchases = [], phone = '', sortMode = 'date', points = null;
+var viewMode = localStorage.getItem('ttc_view_mode') || 'cards';
 var RLABELS = ['Tap to rate','Not for me','It was okay',"I'd smoke again",'Highly recommend','Buy a box!'];
+
+function setView(mode) {
+  viewMode = mode;
+  localStorage.setItem('ttc_view_mode', mode);
+  document.getElementById('view-cards').classList.toggle('active', mode === 'cards');
+  document.getElementById('view-list').classList.toggle('active', mode === 'list');
+  renderGrid();
+}
 
 function fmtPhone(el) {
   el.addEventListener('input', function(e) {
@@ -252,6 +281,8 @@ function loadPortal(data) {
   phone=data.phone||phone;
   purchases=data.purchases||[];
   points=typeof data.points==='number'?data.points:null;
+  document.getElementById('view-cards').classList.toggle('active', viewMode==='cards');
+  document.getElementById('view-list').classList.toggle('active', viewMode==='list');
   renderSummary();renderTop3();renderGrid();
 }
 
@@ -311,8 +342,35 @@ function renderGrid() {
   else if(sortMode==='name')sorted.sort(function(a,b){return a.name.localeCompare(b.name);});
   else if(sortMode==='wish')sorted=sorted.filter(function(p){return p.wishlist;});
   document.getElementById('item-count').textContent=sorted.length+' cigars';
-  if(!sorted.length){document.getElementById('purchase-grid').innerHTML='<div class="empty">'+(sortMode==='wish'?'No wishlist items yet.':'No purchases found.')+'</div>';return;}
-  document.getElementById('purchase-grid').innerHTML=sorted.map(function(p){
+  var grid=document.getElementById('purchase-grid');
+  grid.classList.toggle('text-list', viewMode==='list');
+  if(!sorted.length){grid.innerHTML='<div class="empty">'+(sortMode==='wish'?'No wishlist items yet.':'No purchases found.')+'</div>';return;}
+  if(viewMode==='list'){
+    grid.innerHTML=sorted.map(function(p){
+      var oi=purchases.indexOf(p);
+      var stars='';
+      for(var s=1;s<=5;s++)stars+='<span class="star '+(s<=(p.rating||0)?'lit':'')+'" onclick="setRating('+oi+','+s+')">&#9733;</span>';
+      var specs='';
+      if(p.wrapper)specs+='<b>W:</b> '+p.wrapper+' ';
+      if(p.binder)specs+='<b>B:</b> '+p.binder+' ';
+      if(p.filler)specs+='<b>F:</b> '+p.filler;
+      return '<div class="text-row'+(p.wishlist?' wishlisted':'')+'" id="card-'+oi+'">'+
+        '<div class="text-row-top">'+
+          '<div class="text-row-name">'+p.name+'</div>'+
+          '<div class="text-row-date">'+p.date+'</div>'+
+          (specs?'<div class="text-row-specs">'+specs+'</div>':'')+
+        '</div>'+
+        '<div class="text-row-bottom">'+
+          '<div class="stars">'+stars+'</div>'+
+          '<div class="rlabel">'+(p.rating>0?RLABELS[p.rating]:'Tap to rate')+'</div>'+
+          '<button class="wish-btn'+(p.wishlist?' active':'')+'" onclick="toggleWishlist('+oi+')">'+(p.wishlist?'&#9733; Requested':'+ Request Again')+'</button>'+
+        '</div>'+
+        '<textarea class="pnote-input" rows="1" placeholder="Your notes..." onblur="saveNote('+oi+')">'+(p.note||'')+'</textarea>'+
+      '</div>';
+    }).join('');
+    return;
+  }
+  grid.innerHTML=sorted.map(function(p){
     var oi=purchases.indexOf(p);
     var stars='';
     for(var s=1;s<=5;s++)stars+='<span class="star '+(s<=(p.rating||0)?'lit':'')+'" onclick="setRating('+oi+','+s+')">&#9733;</span>';

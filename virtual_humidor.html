@@ -73,11 +73,24 @@ body{font-family:var(--font-body);background:var(--warm-white);color:var(--text)
 .controls input[type=text]:focus{border-color:var(--mint)}
 select{background:white!important;color:black!important;border:2px solid var(--mint);padding:7px 14px;font-family:var(--font-sans);text-transform:uppercase;font-size:11px;font-weight:600;outline:none;cursor:pointer;border-radius:3px}
 select option{background:white;color:black}
-.result-count{margin-left:auto;font-family:var(--font-sans);font-size:10px;color:rgba(224,254,248,0.4);letter-spacing:0.1em;text-transform:uppercase}
+.view-toggle{display:flex;gap:4px;margin-left:auto}
+.view-btn{padding:7px 14px;border:1px solid rgba(37,159,138,0.4);background:transparent;color:rgba(224,254,248,0.5);font-family:var(--font-sans);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border-radius:3px;transition:all 0.2s}
+.view-btn.active,.view-btn:hover{border-color:var(--mint);color:var(--mint);background:rgba(37,159,138,0.1)}
+.result-count{font-family:var(--font-sans);font-size:10px;color:rgba(224,254,248,0.4);letter-spacing:0.1em;text-transform:uppercase}
 
 /* GRID */
 .inventory-section{padding:3rem 4rem;background:var(--cream)}
 #inventory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:1.5rem;max-width:1400px;margin:0 auto}
+
+/* TEXT LIST VIEW (no images — faster loading) */
+#inventory-grid.text-list{display:block;max-width:900px}
+.text-row{display:flex;align-items:center;gap:1rem;padding:0.7rem 0;border-bottom:1px solid var(--border)}
+.text-row:hover{background:rgba(37,159,138,0.06)}
+.text-row .strength-dot{flex-shrink:0}
+.text-row-name{font-family:var(--font-display);font-weight:700;color:var(--black);flex:1;min-width:0}
+.text-row-specs{font-family:var(--font-sans);font-size:9px;color:var(--teal);letter-spacing:0.05em;white-space:nowrap}
+.text-row-price{font-family:var(--font-sans);font-size:0.85rem;font-weight:600;color:var(--gold);white-space:nowrap;min-width:60px;text-align:right}
+@media(max-width:600px){.text-row{flex-wrap:wrap}.text-row-specs{width:100%;order:3}}
 
 /* CARD */
 .cigar-card{background:var(--warm-white);border:1px solid var(--border);padding:1.5rem;display:grid;grid-template-columns:90px 1fr;gap:1rem;align-items:start;position:relative;transition:box-shadow 0.2s,transform 0.2s}
@@ -222,6 +235,10 @@ select option{background:white;color:black}
     <option value="Full">Full</option>
     <option value="Flavored">Flavored</option>
   </select>
+  <div class="view-toggle">
+    <button class="view-btn active" id="view-cards" onclick="setView('cards')">Cards</button>
+    <button class="view-btn" id="view-list" onclick="setView('list')">List</button>
+  </div>
   <div class="result-count" id="result-count"></div>
 </div>
 
@@ -238,6 +255,7 @@ select option{background:white;color:black}
 
 <script>
 var fullInventory = [];
+var viewMode = localStorage.getItem('ttc_view_mode') || 'cards';
 
 var DOT = {
   'Mild':        'dot-mild',
@@ -260,12 +278,37 @@ async function loadInventory() {
   }
 }
 
+function setView(mode) {
+  viewMode = mode;
+  localStorage.setItem('ttc_view_mode', mode);
+  document.getElementById('view-cards').classList.toggle('active', mode === 'cards');
+  document.getElementById('view-list').classList.toggle('active', mode === 'list');
+  filterItems();
+}
+
 function renderInventory(items) {
   var grid = document.getElementById('inventory-grid');
   var cnt  = document.getElementById('result-count');
   if (cnt) cnt.textContent = items.length + ' cigars';
+  grid.classList.toggle('text-list', viewMode === 'list');
   if (!items.length) {
     grid.innerHTML = '<div class="status-msg">No cigars match your search.</div>';
+    return;
+  }
+  if (viewMode === 'list') {
+    grid.innerHTML = items.map(function(i) {
+      var d = i.details || {};
+      var strength = d.strength || 'Medium';
+      var dotClass = DOT[strength] || 'dot-medium';
+      var price = (typeof i.price === 'number' && i.price > 0) ? '$' + i.price.toFixed(2) : '';
+      var specs = [d.wrapper, d.vitola].filter(Boolean).join(' &middot; ');
+      return '<div class="text-row">' +
+        '<div class="strength-dot ' + dotClass + '"></div>' +
+        '<div class="text-row-name">' + i.name + '</div>' +
+        (specs ? '<div class="text-row-specs">' + specs + '</div>' : '') +
+        '<div class="text-row-price">' + price + '</div>' +
+      '</div>';
+    }).join('');
     return;
   }
   grid.innerHTML = items.map(function(i) {
@@ -320,6 +363,8 @@ function filterItems() {
   renderInventory(filtered);
 }
 
+document.getElementById('view-cards').classList.toggle('active', viewMode === 'cards');
+document.getElementById('view-list').classList.toggle('active', viewMode === 'list');
 loadInventory();
 </script>
 
