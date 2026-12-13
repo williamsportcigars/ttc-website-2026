@@ -1,0 +1,17 @@
+name = "ttc-flipboard"
+main = "worker.js"
+compatibility_date = "2026-07-01"
+workers_dev = false
+
+# Bound via a zone-level Worker Route (not an account-level custom domain):
+#   board.thetobaccocenter.com/* -> ttc-flipboard
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[kv_namespaces]]
+binding = "TTC_KV"
+id = "e68a8c440b39487ba55bdf9e7ef5310a"
+
+# Secrets (not stored here): CLOVER_MID, CLOVER_TOKEN — set with
+# `wrangler secret put CLOVER_MID` / `wrangler secret put CLOVER_TOKEN`
