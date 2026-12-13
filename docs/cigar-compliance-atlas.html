@@ -1,0 +1,743 @@
+<title>Cigar Compliance Atlas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #eef1ee;
+    --surface: #ffffff;
+    --surface-2: #e3e8e3;
+    --ink: #182420;
+    --ink-soft: #55645d;
+    --ink-faint: #7c8a83;
+    --border: #cfd7cf;
+    --accent: #2c5f57;
+    --accent-soft: #d9e6e2;
+    --brass: #8a6a30;
+    --good: #2f7d4f;
+    --good-soft: #dcefdf;
+    --warn: #a8631c;
+    --warn-soft: #f3e6d1;
+    --bad: #a83a2b;
+    --bad-soft: #f6dcd6;
+    --restricted: #3f5d7d;
+    --restricted-soft: #dde6ee;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121815;
+      --surface: #1a2119;
+      --surface-2: #222a22;
+      --ink: #e8ece8;
+      --ink-soft: #aab5ac;
+      --ink-faint: #7e8a82;
+      --border: #34403a;
+      --accent: #7bbcae;
+      --accent-soft: #1f3733;
+      --brass: #d2ac6b;
+      --good: #7bc797;
+      --good-soft: #1d3324;
+      --warn: #e0a35c;
+      --warn-soft: #3a2c16;
+      --bad: #e2897b;
+      --bad-soft: #3b1f1a;
+      --restricted: #93b5d6;
+      --restricted-soft: #1e2b3a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121815;
+    --surface: #1a2119;
+    --surface-2: #222a22;
+    --ink: #e8ece8;
+    --ink-soft: #aab5ac;
+    --ink-faint: #7e8a82;
+    --border: #34403a;
+    --accent: #7bbcae;
+    --accent-soft: #1f3733;
+    --brass: #d2ac6b;
+    --good: #7bc797;
+    --good-soft: #1d3324;
+    --warn: #e0a35c;
+    --warn-soft: #3a2c16;
+    --bad: #e2897b;
+    --bad-soft: #3b1f1a;
+    --restricted: #93b5d6;
+    --restricted-soft: #1e2b3a;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Public Sans", system-ui, sans-serif;
+    padding-inline: 16px;
+    padding-block: 20px 48px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; margin: 0; text-wrap: balance; }
+  code, .mono, .num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  a { color: var(--accent); }
+
+  header.page {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin-bottom: 6px;
+  }
+  header.page h1 { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.1rem); }
+  header.page .tagline { color: var(--ink-soft); font-size: 0.92rem; max-width: 46ch; }
+  header.page .updated { font-size: 0.78rem; color: var(--ink-faint); white-space: nowrap; }
+
+  .disclaimer {
+    background: var(--warn-soft);
+    border: 1px solid var(--warn);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 16px 0 22px;
+  }
+  .disclaimer strong.lead { color: var(--warn); font-family: "Fraunces", serif; font-size: 0.95rem; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .stat .n { font-family: "IBM Plex Mono"; font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
+  .stat .l { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin-top: 3px; }
+  .stat.legal .n { color: var(--good); }
+  .stat.restricted .n { color: var(--restricted); }
+  .stat.needs .n { color: var(--warn); }
+  .stat.banned .n { color: var(--bad); }
+
+  .controls {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--bg);
+    padding-block: 10px;
+    margin-bottom: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .controls input, .controls select, .controls button {
+    font: inherit;
+    font-size: 0.86rem;
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .controls input { flex: 1 1 180px; min-width: 140px; }
+  .controls select { flex: 0 0 auto; }
+  .controls button.ghost {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .controls button.ghost:hover { background: var(--accent-soft); }
+  .count-line { font-size: 0.78rem; color: var(--ink-faint); margin: 6px 2px 14px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 0.76rem; color: var(--ink-soft); margin: 2px 2px 16px; }
+  .legend .sw { display: inline-flex; align-items: center; gap: 5px; }
+  .legend .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+  ul.rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+
+  .row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .row-head {
+    display: grid;
+    grid-template-columns: 2.1rem 1fr auto auto auto 1.1rem;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .row-head:hover { background: var(--surface-2); }
+  .rank { font-family: "IBM Plex Mono"; color: var(--ink-faint); font-size: 0.8rem; text-align: right; }
+  .state-name { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
+  .state-name .sn { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.02rem; }
+  .home-tag {
+    font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.05em;
+    background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 1px 6px;
+    font-family: "Public Sans";
+  }
+  .tax-figure { font-family: "IBM Plex Mono"; color: var(--brass); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+
+  .pill {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .pill.legal { background: var(--good-soft); color: var(--good); }
+  .pill.restricted { background: var(--restricted-soft); color: var(--restricted); }
+  .pill.needs { background: var(--warn-soft); color: var(--warn); }
+  .pill.banned { background: var(--bad-soft); color: var(--bad); }
+
+  .score-wrap { display: flex; align-items: center; gap: 6px; }
+  .score-bar { width: 46px; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+  .score-bar > i { display: block; height: 100%; border-radius: 3px; }
+  .score-num { font-family: "IBM Plex Mono"; font-size: 0.82rem; font-weight: 600; width: 1.4em; text-align: right; }
+
+  .chev { transition: transform 0.15s ease; color: var(--ink-faint); justify-self: center; }
+  .row.open .chev { transform: rotate(90deg); }
+
+  .row-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.18s ease;
+  }
+  .row.open .row-body { grid-template-rows: 1fr; }
+  .row-body > div { overflow: hidden; }
+  .detail {
+    padding: 4px 14px 16px 3.6rem;
+    display: grid;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .field .k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 3px; }
+  .field .v { font-size: 0.87rem; line-height: 1.55; }
+  .field .v strong { color: var(--ink); }
+  .source-line { font-size: 0.78rem; color: var(--ink-faint); }
+  .source-line .mono { color: var(--ink-soft); }
+
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .row-head {
+      grid-template-columns: 1.6rem 1fr auto 1.1rem;
+      grid-template-areas: "rank name score chev" "tax tax pill pill";
+      row-gap: 6px;
+    }
+    .rank { grid-area: rank; }
+    .state-name { grid-area: name; }
+    .score-wrap { grid-area: score; }
+    .chev { grid-area: chev; }
+    .tax-figure { grid-area: tax; }
+    .pill { grid-area: pill; justify-self: end; }
+    .detail { padding-left: 14px; }
+  }
+
+  section.foot {
+    margin-top: 40px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+  }
+  section.foot h2 { font-size: 1.1rem; margin-bottom: 10px; }
+  section.foot ol, section.foot ul { padding-left: 1.2em; font-size: 0.86rem; line-height: 1.6; color: var(--ink-soft); }
+  section.foot li strong { color: var(--ink); }
+  details.methodology { margin-top: 18px; }
+  details.methodology summary {
+    cursor: pointer; font-family: "Fraunces", serif; font-weight: 600; font-size: 1.05rem; color: var(--ink);
+    padding: 4px 0;
+  }
+  details.methodology .m-body { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.6; padding-top: 8px; }
+  details.methodology .m-body p { margin: 0 0 10px; }
+
+  footer.final {
+    margin-top: 26px;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    text-align: center;
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="page">
+    <h1>Cigar Compliance Atlas</h1>
+    <div class="updated">Pulled 2026‑09‑19 → 2026‑09‑28 (4 passes)</div>
+  </header>
+  <div class="tagline">State‑by‑state cigar excise tax, remote‑seller licensing, and direct‑to‑consumer shipping legality for The Tobacco Center's CONUS expansion, ranked lowest to highest tax burden.</div>
+
+  <div class="disclaimer">
+    <strong class="lead">Compliance research draft — not legal advice.</strong>
+    This is a planning draft, not a legal opinion. Several figures below are marked <em>Needs Confirmation</em> because they could not be verified against a directly‑fetched primary source. Get sign‑off from a tobacco‑compliance attorney or compliance service before filing any state registration, tax account, or license application on the strength of this page.
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search state…" autocomplete="off" />
+    <select id="statusFilter">
+      <option value="all">All statuses</option>
+      <option value="legal">Legal</option>
+      <option value="restricted">Restricted</option>
+      <option value="needs">Needs confirmation</option>
+      <option value="banned">Banned</option>
+    </select>
+    <select id="sortBy">
+      <option value="tax">Sort: tax burden (low→high)</option>
+      <option value="score">Sort: efficacy score (high→low)</option>
+      <option value="name">Sort: state A→Z</option>
+    </select>
+    <button class="ghost" id="toggleAll" type="button">Expand all</button>
+  </div>
+
+  <div class="legend">
+    <span class="sw"><span class="dot" style="background:var(--good)"></span>Legal</span>
+    <span class="sw"><span class="dot" style="background:var(--restricted)"></span>Restricted</span>
+    <span class="sw"><span class="dot" style="background:var(--warn)"></span>Needs confirmation</span>
+    <span class="sw"><span class="dot" style="background:var(--bad)"></span>Banned</span>
+    <span class="sw">Score = 1–9 efficacy estimate (tax + licensing cost + legal certainty + rough market size)</span>
+  </div>
+
+  <div class="count-line" id="countLine"></div>
+
+  <ul class="rows" id="rows"></ul>
+
+  <section class="foot">
+    <h2>What's genuinely still open</h2>
+    <p style="font-size:0.86rem;color:var(--ink-soft);margin:0 0 12px;">Four research passes on 2026‑09‑28 worked through nearly every "Needs Confirmation" flag by finding each state's specific delivery‑sale/mail‑order statute — the same pattern that already resolved AZ, OR, GA, IN, VA, WI, MO, and NC. 15 states flip to Legal, Illinois' current regime and Connecticut's current law are confirmed permissive, and <strong>Iowa flipped the other way — confirmed banned.</strong> The standout: <strong>Massachusetts requires no state license at all</strong> for a no‑premises internet retailer shipping directly to individual MA residents. A fourth pass then resolved <strong>Oklahoma</strong> — its cigar rate was corrected from $120/1,000 to the actual $90/1,000 (the original figure was cross‑contaminated from Louisiana's rate), and its shipping‑ban's "cigarette" definition (paper‑wrapped, ≤3 lbs/1,000) categorically excludes cigars. A fifth pass dug into <strong>New Hampshire</strong> and made it more nuanced, not more resolved: its tax exemption for premium cigars is solid, but its retail‑licensing requirement runs on a different statutory "tobacco product" definition with no premium‑cigar carve‑out — so the license, and its Oct 2025 NH‑wholesaler‑only sourcing rule, likely still applies despite the $0 tax. <strong>Only New Hampshire remains genuinely unresolved:</strong></p>
+    <ol>
+      <li><strong>New Hampshire</strong> — the last state without a resolution path, and digging further made it more nuanced rather than less. The premium‑cigar tax exemption (RSA 78:1) is solid, but retail licensing (RSA 178:19‑a) cross‑references a different statute (RSA 175:1, LXIV‑d) with no premium‑cigar carve‑out — so the license, and the Oct 2025 rule requiring licensees to source only from NH‑licensed wholesalers, likely still applies. No NH equivalent of MD/TX/VA/IN/WI's "remote seller" license categories was found. Genuinely requires a direct call to NH DRA (603‑230‑4359) or NHLC.</li>
+      <li><strong>New York</strong> — the operative "cigarette" definition within §1399‑LL itself is still not pinned down, though the pattern found in Oklahoma (a narrow, paper‑wrapping‑and‑weight‑based "cigarette" definition that excludes cigars) may well repeat here.</li>
+      <li><strong>Minnesota</strong> — the claimed $0.65/cigar inflation‑adjusted cap remains uncorroborated after two dedicated searches; rely on the statutory $0.50 figure.</li>
+      <li><strong>Maryland</strong> — core legality is resolved favorably, but the Remote Tobacco Seller License's bond requirement and MD Workers' Comp mechanics for an out‑of‑state business are unconfirmed. Contact ATCC (443‑300‑6990).</li>
+      <li><strong>Connecticut, Tennessee, Delaware</strong> — current law is confirmed favorable in all three, but each carries a live, named pending bill (HB 7275, SB 2086, HB 215); monitor rather than re‑research.</li>
+      <li><strong>General sales tax (all states)</strong> — this page covers tobacco excise tax and delivery‑sale licensing only. Oklahoma was confirmed to exempt tobacco products from its general sales tax once excise tax is paid; whether the other 48 states follow the same pattern, or whether standard economic‑nexus sales‑tax registration (post‑<em>Wayfair</em>, typically ~$100k in sales) applies on top, hasn't been separately verified per state.</li>
+      <li><strong>Utah, South Dakota, Nebraska, Illinois, Colorado</strong> — each has a confirmed, scheduled 2027 rule change. Build a 2027 compliance‑calendar review into any state‑entry plan.</li>
+    </ol>
+
+    <details class="methodology">
+      <summary>Methodology &amp; limitations</summary>
+      <div class="m-body">
+        <p><strong>Research method.</strong> All 49 jurisdictions were researched via automated web search against primary government sources (state Departments of Revenue/Taxation, Comptrollers, ABC/tobacco‑enforcement agencies), cross‑checked across multiple queries per state. In several sessions, direct fetching of the underlying <code>.gov</code> pages was blocked by network policy, so those findings rely on search‑engine synthesis of primary sources rather than a full direct read. A compliance reviewer should open every cited source directly before relying on this page operationally.</p>
+        <p><strong>Aggregator errors caught and corrected:</strong> a claim that "Georgia bans internet tobacco sales" traced to law governing the country of Georgia, not the U.S. state, and was discarded; a Minnesota cap figure ($0.65) traced to what appears to be an Ohio source and remains unconfirmed after a second dedicated check; a North Carolina $400 permit‑fee claim could not be corroborated against the statutory $25 figure and was discarded in its favor; a West Virginia "51%" and "7%" rate claim were both superseded by the confirmed current 12% statute text; a Maryland "70% flat rate" claim was corrected to a three‑tier structure (30% general OTP / 15% premium cigars / 70% non‑premium cigars) once the actual bulletin was reviewed directly.</p>
+        <p><strong>Three research passes (all 2026‑09‑28):</strong> the first resolved the priority follow‑up list (Maryland, West Virginia, Kentucky's rate cut, Rhode Island, Arkansas, New Jersey's tax bill, Massachusetts's cap question, Kansas's licensing). A second and third pass then found each remaining state's specific delivery‑sale/mail‑order statute directly, resolving 17 of the last 20 "Needs Confirmation" flags (Florida, Alabama, Louisiana, Michigan, Minnesota, South Carolina, Kentucky, Tennessee, West Virginia, Mississippi, Wyoming, Delaware, New Jersey, Massachusetts, Maine, Illinois, and Connecticut's current law) — and flipped Iowa to confirmed Banned. Maryland's correction remains the single most consequential: it moved from the highest‑risk state in the project to one of the more favorable ones.</p>
+        <p><strong>The $10‑wholesale benchmark</strong> used to rank tax burden is a modeling convenience only — percentage, percentage‑with‑cap, and flat‑per‑cigar structures are normalized onto one axis by applying each state's formula to a hypothetical $10.00 wholesale‑price cigar. Recompute against each SKU's real invoice cost before pricing or remitting tax.</p>
+        <p><strong>Rates change often.</strong> Confirmed 2025–2026 changes include Maine (43%→75%), Illinois (36%→45%, further change in 2027), Ohio's inflation‑indexed cap ($0.65→$0.67), new remote‑seller laws in Nevada and Nebraska, a second SD license and a CO rate rise both effective 2027, Utah's DTC ban repeal effective 2027, and pending bills in DE, NJ, CT, TN, NY, and WV. Re‑pull this page shortly before any state‑by‑state launch.</p>
+        <p><strong>Efficacy scores</strong> are directional judgment calls, not a validated model — they weigh confirmed legality, licensing cost/complexity, tax burden, and rough population‑based market‑size potential for slow, zero‑paid‑advertising sales. They do not incorporate real sales data, competitor density, or logistics cost.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer class="final">Prepared for The Tobacco Center (Williamsport, PA). Produced by an AI research process — not reviewed by a licensed attorney. Not legal advice.</footer>
+</div>
+
+<script>
+(function(){
+  var DATA = [
+    {rank:1, state:"District of Columbia", home:false, tax:"$0.00", score:8, status:"legal",
+     basis:`Premium cigars (≥$2.00 retail/cigar) <strong>excluded entirely</strong> from DC's OTP tax base (D.C. Code §47‑2001, §47‑2401). Non‑premium cigars taxed at 64% of wholesale (TY2026, eff. 10/1/2025).`,
+     license:`DLCP Basic Business License, Cigarette Wholesale/Retail endorsement; $99/2‑yr or $198/4‑yr; out‑of‑state wholesalers expressly permitted (§47‑2404); no bond identified. Also OTR "remote seller" tax registration (Form FR‑500), quarterly FR‑1000Q.`,
+     statusText:`<strong>Legal</strong> for non‑flavored premium cigars; flavored cigars banned (reaches online/mail‑order).`,
+     source:`otr.cfo.dc.gov, dlcp.dc.gov, code.dccouncil.gov (2026‑09‑27)`},
+
+    {rank:2, state:"Florida", home:false, tax:"$0.00", score:9, status:"legal",
+     basis:`Fla. Stat. §210.25(11) <strong>explicitly excludes cigars</strong> from "tobacco products" — no excise tax on cigars at all.`,
+     license:`FL DBPR/ABT Cigar Wholesale Dealer/Distributor permit (distinct from OTP Form 6005); fee ~$25 unconfirmed for cigar‑only tier; $1,000 bond (Form ABT‑6032) required for OTP wholesalers — unclear if required for a zero‑tax cigar‑only dealer.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> FL's delivery‑sale/mail‑order statute (§210.095) defines "tobacco products" for its own purposes as only cigarettes, snuff, and other specific forms — cigars are outside its scope entirely, confirmed by direct statute text. No cigar‑specific ban exists.`,
+     source:`flsenate.gov (§210.095, §210.25, reviewed directly), myfloridalicense.com (2026‑09‑28)`},
+
+    {rank:3, state:"New Hampshire", home:false, tax:"$0.00", score:4, status:"needs",
+     basis:`"Premium cigars" (hand‑made, all‑natural leaf, hand‑wrapped, kept in a humidor, <strong>and weighing more than 3 lbs/1,000</strong> — RSA 78:1, full definition confirmed this pass) are <strong>excluded from "tobacco products" altogether</strong> for tax purposes — effectively 0%. Non‑premium/OTP taxed at 65.03% of wholesale.`,
+     license:`<strong>New wrinkle found this pass — the tax exemption and the licensing requirement run on two different, non‑matching definitions.</strong> Retail licensing (RSA 178:19‑a, NH Liquor Commission) requires a Retail Tobacco License, and licensees must purchase only from an NH‑licensed wholesaler (RSA 175:1, LXIV‑f, eff. Oct 8, 2025). But RSA 178's "tobacco products" definition is cross‑referenced from RSA 175:1, LXIV‑d — a separate statute from the tax chapter's RSA 78:1 — with <strong>no premium‑cigar carve‑out</strong>. So premium cigars likely still count as a "tobacco product" for licensing purposes even though they're tax‑exempt.`,
+     statusText:`<strong>Needs confirmation — the last state without a resolution path, and this pass made it more nuanced, not less.</strong> Unlike MD, TX, VA, IN, and WI, no NH equivalent of a "remote tobacco seller" license was found — either a genuine unaddressed gap, or a real practical barrier (a licensed NH retailer must source from the NH‑licensed wholesale chain, with no separate lane for an out‑of‑state seller shipping its own inventory). Requires a direct call to NH DRA (603‑230‑4359) or NHLC before relying on either a legal or banned conclusion.`,
+     source:`revenue.nh.gov, enforcement.liquor.nh.gov, gc.nh.gov/rsa (2026‑09‑28)`},
+
+    {rank:4, state:"Pennsylvania", home:true, tax:"$0.00", score:9, status:"legal",
+     basis:`PA's OTP statute covers other tobacco products "<strong>except cigars</strong>" — confirmed zero excise tax on cigars.`,
+     license:`Per PA DOR guidance, no PA tobacco license is needed to sell large/premium cigars.`,
+     statusText:`<strong>Legal</strong> — no PA‑specific DTC ban found; cigars are excluded from the federal PACT Act's registration/reporting regime.`,
+     source:`pa.gov (Dept. of Revenue) (2026‑09‑19)`},
+
+    {rank:5, state:"Texas", home:false, tax:"~$0.0075/cigar", score:9, status:"legal",
+     basis:`Weight‑tiered flat tax: <strong>$7.50 per 1,000 cigars</strong> for cigars >3 lbs/1,000; 1¢/10 cigars for lighter cigars. Tex. Tax Code Ch.155.`,
+     license:`"Remote Retail Seller" permit (Tax Code §155.041, since 4/1/2024), TX Comptroller, <strong>$180 fee</strong>.`,
+     statusText:`<strong>Legal</strong> — explicit, purpose‑built statutory pathway for out‑of‑state cigar/pipe‑tobacco retailers.`,
+     source:`comptroller.texas.gov (2026‑09‑19)`},
+
+    {rank:6, state:"Alabama", home:false, tax:"$0.0405/cigar", score:7, status:"legal",
+     basis:`Flat <strong>$40.50 per 1,000 cigars</strong> (4.05¢/cigar) for cigars >3 lbs/1,000. Ala. Code §40‑25‑2.`,
+     license:`Form TOB‑APP‑NR (non‑resident stamping permit), AL DOR; also a no‑fee AL ABC Board tobacco license per location. Bond unconfirmed for this tier.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> AL's delivery‑sale statute is scoped specifically to cigarettes and electronic/alternative nicotine products — cigars are not covered by its permit/verification requirements or any restriction found.`,
+     source:`revenue.alabama.gov, publichealthlawcenter.org (2026‑09‑28)`},
+
+    {rank:7, state:"Oklahoma", home:false, tax:"$0.09/cigar (corrected)", score:7, status:"legal",
+     basis:`<strong>Corrected this pass.</strong> Flat <strong>$90.00 per 1,000 cigars</strong> (9¢/cigar) for cigars >3 lbs/1,000, confirmed directly from 68 O.S. §402‑3 — the earlier $120/1,000 figure was wrong (it appears to have been Louisiana's rate, cross‑contaminated in). Tobacco products are also <strong>exempt from OK general sales tax</strong> once excise tax has been paid (68 O.S. §1355, eff. 1/1/2005) — no additional sales tax layer applies.`,
+     license:`OTC wholesaler/distributing‑agent license, <strong>$250/yr + $25,000 surety bond</strong>. No distinct remote‑seller category found.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> The "cigarette" definition OK's mail‑shipment ban (§317.9) cross‑references (37 O.S. §600.22) requires the product to be <strong>wrapped in paper</strong> and <strong>weigh no more than 3 lbs/1,000</strong> — a premium cigar (leaf‑wrapped, over that weight threshold by definition) fails both tests and is categorically outside the ban's scope.`,
+     source:`law.justia.com (68 O.S. §402‑3, §1355, §317.9, reviewed), oksenate.gov (2026‑09‑28)`},
+
+    {rank:8, state:"Arizona", home:false, tax:"$0.218/cigar", score:8, status:"legal",
+     basis:`Flat <strong>$0.218/cigar</strong> per the current AZ DOR FAQ (base statute reads $0.02/cigar — discrepancy needs confirmation).`,
+     license:`AZ Tobacco Distributor License (§42‑3201), <strong>$25/location, annual</strong>.`,
+     statusText:`<strong>Legal</strong> — A.R.S. §36‑798.06 <strong>explicitly excludes "pipe tobacco or cigars"</strong> from its delivery‑sales ban.`,
+     source:`azdor.gov, azag.gov (2026‑09‑19)`},
+
+    {rank:9, state:"North Carolina", home:false, tax:"$0.30/cigar (capped)", score:8, status:"legal",
+     basis:`12.8% of cost price, <strong>capped at 30¢/cigar</strong>, eff. 7/1/2022.`,
+     license:`OTP wholesale dealer license (Form B‑A‑2), NCDOR, <strong>$25 fee</strong>; bond required: 2x avg monthly liability, min $2,000/max $2,000,000.`,
+     statusText:`<strong>Legal</strong> — NC's stricter "delivery sale" statute explicitly does not apply to cigars.`,
+     source:`ncdor.gov, ncleg.gov (2026‑09‑27)`},
+
+    {rank:10, state:"Virginia", home:false, tax:"$0.30/cigar (capped)", score:8, status:"legal",
+     basis:`20% of manufacturer's price <strong>or 30¢/cigar, whichever is less</strong>.`,
+     license:`"Remote Retail Seller's License" (Form RS‑1), VA Tax, <strong>$600/3 years</strong>.`,
+     statusText:`<strong>Legal</strong> — expressly permits mail‑order cigar sales with RS‑1 license + age verification + adult‑signature delivery.`,
+     source:`tax.virginia.gov (2026‑09‑19)`},
+
+    {rank:11, state:"Montana", home:false, tax:"$0.35/cigar (capped)", score:6, status:"legal",
+     basis:`Lesser of 50% of wholesale <strong>or $0.35/cigar</strong> for "premium cigars" (SB 122, eff. 7/1/2023).`,
+     license:`"Importer" registration, MT DOR — <strong>no fee</strong>.`,
+     statusText:`<strong>Legal</strong> — implied by the no‑fee Importer category.`,
+     source:`revenue.mt.gov (2026‑09‑19)`},
+
+    {rank:12, state:"Arkansas", home:false, tax:"$0.50/cigar (capped)", score:2, status:"restricted",
+     basis:`Premium cigars: $0.50/cigar + 2% of invoice price, capped at $0.50/cigar total.`,
+     license:`Permits under the Tobacco Products Tax Act of 1977.`,
+     statusText:`<strong>Confirmed barred for a no‑presence remote seller.</strong> Regulation text requires AR physical presence AND purchase from an AR‑permitted wholesaler — a double bar. Non‑starter absent an AR storefront.`,
+     source:`law.cornell.edu (006.01.22 Ark. Code R. §002), dfa.arkansas.gov (2026‑09‑28)`},
+
+    {rank:13, state:"Connecticut", home:false, tax:"$0.50/cigar (capped)", score:5, status:"legal",
+     basis:`50% of wholesale, <strong>capped at $0.50/cigar</strong>, eff. 7/1/2011.`,
+     license:`Distributor's License, CT DRS, <strong>$100/yr</strong>.`,
+     statusText:`<strong>Legal today (confirmed), with a live pending‑bill risk.</strong> Current statute §12‑285c restricts shipment of only <em>cigarettes</em> — cigars are not regulated today, confirmed by direct text review. HB 7275 (still in committee, not enacted) would expand this to cigars with no premium exemption; monitor closely.`,
+     source:`law.justia.com (Conn. Gen. Stat. §12‑285c), cga.ct.gov (HB 7275) (2026‑09‑28)`},
+
+    {rank:14, state:"Idaho", home:false, tax:"$0.50/cigar (capped)", score:7, status:"legal",
+     basis:`40% of wholesale, <strong>capped at $0.50/cigar</strong>, eff. 7/1/2023.`,
+     license:`Idaho Tobacco Tax Permit ("delivery seller" category), Idaho State Tax Commission.`,
+     statusText:`<strong>Legal</strong> — Idaho Code §39‑5717 explicitly permits delivery sales with age‑21 warning + monthly reporting.`,
+     source:`tax.idaho.gov (2026‑09‑19)`},
+
+    {rank:15, state:"Iowa", home:false, tax:"$0.50/cigar (capped)", score:1, status:"banned",
+     basis:`50% of wholesale, <strong>capped at $0.50/cigar</strong>, Iowa Code §453A.43.`,
+     license:`Distributor's license, Iowa DOR, <strong>$50–100/yr + $1,000 bond</strong>.`,
+     statusText:`<strong>Resolved this pass — BANNED.</strong> Iowa Code Ch.453A prohibits delivery sales of cigarettes and tobacco products (which by definition includes cigars, little cigars, cheroots, stogies) to consumers. Only alternative nicotine/vapor products have a delivery‑sale permit pathway — traditional cigars do not.`,
+     source:`law.cornell.edu (Iowa Admin. Code r.701‑255.12), legis.iowa.gov (Iowa Code Ch.453A) (2026‑09‑28)`},
+
+    {rank:16, state:"Louisiana", home:false, tax:"$0.50/cigar (flat, temporary)", score:7, status:"legal",
+     basis:`For cigars invoiced ≥$2,500/1,000 (premium tier), a <strong>flat $0.50/cigar</strong> applies Jan 1, 2026–Dec 31, 2027.`,
+     license:`LA Wholesale/Tobacco Dealer Permit, LA ATC, <strong>$75/yr</strong>.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> LA statute explicitly states delivery sales are prohibited for cigarettes only and are permitted for other tobacco products including cigars, subject to age‑verification requirements before shipment.`,
+     source:`law.justia.com (LA R.S. Title 26), publichealthlawcenter.org (2026‑09‑28)`},
+
+    {rank:17, state:"Michigan", home:false, tax:"$0.50/cigar (capped)", score:7, status:"legal",
+     basis:`Cigars <strong>≥$1.5625/cigar wholesale</strong> taxed flat <strong>$0.50/cigar</strong>; below that, 32% of wholesale.`,
+     license:`Wholesaler/Unclassified Acquirer of Tobacco Products License, MI Treasury.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> MCL 205.431 (MI's remote‑sale statute) explicitly contemplates cigar catalog/mail/internet sales and requires the seller be licensed as an "unclassified acquirer" — the same license category already identified.`,
+     source:`legislature.mi.gov (MCL 205.431, reviewed) (2026‑09‑28)`},
+
+    {rank:18, state:"Minnesota", home:false, tax:"$0.50/cigar (capped)", score:7, status:"legal",
+     basis:`Lesser of 95% of wholesale <strong>or $0.50/premium cigar</strong>, Minn. Stat. §297F.05 — re‑confirmed. A separately‑claimed $0.65 inflation‑adjusted figure remains uncorroborated after two dedicated searches; treat as an aggregator artifact.`,
+     license:`Tobacco Products Distributor License (Form CT101), MN DOR, <strong>$75/2‑yr term</strong>.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> Minn. Stat. §325F.781 is a regulated delivery‑sale pathway (ID copy, signed age affirmation), not a ban, and explicitly requires out‑of‑state retailers to register with the Commissioner of Revenue before delivery sales — matching the CT101 license already identified.`,
+     source:`revisor.mn.gov (§325F.781), revenue.state.mn.us (2026‑09‑28)`},
+
+    {rank:19, state:"Nevada", home:false, tax:"$0.50/cigar (capped)", score:6, status:"legal",
+     basis:`30% floor $0.30 / cap $0.50 per cigar (AB232); new AB471 overlay taxes "actual cost" at 30% for remote sales — interaction unresolved.`,
+     license:`"Remote Retail Seller License" (Form EXC‑F041), eff. 1/1/2026; <strong>$650/yr + $1,000 bond</strong>.`,
+     statusText:`<strong>Legal</strong> via the new explicit Remote Retail Seller framework.`,
+     source:`tax.nv.gov (2026‑09‑19)`},
+
+    {rank:20, state:"New Mexico", home:false, tax:"$0.50/cigar (capped)", score:6, status:"legal",
+     basis:`25% of "product value," <strong>capped at $0.50/cigar</strong>.`,
+     license:`Retailer License, NM RLD–ABC Division; up to $750/location app, $400 renewal.`,
+     statusText:`<strong>Legal</strong>, with conditions — NM explicitly defines/regulates "delivery sale" with age verification.`,
+     source:`tax.newmexico.gov (2026‑09‑19)`},
+
+    {rank:21, state:"Rhode Island", home:false, tax:"$0.50/cigar (capped)", score:7, status:"legal",
+     basis:`80% of wholesale, <strong>capped at $0.50/cigar</strong>.`,
+     license:`Tobacco Products Distributor License (Form TOB‑APP), open to out‑of‑state applicants.`,
+     statusText:`<strong>Legal, with age‑verification conditions.</strong> §11‑9‑13.11's prohibition and $1,000 penalty are keyed specifically to sale/shipment to an individual under 21 — an age‑enforcement statute, not a blanket ban.`,
+     source:`law.justia.com (R.I. Gen. Laws §11‑9‑13.11, reviewed) (2026‑09‑28)`},
+
+    {rank:22, state:"South Carolina", home:false, tax:"$0.50/cigar (uncapped)", score:6, status:"legal",
+     basis:`5% of manufacturer's price — same as general OTP.`,
+     license:`Wholesaler/distributor license + retail tobacco license, SCDOR.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> SC's "face‑to‑face" language applies to in‑person retail; a separate, explicit provision governs remote sales: independent third‑party age verification + signature‑required delivery. No blanket mail‑order cigar ban found.`,
+     source:`legalclarity.org (cross‑checked), dor.sc.gov (2026‑09‑28)`},
+
+    {rank:23, state:"Wisconsin", home:false, tax:"$0.50/cigar (capped)", score:7, status:"legal",
+     basis:`71% of "actual cost," <strong>capped at $0.50/cigar</strong>.`,
+     license:`"Remote Retail Seller Permit" (Form CTV‑200), WI DOR.`,
+     statusText:`<strong>Legal</strong> — WI statute affirmatively defines and permits "remote retail sale" of cigars.`,
+     source:`docs.legis.wisconsin.gov (2026‑09‑19)`},
+
+    {rank:24, state:"Kentucky", home:false, tax:"$0.60/cigar (rate cut, confirmed)", score:8, status:"legal",
+     basis:`HB 757 signed into law: premium‑cigar rate cut from 15% to <strong>6% of wholesale price</strong>, effective July 1, 2026 (in force).`,
+     license:`Tobacco/Vapor Products Distributor License, KY DOR, <strong>$500/yr</strong>.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> KRS 438.328 (KY's shipping/delivery‑restriction statute) explicitly excludes premium cigars and pipe tobacco from its "tobacco products" definition — no state shipping restrictions apply to premium cigars at all.`,
+     source:`apps.legislature.ky.gov (KRS 438.328, HB 757), cigarrights.org (2026‑09‑28)`},
+
+    {rank:25, state:"Washington", home:false, tax:"$0.65/cigar (capped)", score:1, status:"banned",
+     basis:`95% of taxable sales price, <strong>capped at $0.65/cigar</strong>.`,
+     license:`Cigarette/Tobacco Products distributor endorsement — largely moot given the ban.`,
+     statusText:`<strong>Banned.</strong> RCW 70.155.140 makes it illegal to ship most tobacco products directly to individual WA consumers.`,
+     source:`dor.wa.gov, atg.wa.gov (2026‑09‑19)`},
+
+    {rank:26, state:"Tennessee", home:false, tax:"$0.66/cigar (uncapped)", score:6, status:"legal",
+     basis:`6.6% of wholesale cost price, no cigar‑specific carve‑out/cap.`,
+     license:`Tobacco Distributor License, <strong>$100/location</strong>; reciprocity condition with home state.`,
+     statusText:`<strong>Legal today (confirmed), with a live pending‑bill risk.</strong> Existing §67‑4‑1029 restricts DTC only for cigarettes. SB 2086 ("Tobacco Product Retail Licensing Act") would force all sales in‑person, banning cigar DTC — still pending, not enacted. Monitor closely.`,
+     source:`wapp.capitol.tn.gov (SB 2086 status), tn.gov (§67‑4‑1029) (2026‑09‑28)`},
+
+    {rank:27, state:"Ohio", home:false, tax:"$0.67/cigar (capped, inflation‑indexed)", score:7, status:"legal",
+     basis:`Lesser of 17% of wholesale <strong>or an inflation‑adjusted cap</strong> — $0.67/cigar effective 7/1/2026.`,
+     license:`OTP Distributor License ($1,000/yr) or the DTC‑specific "Seller of Tobacco/Vapor Products to Consumer" registration (R.C. 5743.62).`,
+     statusText:`<strong>Legal</strong> — OH's criminal shipping ban is scoped only to cigarettes/vapor/e‑smoking devices.`,
+     source:`tax.ohio.gov, codes.ohio.gov (2026‑09‑27)`},
+
+    {rank:28, state:"Indiana", home:false, tax:"$1.00/cigar (capped)", score:8, status:"legal",
+     basis:`30% of wholesale, <strong>capped at $1.00/cigar</strong>.`,
+     license:`"Remote Seller Distributor's License" (IC §6‑7‑2‑8.5) — <strong>$25 fee</strong> + <strong>$1,000 bond</strong>.`,
+     statusText:`<strong>Legal</strong> — explicitly an e‑commerce/remote‑seller licensing framework. Cleanest framework found in this project.`,
+     source:`law.justia.com (Indiana Code) (2026‑09‑19)`},
+
+    {rank:29, state:"Kansas", home:false, tax:"$1.00/cigar (uncapped)", score:6, status:"legal",
+     basis:`Confirmed 10% of wholesale sales price, K.S.A. 79‑3371 — genuinely uniform, no cigar carve‑out.`,
+     license:`Nonresident Tobacco Products Distributor's License (Form TB‑84), <strong>$25 fee</strong> + Form TB‑85 bond, <strong>min $1,000/location</strong>; agent‑for‑service required (TB‑144).`,
+     statusText:`<strong>Leans legal</strong> — KS's mail‑order statute (K.S.A. 79‑3333) is scoped to cigarettes/smokeless/RYO only, no cigar mention and no separate ban found.`,
+     source:`ksrevenue.gov (TB‑84/TB‑85), ksrevisor.gov (2026‑09‑28)`},
+
+    {rank:30, state:"Missouri", home:false, tax:"$1.00/cigar (uncapped)", score:8, status:"legal",
+     basis:`10% of manufacturer's invoice price — one of the lowest OTP burdens in the country.`,
+     license:`Tobacco Products License (Form 2175), MO DOR; bond = 3x avg monthly liability, min $500.`,
+     statusText:`<strong>Legal, with conditions</strong> — MO ATC's 2020 industry circular explicitly confirms DTC delivery is permitted.`,
+     source:`dor.mo.gov, atc.dps.mo.gov (2026‑09‑19)`},
+
+    {rank:31, state:"Oregon", home:false, tax:"$1.00/cigar (capped)", score:7, status:"legal",
+     basis:`65% of wholesale, <strong>capped at $1.00/cigar</strong> (Measure 108, eff. 1/1/2021). No inflation‑indexing confirmed for this cap.`,
+     license:`Distributor's License (ORS 323.712) — <strong>no license fee</strong>.`,
+     statusText:`<strong>Legal</strong> — Oregon's hard mail‑order ban (ORS 180.441) covers only cigarettes/vapes/smokeless, not cigars.`,
+     source:`oregon.gov, oregon.public.law (2026‑09‑27)`},
+
+    {rank:32, state:"West Virginia", home:false, tax:"$1.20/cigar (confirmed)", score:7, status:"legal",
+     basis:`Confirmed 12% of wholesale price (WV Code §11‑17‑3, current statute text, eff. since 2016) — the earlier‑reported 51%/7% figures were wrong.`,
+     license:`General WV Business Registration Certificate + tobacco products license/permit, WV State Tax Division.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> WV's delivery‑sales statute (Article 16‑9E) — which otherwise imposes PACT‑Act‑style labeling/signature/tax requirements on tobacco shipments — explicitly excludes cigars from its own "tobacco product" definition (§16‑9E‑2), so none of that article's compliance machinery applies to cigars.`,
+     source:`code.wvlegislature.gov (§11‑17‑3, §16‑9E‑1/2, reviewed) (2026‑09‑28)`},
+
+    {rank:33, state:"Mississippi", home:false, tax:"$1.50/cigar (uncapped)", score:6, status:"legal",
+     basis:`15% of manufacturer's list price — general OTP rate, no cigar carve‑out.`,
+     license:`General tobacco permit (Miss. Code §27‑69‑5/7), $100/yr; nonresident reciprocity provision.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> No MS statute banning cigar delivery sales was found despite dedicated search; general 21+ verification and a mail‑delivery affirmative‑defense provision apply, not a prohibition.`,
+     source:`law.justia.com (Miss. Code §97‑32‑5), dor.ms.gov (2026‑09‑28)`},
+
+    {rank:34, state:"Maryland", home:false, tax:"$1.50/cigar (major correction)", score:8, status:"legal",
+     basis:`Maryland's OTP Tax Bulletin (TT‑78) shows a three‑tier structure: general OTP 30%; <strong>premium cigars = 15%</strong>; non‑premium cigars 70%. SB 362 (2024) explicitly excluded premium cigars from its rate hike — the 15% rate is confirmed still in force. "Premium cigar" (Md. Bus. Reg. §16.5‑101) = hand‑rolled, whole‑leaf, no tips/filters.`,
+     license:`<strong>New finding — "Remote Tobacco Seller License"</strong> (ATCC Form 613‑1), for out‑of‑state sellers of premium cigars/pipe tobacco. <strong>$25 annual / $30 renewal.</strong> Requires only proof of an active home‑state license + MD Workers' Comp compliance. Bond: unconfirmed — verify with ATCC (443‑300‑6990).`,
+     statusText:`<strong>Legal — the single highest‑stakes open question in the first draft, now resolved favorably.</strong> §16.5‑217(b)(1) exempts premium cigars sold by a licensed retailer/tobacconist from MD's mail‑order ban, and the Remote Tobacco Seller License is the out‑of‑state‑accessible license built for exactly this.`,
+     source:`atcc.maryland.gov (Form 613‑1, bl_tt78.pdf), law.justia.com (Md. Bus. Reg. §16.5‑217) (2026‑09‑28)`},
+
+    {rank:35, state:"Nebraska", home:false, tax:"$2.00/cigar (uncapped)", score:6, status:"legal",
+     basis:`20% of purchase price, no per‑cigar cap.`,
+     license:`No special remote‑seller license required yet; new "Remote Retail Seller" license (LB212) takes effect Jan 1, 2027.`,
+     statusText:`<strong>Legal</strong> — NE's vape/ENDS mail‑order ban does not apply to cigars.`,
+     source:`revenue.nebraska.gov (2026‑09‑19)`},
+
+    {rank:36, state:"Wyoming", home:false, tax:"$2.00/cigar (uncapped)", score:6, status:"legal",
+     basis:`20% of wholesale purchase price, Wyo. Stat. §39‑18‑104; no per‑cigar cap confirmed enacted.`,
+     license:`Wholesaler License, WY DOR, <strong>$10/location</strong>.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> No enacted WY shipping ban was found despite two dedicated searches; WY regulates via age verification and federal PACT Act compliance, not prohibition.`,
+     source:`wyoleg.gov (SF0052 status inconclusive), publichealthlawcenter.org (2026‑09‑28)`},
+
+    {rank:37, state:"Georgia", home:false, tax:"$2.30/cigar (uncapped)", score:7, status:"legal",
+     basis:`23% of wholesale price for "other cigars."`,
+     license:`"Tobacco Wholesaler/Distributor (Out‑of‑State)" license, GA DOR, ~$20/yr renewal.`,
+     statusText:`<strong>Legal</strong> — O.C.G.A. §48‑11‑4.2 authorizes licensed‑dealer delivery with age‑verification conditions.`,
+     source:`dor.georgia.gov (2026‑09‑19)`},
+
+    {rank:38, state:"North Dakota", home:false, tax:"$2.80/cigar (uncapped)", score:5, status:"restricted",
+     basis:`28% of wholesale purchase price, no per‑cigar cap found.`,
+     license:`Distributor license, ND AG's Office — <strong>$25 fee + $1,000 bond</strong>.`,
+     statusText:`<strong>Restricted/legal‑with‑conditions</strong> — a PACT‑Act‑style conditional framework, not an outright ban, though whether cigars fall within its "tobacco product" definition is unconfirmed.`,
+     source:`tax.nd.gov, attorneygeneral.nd.gov (2026‑09‑27)`},
+
+    {rank:39, state:"Delaware", home:false, tax:"$3.00/cigar (confirmed stable)", score:7, status:"legal",
+     basis:`Flat 30% of wholesale purchase price. HB 215 (pending) would keep premium cigars at 30% while general OTP rises to 40% — final signature unconfirmed, but the premium‑cigar number is stable either way.`,
+     license:`DE Wholesaler License, current fee ~$200; would rise to $400 under HB215 if enacted.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> DE Title 30, Ch.53, Subch. VI ("Delivery Sales of Any Tobacco Product") explicitly covers cigars: ID‑matched address, signature required, card‑only payment, 21+ affirmation — a regulated pathway, not a ban.`,
+     source:`delcode.delaware.gov (Title 30 Ch.53 Subch. VI, reviewed), legis.delaware.gov (2026‑09‑28)`},
+
+    {rank:40, state:"New Jersey", home:false, tax:"$3.00/cigar (risk removed)", score:7, status:"legal",
+     basis:`30% of wholesale price; no per‑cigar cap. Rate‑hike bill S4820 confirmed dead (1/12/2026) — no longer a threat.`,
+     license:`Distributor/Wholesaler license, N.J.S.A. 54:40B, <strong>$350/yr</strong>.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> NJ's "tobacco product" definition explicitly includes cigars, and a new law (eff. 7/11/2026) requires an adult (21+) signature at residential delivery — a regulated framework, not a ban.`,
+     source:`aarausa.com, nj.gov/treasury/taxation (2026‑09‑28)`},
+
+    {rank:41, state:"South Dakota", home:false, tax:"$3.50/cigar (uncapped)", score:6, status:"legal",
+     basis:`35% of wholesale price, general OTP rate.`,
+     license:`Dedicated "Cigar Shipper License" (SDCL Ch.10‑50C), <strong>$100/yr</strong>.`,
+     statusText:`<strong>Legal</strong> since Jan 1, 2022, via explicit statutory carve‑out. A second license adds on 1/1/2027.`,
+     source:`dor.sd.gov (2026‑09‑19)`},
+
+    {rank:42, state:"Colorado", home:false, tax:"$3.60/cigar → $4.70 in 2027", score:6, status:"legal",
+     basis:`Premium cigars: 36% of MLP currently, rising to 47% eff. 7/1/2027.`,
+     license:`"Remote Retail Seller" category (HB23‑1015), CO Tobacco Products Tax License, <strong>~$10/yr</strong>.`,
+     statusText:`<strong>Legal</strong> — explicit 2024 carve‑out for cigars/pipe tobacco.`,
+     source:`tax.colorado.gov (2026‑09‑19)`},
+
+    {rank:43, state:"Massachusetts", home:false, tax:"$4.00/cigar (confirmed uncapped)", score:8, status:"legal",
+     basis:`40% of wholesale price, G.L. c.64C §7B — confirmed uncapped (TIR 08‑17 reviewed directly).`,
+     license:`<strong>No MA license required for pure DTC sales to individual residents</strong> — see status. A "Nonresident Cigar Distributor" license exists but is for shippers selling to MA retailers, not needed for consumer‑direct sales.`,
+     statusText:`<strong>Resolved this pass — Legal, and the most favorable licensing finding in the project.</strong> Mass. DOR's own guidance states directly: an internet cigar dealer with no MA physical presence that ships to an individual MA resident is <strong>not required to be licensed</strong> or to collect the excise — liability shifts to the consumer, who must self‑report. TTC may voluntarily collect/remit to simplify the customer experience, but is not legally required to.`,
+     source:`mass.gov (TIR 08‑17, cigar retailer/distributor guidance, reviewed directly) (2026‑09‑28)`},
+
+    {rank:44, state:"Vermont", home:false, tax:"$4.00/cigar (flat, tiered)", score:1, status:"banned",
+     basis:`Tiered: 92% (≤$2.17 wholesale); flat $2.00/cigar ($2.18–$9.99); flat $4.00/cigar (≥$10.00, our benchmark).`,
+     license:`Wholesale Cigarette and Tobacco Dealer License (Form CTT‑647).`,
+     statusText:`<strong>Banned.</strong> 7 V.S.A. §1010 prohibits mail/phone/internet sale of tobacco products directly to individual VT consumers.`,
+     source:`tax.vermont.gov, ago.vermont.gov (2026‑09‑19)`},
+
+    {rank:45, state:"Illinois", home:false, tax:"$4.50/cigar today → $0.75 cap in 2027", score:6, status:"legal",
+     basis:`Currently 45% of wholesale price (eff. 7/1/2025) — no carve‑out today. A $0.75/cigar cap plus a new remote‑seller category take effect Jan 1, 2027 (SB 3019).`,
+     license:`Current (pre‑2027) remote‑seller licensing requirements not found as a distinct category — general distributor rules likely apply.`,
+     statusText:`<strong>Resolved this pass — Legal (leans permitted) for the current regime.</strong> No cigar‑specific ban found; out‑of‑state orders are described as "technically legal if done correctly," with general age‑verification compliance required.`,
+     source:`rentalawareness.com (cross‑checked), tax.illinois.gov (2026‑09‑28)`},
+
+    {rank:46, state:"California", home:false, tax:"~$5.11/cigar (uncapped)", score:5, status:"restricted",
+     basis:`54.27% through 6/30/2026, <strong>51.08% effective 7/1/2026</strong> (current), no cigar‑specific cap.`,
+     license:`Cigarette &amp; Tobacco Products Distributor License + PACT Act registration; retail license fee rising to $450.`,
+     statusText:`<strong>Legal, but heavily restricted</strong> — flavored premium cigars (≥$12 wholesale, exempt in brick‑and‑mortar) may still be illegal to ship DTC under CA's flavor/delivery rules. Highest overall compliance complexity in this project.`,
+     source:`cdtfa.ca.gov (2026‑09‑19)`},
+
+    {rank:47, state:"Maine", home:false, tax:"$7.50/cigar (uncapped)", score:6, status:"legal",
+     basis:`75% of wholesale price, up from 43%, eff. January 5, 2026.`,
+     license:`Maine Revenue Services Tobacco Distributor License — "remote retail seller" within the taxable "distributor" definition.`,
+     statusText:`<strong>Resolved this pass — Legal.</strong> 22 M.R.S. §1555‑C explicitly exempts premium cigars from ME's general ban on tobacco delivery sales to consumers — conditioned only on the seller being a licensed ME tobacco retailer.`,
+     source:`legislature.maine.gov (22 M.R.S. §1555‑C, §1555‑F, reviewed) (2026‑09‑28)`},
+
+    {rank:48, state:"New York", home:false, tax:"$7.50/cigar (uncapped)", score:4, status:"restricted",
+     basis:`75% of wholesale price, no per‑cigar cap under current law. Pending bills would add a 50¢ cap — not enacted.`,
+     license:`Appointment as a Distributor of Tobacco Products (Form MT‑202), NY DTF.`,
+     statusText:`<strong>Restricted/needs confirmation</strong> — NY Public Health Law §1399‑LL bans common‑carrier shipment of "cigarettes"; Article 13‑F's definitions section treats "cigarette" and "cigar" as parallel, distinct items elsewhere in the same article (suggestive, not dispositive) that the narrower carrier ban doesn't reach cigars. Still the one open item in NY.`,
+     source:`law.justia.com (PBH §1399‑LL, §1399‑AA, reviewed) (2026‑09‑28)`},
+
+    {rank:49, state:"Utah", home:false, tax:"$8.60/cigar today → legal/capped 2027", score:1, status:"banned",
+     basis:`Currently <strong>86% of actual cost, no cap</strong> — the highest cigar excise rate in the country. Effective <strong>January 1, 2027</strong>, the rate stays 86% but becomes <strong>capped at $0.50/cigar for remote sales</strong> (2026 HB447 + SB210).`,
+     license:`Currently no functioning remote‑seller license (DTC is banned). Effective 1/1/2027: license from Utah State Tax Commission, <strong>$500–$1,500 surety bond</strong>, third‑party age verification, adult‑signature delivery, quarterly tax remittance.`,
+     statusText:`<strong>Banned today</strong> (Utah Code §76‑10‑105.1, criminal; §59‑14‑509, civil penalty up to $5,000/violation). Confirmed scheduled repeal effective January 1, 2027 (UCA §59‑14‑902, per Utah DHHS's own tobaccolaws.utah.gov) — "little cigars" remain excluded from the repeal, only standard/premium cigars and pipe tobacco get the new pathway.`,
+     source:`tobaccolaws.utah.gov, tax.utah.gov (2026‑09‑19)`}
+  ];
+
+  var STATUS_LABEL = { legal: "Legal", restricted: "Restricted", needs: "Needs confirmation", banned: "Banned" };
+  var SCORE_COLOR = function(s){
+    if (s >= 8) return "var(--good)";
+    if (s >= 6) return "var(--accent)";
+    if (s >= 4) return "var(--warn)";
+    return "var(--bad)";
+  };
+
+  var rowsEl = document.getElementById("rows");
+  var statsEl = document.getElementById("stats");
+  var countLineEl = document.getElementById("countLine");
+  var searchEl = document.getElementById("search");
+  var statusEl = document.getElementById("statusFilter");
+  var sortEl = document.getElementById("sortBy");
+  var toggleAllBtn = document.getElementById("toggleAll");
+  var allExpanded = false;
+
+  function renderStats(){
+    var counts = { legal:0, restricted:0, needs:0, banned:0 };
+    DATA.forEach(function(d){ counts[d.status]++; });
+    statsEl.innerHTML =
+      '<div class="stat legal"><div class="n">' + counts.legal + '</div><div class="l">Legal</div></div>' +
+      '<div class="stat restricted"><div class="n">' + counts.restricted + '</div><div class="l">Restricted</div></div>' +
+      '<div class="stat needs"><div class="n">' + counts.needs + '</div><div class="l">Needs confirmation</div></div>' +
+      '<div class="stat banned"><div class="n">' + counts.banned + '</div><div class="l">Banned</div></div>';
+  }
+
+  function taxSortKey(d){
+    // parse leading dollar figure for numeric sort; fall back to rank
+    var m = d.tax.match(/\$~?([\d.]+)/);
+    return m ? parseFloat(m[1]) : d.rank;
+  }
+
+  function render(){
+    var q = searchEl.value.trim().toLowerCase();
+    var statusWanted = statusEl.value;
+    var sortMode = sortEl.value;
+
+    var list = DATA.filter(function(d){
+      var matchesQ = !q || d.state.toLowerCase().indexOf(q) !== -1;
+      var matchesStatus = statusWanted === "all" || d.status === statusWanted;
+      return matchesQ && matchesStatus;
+    });
+
+    list.sort(function(a,b){
+      if (sortMode === "score") return b.score - a.score || a.rank - b.rank;
+      if (sortMode === "name") return a.state.localeCompare(b.state);
+      return taxSortKey(a) - taxSortKey(b);
+    });
+
+    countLineEl.textContent = "Showing " + list.length + " of " + DATA.length + " jurisdictions";
+
+    rowsEl.innerHTML = list.map(function(d){
+      return '' +
+      '<li class="row" data-rank="' + d.rank + '">' +
+        '<div class="row-head" role="button" tabindex="0">' +
+          '<span class="rank num">' + d.rank + '</span>' +
+          '<span class="state-name"><span class="sn">' + d.state + '</span>' + (d.home ? '<span class="home-tag">Home state</span>' : '') + '</span>' +
+          '<span class="tax-figure">' + d.tax + '</span>' +
+          '<span class="pill ' + d.status + '">' + STATUS_LABEL[d.status] + '</span>' +
+          '<span class="score-wrap"><span class="score-bar"><i style="width:' + (d.score/9*100) + '%;background:' + SCORE_COLOR(d.score) + '"></i></span><span class="score-num">' + d.score + '</span></span>' +
+          '<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '</div>' +
+        '<div class="row-body"><div><div class="detail">' +
+          '<div class="field"><div class="k">Cigar excise tax — rate &amp; basis</div><div class="v">' + d.basis + '</div></div>' +
+          '<div class="field"><div class="k">Remote seller license &amp; bond</div><div class="v">' + d.license + '</div></div>' +
+          '<div class="field"><div class="k">DTC shipping legal status</div><div class="v">' + d.statusText + '</div></div>' +
+          '<div class="source-line">Source: <span class="mono">' + d.source + '</span></div>' +
+        '</div></div>' +
+      '</li>';
+    }).join("");
+
+    Array.prototype.forEach.call(rowsEl.querySelectorAll(".row-head"), function(head){
+      head.addEventListener("click", function(){
+        head.parentElement.classList.toggle("open");
+      });
+      head.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); head.click(); }
+      });
+    });
+  }
+
+  searchEl.addEventListener("input", render);
+  statusEl.addEventListener("change", render);
+  sortEl.addEventListener("change", render);
+  toggleAllBtn.addEventListener("click", function(){
+    allExpanded = !allExpanded;
+    toggleAllBtn.textContent = allExpanded ? "Collapse all" : "Expand all";
+    Array.prototype.forEach.call(rowsEl.querySelectorAll(".row"), function(r){
+      r.classList.toggle("open", allExpanded);
+    });
+  });
+
+  renderStats();
+  render();
+})();
+</script>
