@@ -97,6 +97,17 @@ nav{display:flex;gap:8px;flex-wrap:wrap}
 .rs{color:#b3141c}.bs{color:#151515}
 .side .bs,.felt .bs{color:#ececec}.side .rs{color:#ff8a80}
 .felt .cpanel .bs{color:#151515}
+.cmp{margin-top:14px;border-top:2px solid #e2cf9f;padding-top:10px}
+.cmp h4{font:700 15px "Libre Baskerville",serif;margin:0 0 6px}
+.cmprow{display:grid;grid-template-columns:minmax(84px,1fr) auto repeat(3,52px);align-items:center;gap:8px;padding:6px;border-radius:8px}
+.cmprow.me{background:#f3e4c0}
+.cmprow .cl{font-weight:700;font-size:14px}.cmprow .cl em{display:block;font-style:normal;font-weight:400;font-size:12px;color:#6b5a40}
+.cmprow .cc{display:flex;gap:2px;align-items:center}
+.cmprow .card.mini{width:calc(var(--cw)*.36);min-width:26px}
+.cmprow .card.toss{opacity:.5;margin-left:1px}.cmprow .tos{display:flex;gap:2px;margin-left:6px}
+.cmprow .cn{text-align:center}.cmprow .cn b{display:block;font:700 16px "Libre Baskerville",serif}.cmprow .cn small{font-size:11px;color:#6b5a40}
+.cmpv{font-size:14px;margin:8px 4px 0;color:#3e2a14}
+@media(max-width:600px){.cmprow{grid-template-columns:1fr repeat(3,44px)}.cmprow .cc{grid-column:1/-1;order:-1}}
 .boardwrap{border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.45)}
 .boardwrap svg{display:block;width:100%;height:auto}
 .peg{transition:transform .75s cubic-bezier(.3,.7,.2,1)}
@@ -589,7 +600,7 @@ function sortH(a){return a.sort((x,y)=>x.r-y.r||x.s-y.s)}
 async function playHand(){
   const n=G.pl.length;
   await sweep();
-  G.phase='deal';G.deck=newDeck();G.crib=[];G.starter=null;G.pile=[];G.seq=[];G.count=0;G.seqNo=0;G.panel=null;G.handPeg=[0,0,0];G.pegDone=false;
+  G.phase='deal';G.deck=newDeck();G.crib=[];G.starter=null;G.pile=[];G.seq=[];G.count=0;G.seqNo=0;G.panel=null;G.handPeg=[0,0,0];G.pegDone=false;G.cmp=null;
   G.pl.forEach(P=>{P.hand=[];P.kept=[];P.rem=[];P.dealt=[]});
   log(`${who(G.dealer)} ${G.dealer?'deals':'deal'}`,'hd');
   G.prompt=G.dealer?`${G.pl[G.dealer].name} is dealing…`:'Dealing…';
@@ -617,7 +628,7 @@ async function playHand(){
    G.prompt='';render();flipFrom(m,'#fan0 .card');
    await Promise.all(T.map((c,i)=>pause(i*120).then(()=>{SFX.deal();return flyKey(src[i],'cr'+(base+i),{from:F(c),to:BK(),dur:450})})));
    const h=G.pl[0].hand;G.pl[0].hand=dealt0;
-   try{const o=evalDiscards(0,300),bv=Math.max(...o.map(x=>x.v)),mine=o.find(x=>x.T.every(c=>T.includes(c)));const lost=Math.max(0,bv-mine.v);G.rec.d.n++;if(lost<.05)G.rec.d.b++;G.rec.d.l+=lost}catch(e){}
+   try{const o=evalDiscards(0,300),bv=Math.max(...o.map(x=>x.v)),mine=o.find(x=>x.T.every(c=>T.includes(c)));const lost=Math.max(0,bv-mine.v);G.cmp={o,mine,best:o.reduce((a,b)=>b.v>a.v?b:a),lost};G.rec.d.n++;if(lost<.05)G.rec.d.b++;G.rec.d.l+=lost}catch(e){}
    G.pl[0].hand=h;}
   G.pl.forEach(P=>{P.kept=P.hand.slice();P.rem=P.hand.slice()});
   G.phase='cut';
@@ -754,8 +765,24 @@ function renderPanel(){
   el.innerHTML=`<h3><span class="dot" style="--pc:${G.pl[p].col}"></span>${poss(p)} ${kind}</h3>
   <div class="pcards">${cs.map(c=>cardHTML(c,'',`data-id="${c.id}"`)).join('')}<span class="plus"></span>${cardHTML(G.starter,'',`data-id="${G.starter.id}" title="Starter"`)}</div>
   <ul class="items">${res.items.map((it,i)=>`<li data-i="${i}"><span>${it.label}${it.sub?`<small>${it.sub}</small>`:''}</span><b>${it.pts}</b></li>`).join('')||'<li><span>No score<small>Zero points, the hand players call a nineteen</small></span><b>0</b></li>'}</ul>
+  ${p===0&&kind==='hand'&&G.cmp?cmpHTML():''}
   <div class="ptot"><span>Total ${res.t}</span>${S.auto?'':'<button type="button" class="btn" id="pgo">Continue</button>'}</div>`;
   if(!S.auto)setTimeout(()=>$('#pgo')?.focus({preventScroll:true}),0);
+}
+
+function cmpHTML(){
+  const {o,mine,best,lost}=G.cmp,st=G.starter,f1=x=>x.toFixed(1),sg=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(1);
+  o.forEach(x=>x.act=fast(x.keep,st,false));
+  const hind=o.reduce((a,b)=>b.act>a.act||(b.act===a.act&&b===mine)?b:a);
+  const row=(lab,tag,x)=>`<div class="cmprow${x===mine?' me':''}"><div class="cl">${lab}<em>${tag}</em></div><div class="cc">${x.keep.map(c=>cardHTML(c,'mini')).join('')}<span class="tos">${x.T.map(c=>cardHTML(c,'mini toss')).join('')}</span></div><div class="cn"><b>${f1(x.he)}</b><small>avg hand</small></div><div class="cn"><b>${sg(x.v-x.he)}</b><small>crib</small></div><div class="cn"><b>${x.act}</b><small>this cut</small></div></div>`;
+  let h=`<div class="cmp"><h4>Best hand comparison</h4>`+row('Your keep',mine===best?'best play ✓':`${f1(mine.v)} net`,mine);
+  if(best!==mine)h+=row('Best play',`${f1(best.v)} net`,best);
+  if(hind!==mine&&hind!==best)h+=row('Best for this cut','hindsight',hind);
+  const v=[];
+  v.push(mine===best||lost<.05?'You found the best discard.':`The best discard averaged <b>${f1(lost)}</b> more points (hand plus crib).`);
+  if(hind.act>mine.act)v.push(`With the ${nmH(st)} cut, the best keep would have scored <b>${hind.act}</b> to your ${mine.act}.`);
+  else v.push(`No keep would have scored more with the ${nmH(st)} cut.`);
+  return h+`<p class="cmpv">${v.join(' ')}</p></div>`;
 }
 
 /* ---------- board ---------- */
