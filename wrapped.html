@@ -283,14 +283,23 @@ async function login(){
   if (raw.length < 10) { err.textContent = 'Please enter a valid 10-digit phone number.'; return; }
   if (!last) { err.textContent = 'Please enter your last name.'; return; }
   var b = $('g-btn'); b.disabled = true; b.textContent = 'Unwrapping…';
+  var data;
   try {
     var res = await fetch(API + '/verify-login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone: raw, lastName: last})});
-    var data = await res.json();
-    if (data.valid) { try { sessionStorage.setItem(SK, JSON.stringify(data)); } catch(e){} start(data); }
-    else if (data.reason === 'not found') err.textContent = 'Number not found. Please visit us in store to register.';
-    else err.textContent = 'Last name does not match our records. Please try again.';
-  } catch(e) { err.textContent = 'Connection error. Please try again.'; }
-  finally { b.disabled = false; b.textContent = 'Unwrap My Year'; }
+    data = await res.json();
+  } catch(e) { err.textContent = 'Connection error. Please try again.'; b.disabled = false; b.textContent = 'Unwrap My Year'; return; }
+  b.disabled = false; b.textContent = 'Unwrap My Year';
+  if (data.valid) { try { sessionStorage.setItem(SK, JSON.stringify(data)); } catch(e){} safeStart(data); }
+  else if (data.reason === 'not found') err.textContent = 'Number not found. Please visit us in store to register.';
+  else err.textContent = 'Last name does not match our records. Please try again.';
+}
+function safeStart(data){
+  try { start(data); }
+  catch(e) {
+    $('story').classList.remove('on'); $('gate').classList.add('on');
+    $('g-err').textContent = "Sorry — we couldn't build your Wrapped. Please let us know in the shop.";
+    if (window.console) console.error('Wrapped build failed', e);
+  }
 }
 
 /* ================= stats ================= */
@@ -319,7 +328,12 @@ var PERSONA = {
 function parseDate(s){ var d = new Date(s); return isNaN(d) ? null : d; }
 
 function compute(data){
-  var all = (data.purchases || []).map(function(p){ return {p: p, d: parseDate(p.date)}; })
+  var all = (Array.isArray(data.purchases) ? data.purchases : []).filter(function(p){ return p && typeof p === 'object'; }).map(function(p){
+      var q = Object.assign({}, p);
+      ['name','date','orderId','image','wrapper','binder','filler','strength'].forEach(function(k){ q[k] = q[k] == null ? '' : String(q[k]); });
+      q.rating = Number(q.rating) || 0;
+      return {p: q, d: parseDate(q.date)};
+    })
     .filter(function(x){ return x.d && x.d.getFullYear() === YEAR; });
   var visitsMap = {};
   all.forEach(function(x){ var k = x.p.orderId || x.p.date; if (!visitsMap[k] || x.d < visitsMap[k]) visitsMap[k] = x.d; });
@@ -635,7 +649,7 @@ function tone(kind){
 /* ================= boot ================= */
 var saved = null;
 try { saved = JSON.parse(sessionStorage.getItem(SK) || 'null'); } catch(e){ saved = null; }
-if (saved && saved.valid !== false && Array.isArray(saved.purchases)) start(saved);
+if (saved && saved.valid !== false && Array.isArray(saved.purchases)) safeStart(saved);
 else $('gate').classList.add('on');
 })();
 </script>
