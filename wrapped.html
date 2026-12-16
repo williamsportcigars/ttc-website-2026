@@ -158,6 +158,23 @@ button{font-family:inherit}
 .pair b span{font-size:inherit;font-weight:inherit;letter-spacing:inherit}
 .pair.nm b{font-size:clamp(1.3rem,5.2vw,2rem);line-height:1.15;margin:.35rem 0}
 .pair.nm small{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.map{position:relative;width:100%;max-width:min(100%,85vh);margin-top:1rem;border-radius:18px;overflow:hidden;background:rgba(0,27,22,.45);box-shadow:inset 0 0 0 1px rgba(77,191,138,.25)}
+.map svg{display:block;width:100%;height:auto}
+.map .land{fill:#0b4a3e;stroke:#012a23;stroke-width:.5}
+.map .land.on{fill:var(--mint);transition:fill .8s}
+.map .pin{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:translateY(-14px) scale(.4)}
+.map.go .pin{animation:pinDrop .55s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--pd)}
+.map .ring{fill:none;stroke:var(--gold-light);stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center}
+.map.go .ring{animation:pinRing 2.4s ease-out infinite;animation-delay:var(--pd)}
+@keyframes pinDrop{to{opacity:1;transform:none}}
+@keyframes pinRing{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(2.6)}}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.stamps span{border:2px dashed var(--gold);color:var(--gold-light);border-radius:8px;padding:5px 10px;font-weight:700;font-size:13px;letter-spacing:.04em;opacity:0;transform:rotate(-6deg) scale(1.4)}
+.slide.on .stamps span{animation:stamp .35s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:var(--sd)}
+.stamps b{color:var(--warm-white);margin-left:6px}
+@keyframes stamp{to{opacity:1;transform:rotate(var(--rr)) scale(1)}}
+@media(min-width:900px){.stamps span{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.map .pin,.stamps span{opacity:1!important;transform:none!important;animation:none!important}.map .ring{display:none}}
 .pal.br .row{grid-template-columns:10.5em minmax(0,1fr) 3.2em}
 .pal .row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
@@ -369,6 +386,29 @@ function qtyOf(n){
   return m && +m[1] > 1 ? +m[1] : 1;
 }
 function stickName(n){ return /3rd rule.*\b(box|bundle)\b/i.test(n) ? 'The 3rd Rule' : n; }
+// where the tobacco comes from: [label, map name, pin x, pin y, strong regex, weak regex (only when no country is named)]
+var ORIGINS = [
+  ['Nicaragua','Nicaragua',257.6,210.9,/nicaragu|estel[ií]|jalapa|condega|ometepe|\bnic\b/i],
+  ['Dominican Republic','Dominican Rep.',298.6,192.9,/dominican|\bdr\b|rep[uú]blica dominicana/i],
+  ['Ecuador','Ecuador',274.8,255.5,/ecuador/i],
+  ['Honduras','Honduras',255.6,205.9,/hondur|jamastr[aá]n/i],
+  ['Mexico','Mexico',222.2,178,/mexic/i,/san andr|negro san/i],
+  ['Cameroon','Cameroon',512.2,227.8,/(?!)/,/cameroon/i],
+  ['Indonesia','Indonesia',744.5,250.6,/indonesia|\bjava\b/i,/sumatra/i],
+  ['USA','United States of America',250,136.7,/united states|\busa\b|\bu\.s\.a?\b|american/i,/connecticut|broadleaf|pennsylvania|tennessee|kentucky|burley|florida|\bpa\b/i],
+  ['Brazil','Brazil',337.5,293.6,/brazil|mata fina|arapiraca|bahia/i],
+  ['Costa Rica','Costa Rica',259.7,220.4,/costa rica/i],
+  ['Peru','Peru',283.7,278,/\bperu/i],
+  ['Colombia','Colombia',288.3,237.7,/colombia/i],
+  ['Panama','Panama',270.1,224.4,/panam/i],
+  ['Cuba','Cuba',275.3,184.4,/\bcuban?\b(?![\s-]*seed)/i],
+  ['Philippines','Philippines',797.5,202.8,/philippin/i]];
+function originsOf(field){
+  var v = String(field || ''), out = [];
+  ORIGINS.forEach(function(o, i){ if (o[4].test(v)) out.push(i); });
+  if (!out.length) ORIGINS.forEach(function(o, i){ if (o[5] && o[5].test(v)) out.push(i); });
+  return out;
+}
 function brandOf(n){ for (var i = 0; i < BRANDS.length; i++) if (BRANDS[i][0].test(n)) return BRANDS[i][1]; return null; }
 function parseDate(s){ var d = new Date(s); return isNaN(d) ? null : d; }
 
@@ -438,12 +478,20 @@ function compute(data){
   var hauls = {};
   sticks.forEach(function(x){ var k = x.p.orderId || x.p.date; if (!hauls[k]) hauls[k] = {d: x.d, n: 0, names: {}}; hauls[k].n++; hauls[k].names[x.p.name] = (hauls[k].names[x.p.name] || 0) + 1; });
   var haul = Object.keys(hauls).map(function(k){ return hauls[k]; }).sort(function(a,b){ return b.n - a.n || b.d - a.d; })[0] || null;
+  // tobacco passport: each cigar counts once for every country in its wrapper, binder or filler
+  var ctry = {}, mapped = {};
+  list.forEach(function(o){
+    var seen = {};
+    ['wrapper','binder','filler'].forEach(function(k){ originsOf(o.p[k]).forEach(function(i){ seen[i] = 1; }); });
+    Object.keys(seen).forEach(function(i){ ctry[i] = (ctry[i] || 0) + 1; mapped[o.name] = 1; });
+  });
+  var passport = Object.keys(ctry).map(function(i){ return {o: ORIGINS[i], n: ctry[i]}; }).sort(function(a,b){ return b.n - a.n; });
   var pts = typeof data.points === 'number' ? data.points : Number(data.points);
   var first = String(data.name || '').trim().split(/\s+/)[0] || 'Friend';
   first = first.charAt(0).toUpperCase() + first.slice(1);
   return {first: first, visits: visitDates.length, firstVisit: visitDates[0], months: months, busy: busy, wk: wk, fav: fav, streak: streak,
     sticks: sticks.length, list: list, top: top, wraps: wraps, tagged: tagged, strength: sN ? sSum / sN : null, persona: persona, rated: rated[0] || null, ratedCount: rated.length,
-    brands: brands, brN: brN, discoveries: discoveries, hasBefore: hasBefore, firstStick: byDate[0] || null, lastStick: byDate[byDate.length - 1] || null, haul: haul, points: isFinite(pts) && pts > 0 ? Math.round(pts) : 0};
+    brands: brands, brN: brN, discoveries: discoveries, hasBefore: hasBefore, firstStick: byDate[0] || null, lastStick: byDate[byDate.length - 1] || null, haul: haul, passport: passport, passportCigars: Object.keys(mapped).length, points: isFinite(pts) && pts > 0 ? Math.round(pts) : 0};
 }
 
 /* ================= markup helpers ================= */
@@ -544,6 +592,19 @@ function build(x){
       (pos != null ? '<div class="meter rise" style="--d:.4s"><p class="kicker" style="margin-bottom:.75rem">Strength — you run <b>' + sl + '</b></p><div class="track"><span class="dot" data-l="' + pos + '"></span></div><div class="lbls"><span>Mild</span><span>Medium</span><span>Full</span></div></div>' : '') +
       '</div>'});
   }
+  // tobacco passport map
+  if (x.passport.length) {
+    var pm = x.passport[0].n;
+    S.push({cls:'bg-forest', fx:'passport', html: leaves('d') +
+      '<div class="c"><p class="kicker rise mintc">Your tobacco passport</p><h2 class="title rise" style="--d:.1s">Your cigars took you to <em class="gold">' + x.passport.length + (x.passport.length === 1 ? ' country.' : ' countries.') + '</em></h2>' +
+      '<div class="map rise" style="--d:.3s"><svg viewBox="160 95 680 235" aria-hidden="true"><g class="lands"></g>' +
+      x.passport.map(function(c, i){ var r = 3 + 4 * Math.sqrt(c.n / pm), dl = (1 + i * .25) + 's';
+        return '<circle class="ring" cx="' + c.o[2] + '" cy="' + c.o[3] + '" r="' + r + '" style="--pd:' + dl + '"/>' +
+          '<g class="pin" style="--pd:' + dl + '"><path d="M' + c.o[2] + ',' + c.o[3] + 'l-4,-9a4.6,4.6 0 1 1 8,0z" fill="var(--gold)" stroke="#001b16" stroke-width=".8"/><circle cx="' + c.o[2] + '" cy="' + (c.o[3] - 11.2) + '" r="1.7" fill="#001b16"/></g>'; }).join('') +
+      '</svg></div>' +
+      '<div class="stamps">' + x.passport.map(function(c, i){ return '<span style="--sd:' + (1.2 + i * .2) + 's;--rr:' + ((i % 3) - 1) * 3 + 'deg">' + esc(c.o[0]) + '<b>' + fmt(c.n) + '</b></span>'; }).join('') + '</div>' +
+      '<p class="fine rise" style="--d:1.6s">One stamp per cigar for each country in its wrapper, binder or filler · ' + fmt(x.passportCigars) + ' cigars with tobacco details.</p></div>'});
+  }
   // 7 rhythm
   var wMax = Math.max.apply(null, x.wk.concat(1));
   S.push({cls:'bg-gold', fx:'week', html: leaves('c') +
@@ -630,8 +691,22 @@ function animate(el, s){
   if (s.fx === 'intro') { setTimeout(function(){ burst(W * .5, H * .35, 90); }, 300); }
   if (s.fx === 'burst') { setTimeout(function(){ burst(W * .5, H * .4, 90); }, 500); tone('hit'); }
   if (s.fx === 'months' || s.fx === 'week' || s.fx === 'palate') tone('blip');
+  if (s.fx === 'passport') drawWorld(el);
   if (s.fx === 'fanfare') { fanfare(); setTimeout(function(){ cannons(); }, 250); }
   if (s.fx === 'finale') { fanfare(true); cannons(); setTimeout(function(){ rain(150); }, 700); }
+}
+var WORLD = null;
+function drawWorld(el){
+  var mp = el.querySelector('.map'), g = el.querySelector('.lands');
+  if (!mp || !g) return;
+  mp.classList.remove('go'); void mp.offsetWidth;
+  var on = {}; (stats.passport || []).forEach(function(c){ on[c.o[1]] = 1; });
+  function paint(){
+    if (!g.firstChild && WORLD) g.innerHTML = WORLD.map(function(c){ return '<path class="land' + (on[c.n] ? ' on' : '') + '" d="' + c.d + '"/>'; }).join('');
+    mp.classList.add('go'); tone('blip');
+  }
+  if (WORLD) return paint();
+  fetch('/wrapped-world.json').then(function(r){ return r.json(); }).then(function(w){ WORLD = w; paint(); }).catch(function(){ mp.classList.add('go'); });
 }
 function countUp(el, to){
   if (reduce || !to) { el.textContent = fmt(to); return; }
