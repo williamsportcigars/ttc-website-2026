@@ -177,6 +177,9 @@ var qs = new URLSearchParams(location.search);
 var YEAR = parseInt(qs.get('year'), 10) || 2026;
 var DUR = Math.max(5, parseInt(qs.get('sec'), 10) || 12) * 1000;
 var REFRESH = 60 * 60 * 1000;      // re-pull the numbers hourly (between loops)
+// ?embed=1: played inside the lounge board (board.thetobaccocenter.com) - run one loop, then hand back
+var EMBED = qs.get('embed') === '1';
+function done(){ try { parent.postMessage({ type: 'ttc-lounge-wrapped-done' }, 'https://board.thetobaccocenter.com'); } catch (e) {} }
 var $ = function(id){ return document.getElementById(id); };
 var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 var fmt = function(n){ return Number(n || 0).toLocaleString('en-US'); };
@@ -515,6 +518,7 @@ function show(i){
 }
 function next(){
   if (cur < slides.length - 1) return show(cur + 1);
+  if (EMBED) { clearTimeout(timer); return done(); }
   // end of the loop: pick up fresh numbers once an hour, then start over
   if (Date.now() - loadedAt > REFRESH) {
     load().then(function(d){ render(d); show(0); }).catch(function(){ show(0); });
@@ -555,7 +559,7 @@ function load(){
 function boot(){
   load().catch(function(){ var s = localStorage.getItem(SAVE); if (s) return JSON.parse(s); throw new Error('offline'); })
     .then(function(d){ render(d); setTimeout(function(){ show(0); }, 200); })
-    .catch(function(){ $('msg').textContent = 'Waiting for the numbers… retrying shortly.'; setTimeout(boot, 60000); });
+    .catch(function(){ if (EMBED) return done(); $('msg').textContent = 'Waiting for the numbers… retrying shortly.'; setTimeout(boot, 60000); });
 }
 boot();
 
@@ -569,7 +573,7 @@ addEventListener('keydown', function(e){
 });
 addEventListener('mousemove', function(){ document.body.classList.add('cur'); clearTimeout(hideT); hideT = setTimeout(function(){ document.body.classList.remove('cur'); }, 2500); });
 // a TV left on for days: reload the page itself once a night to pick up site updates
-setTimeout(function(){ location.reload(); }, 20 * 60 * 60 * 1000);
+if (!EMBED) setTimeout(function(){ location.reload(); }, 20 * 60 * 60 * 1000);
 })();
 </script>
 </body>

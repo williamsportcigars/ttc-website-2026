@@ -19,3 +19,12 @@
 
 /favicon.ico
   Cache-Control: public, max-age=604800
+
+# the lounge Wrapped also plays inside the lounge board
+/lounge-wrapped
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self' https://board.thetobaccocenter.com
+
+/lounge-wrapped.html
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self' https://board.thetobaccocenter.com
