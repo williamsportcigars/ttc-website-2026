@@ -108,6 +108,15 @@ h1 em{color:var(--mint);font-style:italic}
 .pnote-input::placeholder{color:rgba(255,255,255,0.15)}
 .wish-btn{font-size:11px;padding:8px 14px;border:1px solid rgba(201,168,76,0.35);background:rgba(201,168,76,0.07);color:rgba(201,168,76,0.7);cursor:pointer;font-family:var(--font-sans);font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border-radius:5px;transition:all 0.2s;align-self:stretch;text-align:center;margin-top:4px}
 .wish-btn:hover,.wish-btn.active{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.15)}
+.wrapped-banner{display:block;position:relative;overflow:hidden;text-decoration:none;margin-bottom:1.5rem;padding:1.25rem 1.5rem;border-radius:10px;background:linear-gradient(120deg,var(--gold) 0%,var(--gold-light) 45%,var(--mint) 100%);color:var(--black);transition:transform .2s,box-shadow .2s;animation:wbGlow 2.6s ease-in-out infinite}
+.wrapped-banner:hover{transform:translateY(-2px)}
+.wrapped-banner::after{content:'';position:absolute;right:-30px;top:-40px;width:160px;height:200px;opacity:.25;background:var(--forest);-webkit-mask:radial-gradient(ellipse 48% 50% at 50% 50%,#000 98%,transparent);mask:radial-gradient(ellipse 48% 50% at 50% 50%,#000 98%,transparent);transform:rotate(-25deg)}
+.wb-k{display:block;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.wb-t{display:block;font-family:var(--font-display);font-weight:900;font-size:1.7rem;line-height:1.1;margin:4px 0}
+.wb-t em{font-style:italic;color:var(--forest)}
+.wb-s{display:block;font-size:13px;font-weight:600}
+@keyframes wbGlow{0%,100%{box-shadow:0 0 0 rgba(201,168,76,0)}50%{box-shadow:0 0 28px rgba(201,168,76,.45)}}
+@media(prefers-reduced-motion:reduce){.wrapped-banner{animation:none}}
 .empty{text-align:center;padding:4rem;color:rgba(255,255,255,0.2);font-style:italic;font-family:var(--font-display);grid-column:1/-1}
 @media(max-width:900px){#purchase-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.top3-grid{grid-template-columns:1fr}#purchase-grid{grid-template-columns:1fr}#portal-screen{padding:1rem}.summary{gap:1rem}.guide-grid{grid-template-columns:1fr}h1{font-size:2.2rem}}
@@ -195,6 +204,11 @@ h1 em{color:var(--mint);font-style:italic}
   <div class="cotm-banner" style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:8px;padding:0.9rem 1.25rem;margin-bottom:1.5rem;font-size:12.5px;color:rgba(255,255,255,0.75);line-height:1.6;">
     Love your regulars? Ask about the <a href="index.html#cotm" style="color:var(--gold);text-decoration:underline;">Cigar of the Month Club</a> — members get exclusive flights and 10% off.
   </div>
+  <a href="/wrapped.html" class="wrapped-banner">
+    <span class="wb-k">New · Members only</span>
+    <span class="wb-t">Your 2026 <em>Wrapped</em> is here.</span>
+    <span class="wb-s">Your visits, your top cigars, your palate — unwrapped. →</span>
+  </a>
   <div class="summary" id="summary"></div>
   <div class="top3-section" id="top3-section"></div>
   <div class="guide">
