@@ -45,7 +45,7 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
 .eyebrow { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mint); display: block; margin-bottom: 1rem; }
 .eyebrow.gold { color: var(--gold-light); }
 .eyebrow.dark-teal { color: var(--teal); }
-.leaf { position: absolute; pointer-events: none; }
+.leaf { position: absolute; pointer-events: none; height: auto; user-select: none; }
 
 .btn-primary { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; background: var(--mint); color: var(--black); padding: 14px 28px; border: none; cursor: pointer; text-decoration: none; display: inline-block; font-weight: 600; transition: background 0.2s; }
 .btn-primary:hover { background: var(--mint-pale); color: var(--forest); }
@@ -532,8 +532,8 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
   <div style="max-width:480px;width:100%;text-align:center;position:relative;">
 
     <!-- Monstera leaf decorations -->
-    <svg style="position:absolute;left:-15%;top:-20%;width:55%;opacity:0.07;pointer-events:none;" viewBox="0 0 500 640" fill="none"><path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#259f8a"/><path d="M250 30 L250 580" stroke="#259f8a" stroke-width="4"/><path d="M120 155 C165 200 210 210 250 192" stroke="#259f8a" stroke-width="2.5"/><path d="M75 275 C135 305 195 312 250 290" stroke="#259f8a" stroke-width="2.5"/><path d="M85 395 C145 415 205 418 250 398" stroke="#259f8a" stroke-width="2.5"/><ellipse cx="130" cy="185" rx="35" ry="17" fill="none" stroke="#259f8a" stroke-width="1.8"/><ellipse cx="85" cy="308" rx="30" ry="14" fill="none" stroke="#259f8a" stroke-width="1.8"/></svg>
-    <svg style="position:absolute;right:-15%;bottom:-20%;width:45%;opacity:0.06;pointer-events:none;" viewBox="0 0 400 520" fill="none"><path d="M200 25 C125 60 35 165 40 295 C45 425 140 510 245 495 C350 480 415 370 405 245 C395 120 285 25 200 25Z" fill="#259f8a"/><path d="M200 25 L200 495" stroke="#259f8a" stroke-width="3"/><path d="M95 145 C135 180 170 185 200 168" stroke="#259f8a" stroke-width="2"/><path d="M60 260 C112 282 158 286 200 265" stroke="#259f8a" stroke-width="2"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute;left:-15%;top:-20%;width:55%;opacity:0.07;pointer-events:none;">
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute;right:-15%;bottom:-20%;width:45%;opacity:0.06;pointer-events:none;">
 
     <!-- Logo -->
     <div style="width:90px;height:90px;margin:0 auto 2rem;border:1px solid rgba(37,159,138,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(37,159,138,0.05);">
@@ -628,29 +628,13 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
   <a href="/support.html" class="nav-highlight-teal">🤝 Support the Shop</a>
 </div>
 
-<!-- MONSTERA LEAF SVG — reused inline throughout -->
-<!-- Leaf A: tall classic monstera -->
-<svg id="leaf-a" style="display:none" viewBox="0 0 500 640" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#4dbf8a"/>
-  <path d="M250 30 L250 580" stroke="#4dbf8a" stroke-width="4"/>
-  <path d="M120 155 C165 200 210 210 250 192" stroke="#4dbf8a" stroke-width="2.5"/>
-  <path d="M75 275 C135 305 195 312 250 290" stroke="#4dbf8a" stroke-width="2.5"/>
-  <path d="M85 395 C145 415 205 418 250 398" stroke="#4dbf8a" stroke-width="2.5"/>
-  <path d="M380 155 C335 200 290 210 250 192" stroke="#4dbf8a" stroke-width="2.5"/>
-  <path d="M425 275 C365 305 305 312 250 290" stroke="#4dbf8a" stroke-width="2.5"/>
-  <path d="M415 395 C355 415 295 418 250 398" stroke="#4dbf8a" stroke-width="2.5"/>
-  <ellipse cx="130" cy="185" rx="35" ry="17" fill="none" stroke="#4dbf8a" stroke-width="1.8"/>
-  <ellipse cx="85" cy="308" rx="30" ry="14" fill="none" stroke="#4dbf8a" stroke-width="1.8"/>
-  <ellipse cx="370" cy="185" rx="35" ry="17" fill="none" stroke="#4dbf8a" stroke-width="1.8"/>
-  <ellipse cx="415" cy="308" rx="30" ry="14" fill="none" stroke="#4dbf8a" stroke-width="1.8"/>
-</svg>
 
 <!-- ════════ HOME ════════ -->
 <section class="page-section" id="home">
   <div class="hero">
     <a href="#thirdrule" class="announce-bar">The Third Rule Is Back In The Humidor →</a>
-    <svg class="leaf" style="right:-4%;top:3%;width:52%;opacity:0.06;" viewBox="0 0 500 640" fill="none"><path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#4dbf8a"/><path d="M250 30 L250 580" stroke="#4dbf8a" stroke-width="4"/><path d="M120 155 C165 200 210 210 250 192" stroke="#4dbf8a" stroke-width="2.5"/><path d="M75 275 C135 305 195 312 250 290" stroke="#4dbf8a" stroke-width="2.5"/><path d="M85 395 C145 415 205 418 250 398" stroke="#4dbf8a" stroke-width="2.5"/><path d="M380 155 C335 200 290 210 250 192" stroke="#4dbf8a" stroke-width="2.5"/><path d="M425 275 C365 305 305 312 250 290" stroke="#4dbf8a" stroke-width="2.5"/><ellipse cx="130" cy="185" rx="35" ry="17" fill="none" stroke="#4dbf8a" stroke-width="1.8"/><ellipse cx="85" cy="308" rx="30" ry="14" fill="none" stroke="#4dbf8a" stroke-width="1.8"/><ellipse cx="370" cy="185" rx="35" ry="17" fill="none" stroke="#4dbf8a" stroke-width="1.8"/></svg>
-    <svg class="leaf" style="left:-6%;bottom:-8%;width:38%;opacity:0.045;" viewBox="0 0 400 520" fill="none"><path d="M200 25 C125 60 35 165 40 295 C45 425 140 510 245 495 C350 480 415 370 405 245 C395 120 285 25 200 25Z" fill="#4dbf8a"/><path d="M200 25 L200 495" stroke="#4dbf8a" stroke-width="3"/><path d="M95 145 C135 180 170 185 200 168" stroke="#4dbf8a" stroke-width="2"/><path d="M60 260 C112 282 158 286 200 265" stroke="#4dbf8a" stroke-width="2"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-4%;top:3%;width:52%;opacity:0.06;">
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:-6%;bottom:-8%;width:38%;opacity:0.045;">
     <div class="hero-rule"></div>
     <h1>Williamsport's Premier <em>Cigar Lounge.</em></h1>
     <p class="hero-sub">Premium boutique cigars. A lounge worth settling into. Every stick in our humidor was chosen because it earns its place — rare, curated, and worth every dollar.</p>
@@ -667,14 +651,14 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
   </div>
 
   <div class="value-strip">
-    <svg class="leaf" style="right:-1%;bottom:-15%;width:28%;opacity:0.07;" viewBox="0 0 400 520" fill="none"><path d="M200 25 C125 60 35 165 40 295 C45 425 140 510 245 495 C350 480 415 370 405 245 C395 120 285 25 200 25Z" fill="#4dbf8a"/><path d="M200 25 L200 495" stroke="#4dbf8a" stroke-width="3"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-1%;bottom:-15%;width:28%;opacity:0.07;">
     <div class="value-item"><h3>Boutique Only.</h3><p>We don't carry filler brands. Every stick in our humidor was chosen because it earns its place — rare, curated, and worth every dollar.</p></div>
     <div class="value-item"><h3>Concierge Service.</h3><p>Walk in not knowing what you want. Walk out with exactly the right cigar. We'll take you through the humidor personally — no rush, no pressure.</p></div>
     <div class="value-item"><h3>Stay a While.</h3><p>Two big screens. Comfortable seating. Home of the PA Pipe Club, Billtown Chapter. Watch us on <a href="https://www.youtube.com/@TheTobaccocenter/" style="color:var(--mint-pale);text-decoration:underline;">YouTube</a> before you even walk in.</p></div>
   </div>
 
   <div class="tr-home">
-    <svg class="leaf" style="left:-4%;top:0;width:35%;opacity:0.07;" viewBox="0 0 500 640" fill="none"><path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#4dbf8a"/><path d="M250 30 L250 580" stroke="#4dbf8a" stroke-width="4"/><path d="M120 155 C165 200 210 210 250 192" stroke="#4dbf8a" stroke-width="2.5"/><path d="M75 275 C135 305 195 312 250 290" stroke="#4dbf8a" stroke-width="2.5"/><ellipse cx="130" cy="185" rx="35" ry="17" fill="none" stroke="#4dbf8a" stroke-width="1.8"/><ellipse cx="85" cy="308" rx="30" ry="14" fill="none" stroke="#4dbf8a" stroke-width="1.8"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:-4%;top:0;width:35%;opacity:0.07;">
     <div style="position:relative;z-index:1;">
       <span class="eyebrow">Our Private Label · Born Here, Now Statewide</span>
       <h2>Introducing <em>The Third Rule.</em></h2>
@@ -702,7 +686,7 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
   </div>
 
   <div class="cotm-home">
-    <svg class="leaf" style="right:-2%;top:-8%;width:30%;opacity:0.05;" viewBox="0 0 400 520" fill="none"><path d="M200 25 C125 60 35 165 40 295 C45 425 140 510 245 495 C350 480 415 370 405 245 C395 120 285 25 200 25Z" fill="#1a6b4a"/><path d="M200 25 L200 495" stroke="#1a6b4a" stroke-width="3"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-2%;top:-8%;width:30%;opacity:0.05;">
     <div style="position:relative;z-index:1;">
       <span class="eyebrow dark-teal">Cigar of the Month Club</span>
       <h2>$50 a Month. <em>Curated by Us.</em></h2>
@@ -719,13 +703,13 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
   </div>
 
   <div class="testimonials">
-    <svg class="leaf" style="right:-3%;bottom:-8%;width:35%;opacity:0.05;" viewBox="0 0 500 640" fill="none"><path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#4dbf8a"/><path d="M250 30 L250 580" stroke="#4dbf8a" stroke-width="4"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-3%;bottom:-8%;width:35%;opacity:0.05;">
     <div class="testimonial"><blockquote>"Knowledgeable owner and staff. Great selection of boutique cigars. They give you a tour and explain the whole humidor. Comfortable lounge area."</blockquote><cite>— Michael J., Yelp</cite></div>
     <div class="testimonial"><blockquote>"They don't carry the crappy cigars just to fill the shop. Well priced, and the owner gives you top notch customer service."</blockquote><cite>— John S., Yahoo Local</cite></div>
   </div>
 
   <div class="hours-bar">
-    <svg class="leaf" style="right:0;bottom:-5%;width:25%;opacity:0.08;" viewBox="0 0 400 520" fill="none"><path d="M200 25 C125 60 35 165 40 295 C45 425 140 510 245 495 C350 480 415 370 405 245 C395 120 285 25 200 25Z" fill="#4dbf8a"/><path d="M200 25 L200 495" stroke="#4dbf8a" stroke-width="3"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:0;bottom:-5%;width:25%;opacity:0.08;">
     <h2>Come Find Us.</h2>
     <div class="hours-col"><h4>Hours</h4><p>Monday – Thursday: 11:00 AM – 9:00 PM<br>Friday – Saturday: 11:00 AM – 10:00 PM<br><br>Sunday: Closed</p></div>
     <div class="hours-col"><h4>Location</h4><address>21 W Church St<br>Williamsport, PA 17701<br><br><a href="tel:5703227766">(570) 322-7766</a></address></div>
@@ -736,8 +720,8 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
 <!-- ════════ THE THIRD RULE ════════ -->
 <section class="page-section" id="thirdrule">
   <div class="tr-hero">
-    <svg class="leaf" style="left:-4%;top:8%;width:32%;opacity:0.09;" viewBox="0 0 500 640" fill="none"><path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#4dbf8a"/><path d="M250 30 L250 580" stroke="#4dbf8a" stroke-width="4"/><path d="M120 155 C165 200 210 210 250 192" stroke="#4dbf8a" stroke-width="2.5"/><path d="M75 275 C135 305 195 312 250 290" stroke="#4dbf8a" stroke-width="2.5"/><path d="M85 395 C145 415 205 418 250 398" stroke="#4dbf8a" stroke-width="2.5"/><ellipse cx="130" cy="185" rx="35" ry="17" fill="none" stroke="#4dbf8a" stroke-width="1.8"/><ellipse cx="85" cy="308" rx="30" ry="14" fill="none" stroke="#4dbf8a" stroke-width="1.8"/></svg>
-    <svg class="leaf" style="left:22%;top:-8%;width:24%;opacity:0.06;" viewBox="0 0 400 520" fill="none"><path d="M200 25 C125 60 35 165 40 295 C45 425 140 510 245 495 C350 480 415 370 405 245 C395 120 285 25 200 25Z" fill="#4dbf8a"/><path d="M200 25 L200 495" stroke="#4dbf8a" stroke-width="3"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:-4%;top:8%;width:32%;opacity:0.09;">
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:22%;top:-8%;width:24%;opacity:0.06;">
     <div class="tr-hero-content">
       <div class="tr-exclusive">Born at The Tobacco Center · Now Wholesaling Across PA</div>
       <h2>The <span class="th3">Th3rd</span> Rule</h2>
@@ -766,7 +750,7 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
   </div>
 
   <div class="tr-story">
-    <svg class="leaf" style="right:-4%;top:8%;width:32%;opacity:0.09;" viewBox="0 0 500 640" fill="none"><path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#4dbf8a"/><path d="M250 30 L250 580" stroke="#4dbf8a" stroke-width="4"/><path d="M120 155 C165 200 210 210 250 192" stroke="#4dbf8a" stroke-width="2.5"/><path d="M75 275 C135 305 195 312 250 290" stroke="#4dbf8a" stroke-width="2.5"/><ellipse cx="130" cy="185" rx="35" ry="17" fill="none" stroke="#4dbf8a" stroke-width="1.8"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-4%;top:8%;width:32%;opacity:0.09;">
     <div style="position:relative;z-index:1;">
       <span class="eyebrow">The Story Behind the Cigar</span>
       <h2>Discipline, Standards, and a <em>Serious Smoke.</em></h2>
@@ -805,7 +789,7 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
   </div>
 
   <div class="tr-cta">
-    <svg class="leaf" style="left:-2%;bottom:-8%;width:28%;opacity:0.07;" viewBox="0 0 400 520" fill="none"><path d="M200 25 C125 60 35 165 40 295 C45 425 140 510 245 495 C350 480 415 370 405 245 C395 120 285 25 200 25Z" fill="#4dbf8a"/><path d="M200 25 L200 495" stroke="#4dbf8a" stroke-width="3"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:-2%;bottom:-8%;width:28%;opacity:0.07;">
     <span class="eyebrow">Now Available Across Pennsylvania</span>
     <h2>The Third Rule Is <em>Waiting for You.</em></h2>
     <p>Singles and bundles available in-store at The Tobacco Center, and now at select tobacco shops statewide. Stop in, ask for it by name, or find a location near you.</p>
@@ -839,7 +823,7 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
 <!-- ════════ ABOUT ════════ -->
 <section class="page-section" id="about">
   <div class="about-hero">
-    <svg class="leaf" style="right:-2%;top:8%;width:38%;opacity:0.09;" viewBox="0 0 500 640" fill="none"><path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#4dbf8a"/><path d="M250 30 L250 580" stroke="#4dbf8a" stroke-width="4"/><path d="M120 155 C165 200 210 210 250 192" stroke="#4dbf8a" stroke-width="2.5"/><path d="M75 275 C135 305 195 312 250 290" stroke="#4dbf8a" stroke-width="2.5"/><path d="M85 395 C145 415 205 418 250 398" stroke="#4dbf8a" stroke-width="2.5"/><ellipse cx="130" cy="185" rx="35" ry="17" fill="none" stroke="#4dbf8a" stroke-width="1.8"/><ellipse cx="85" cy="308" rx="30" ry="14" fill="none" stroke="#4dbf8a" stroke-width="1.8"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-2%;top:8%;width:38%;opacity:0.09;">
     <span class="eyebrow">Our Story</span>
     <h2>49 Years of History. <em>A New Chapter.</em></h2>
     <p>The Tobacco Center has been a Williamsport institution since 1977. In 2025, it found its next chapter.</p>
@@ -875,14 +859,14 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
 <!-- ════════ COTM ════════ -->
 <section class="page-section" id="cotm">
   <div class="cotm-hero">
-    <svg class="leaf" style="right:-2%;bottom:-8%;width:38%;opacity:0.09;" viewBox="0 0 500 640" fill="none"><path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#4dbf8a"/><path d="M250 30 L250 580" stroke="#4dbf8a" stroke-width="4"/><path d="M120 155 C165 200 210 210 250 192" stroke="#4dbf8a" stroke-width="2.5"/><path d="M75 275 C135 305 195 312 250 290" stroke="#4dbf8a" stroke-width="2.5"/><path d="M85 395 C145 415 205 418 250 398" stroke="#4dbf8a" stroke-width="2.5"/><ellipse cx="130" cy="185" rx="35" ry="17" fill="none" stroke="#4dbf8a" stroke-width="1.8"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-2%;bottom:-8%;width:38%;opacity:0.09;">
     <span class="eyebrow">Cigar of the Month Club</span>
     <h2>Exclusive Membership. <em>No Exceptions.</em></h2>
     <p>A monthly flight of hand-selected premium and rare cigars — curated by Gray, picked up on the 1st. Membership is capped. Exclusivity is the point.</p>
   </div>
 
   <div class="cotm-perks">
-    <svg class="leaf" style="left:-2%;bottom:-12%;width:28%;opacity:0.07;" viewBox="0 0 400 520" fill="none"><path d="M200 25 C125 60 35 165 40 295 C45 425 140 510 245 495 C350 480 415 370 405 245 C395 120 285 25 200 25Z" fill="#4dbf8a"/><path d="M200 25 L200 495" stroke="#4dbf8a" stroke-width="3"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:-2%;bottom:-12%;width:28%;opacity:0.07;">
     <div class="perk"><h4>Monthly Selection</h4><p>4–5 premium cigars every month — including exclusive LCA drops, boutique releases, and limited-run sticks you won't find anywhere else. Box pickup the first Friday of every month.</p></div>
     <div class="perk"><h4>10% Member Discount</h4><p>As a COTM member, you get 10% off all tobacco purchases in-store. Every visit. Every stick. Whether you're stocking up or trying something new.</p></div>
     <div class="perk"><h4>Members' Discovery Box</h4><p>Our community humidor is stocked with rotating rare and classic cigars — free for members to enjoy in the lounge. Try one or leave a stick for a fellow member.</p></div>
@@ -921,7 +905,7 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
   </div>
 
   <div class="cotm-cta">
-    <svg class="leaf" style="right:-2%;top:-5%;width:32%;opacity:0.07;" viewBox="0 0 500 640" fill="none"><path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#4dbf8a"/><path d="M250 30 L250 580" stroke="#4dbf8a" stroke-width="4"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-2%;top:-5%;width:32%;opacity:0.07;">
     <span class="eyebrow">Ready to Join?</span>
     <h2>Membership is <em>$50 a Month.</em></h2>
     <p>Membership is exclusive and capped. When the club is full, we maintain a waitlist. The best time to get on the list is now.</p>
@@ -952,7 +936,7 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
 <!-- ════════ EVENTS ════════ -->
 <section class="page-section" id="events">
   <div class="events-hero">
-    <svg class="leaf" style="right:-2%;top:0;width:38%;opacity:0.1;" viewBox="0 0 500 640" fill="none"><path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#4dbf8a"/><path d="M250 30 L250 580" stroke="#4dbf8a" stroke-width="4"/><path d="M120 155 C165 200 210 210 250 192" stroke="#4dbf8a" stroke-width="2.5"/><path d="M75 275 C135 305 195 312 250 290" stroke="#4dbf8a" stroke-width="2.5"/><path d="M85 395 C145 415 205 418 250 398" stroke="#4dbf8a" stroke-width="2.5"/><ellipse cx="130" cy="185" rx="35" ry="17" fill="none" stroke="#4dbf8a" stroke-width="1.8"/><ellipse cx="85" cy="308" rx="30" ry="14" fill="none" stroke="#4dbf8a" stroke-width="1.8"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-2%;top:0;width:38%;opacity:0.1;">
     <span class="eyebrow">Lounge Events</span>
     <h2>Something's Always <em>Happening.</em></h2>
     <p>The lounge isn't just a place to smoke. It's a place to show up. Regulars, new faces, and the occasional great movie — all welcome.</p>
@@ -1042,7 +1026,7 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
   </div>
 
   <div class="events-note">
-    <svg class="leaf" style="right:0;bottom:-8%;width:22%;opacity:0.08;" viewBox="0 0 400 520" fill="none"><path d="M200 25 C125 60 35 165 40 295 C45 425 140 510 245 495 C350 480 415 370 405 245 C395 120 285 25 200 25Z" fill="#4dbf8a"/><path d="M200 25 L200 495" stroke="#4dbf8a" stroke-width="3"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:0;bottom:-8%;width:22%;opacity:0.08;">
     <p>Events are posted on <strong>Facebook (@TheTobaccoCenter)</strong> and on the events board inside the lounge. Follow along so you don't miss a thing.</p>
     <a href="https://www.facebook.com/TheTobaccoCenter/" class="btn-primary">Follow on Facebook</a>
   </div>
@@ -1051,7 +1035,7 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
 <!-- ════════ CONTACT ════════ -->
 <section class="page-section" id="contact">
   <div class="contact-hero">
-    <svg class="leaf" style="right:-2%;top:0;width:36%;opacity:0.08;" viewBox="0 0 500 640" fill="none"><path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#4dbf8a"/><path d="M250 30 L250 580" stroke="#4dbf8a" stroke-width="4"/><path d="M120 155 C165 200 210 210 250 192" stroke="#4dbf8a" stroke-width="2.5"/><path d="M75 275 C135 305 195 312 250 290" stroke="#4dbf8a" stroke-width="2.5"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-2%;top:0;width:36%;opacity:0.08;">
     <span class="eyebrow">Visit Us</span>
     <h2>We're Right <em>Downtown.</em></h2>
     <p>21 W Church Street, Williamsport, PA. Come in, stay a while.</p>
@@ -1087,8 +1071,8 @@ body { font-family: var(--font-body); background: var(--warm-white); color: var(
 <!-- ════════ INSIDER ════════ -->
 <section class="page-section" id="insider">
   <div class="insider-hero">
-    <svg class="leaf" style="right:-4%;top:5%;width:42%;opacity:0.08;" viewBox="0 0 500 640" fill="none"><path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="#4dbf8a"/><path d="M250 30 L250 580" stroke="#4dbf8a" stroke-width="4"/><path d="M120 155 C165 200 210 210 250 192" stroke="#4dbf8a" stroke-width="2.5"/><path d="M75 275 C135 305 195 312 250 290" stroke="#4dbf8a" stroke-width="2.5"/><path d="M85 395 C145 415 205 418 250 398" stroke="#4dbf8a" stroke-width="2.5"/><ellipse cx="130" cy="185" rx="35" ry="17" fill="none" stroke="#4dbf8a" stroke-width="1.8"/><ellipse cx="85" cy="308" rx="30" ry="14" fill="none" stroke="#4dbf8a" stroke-width="1.8"/></svg>
-    <svg class="leaf" style="left:-4%;bottom:8%;width:26%;opacity:0.06;" viewBox="0 0 400 520" fill="none"><path d="M200 25 C125 60 35 165 40 295 C45 425 140 510 245 495 C350 480 415 370 405 245 C395 120 285 25 200 25Z" fill="#4dbf8a"/><path d="M200 25 L200 495" stroke="#4dbf8a" stroke-width="3"/></svg>
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-4%;top:5%;width:42%;opacity:0.08;">
+    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:-4%;bottom:8%;width:26%;opacity:0.06;">
     <div class="insider-content">
       <span class="eyebrow">Tobacco Center Insiders</span>
       <h2>First to Know. <em>Always.</em></h2>
