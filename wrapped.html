@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Your 2026 Wrapped | The Tobacco Center</title>
 <meta name="robots" content="noindex">
+<link rel="preload" href="/monstera-leaf.webp" as="image" type="image/webp">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -97,7 +98,7 @@ button{font-family:inherit}
 
 /* monstera leaves */
 .leaf{position:absolute;z-index:1;pointer-events:none;transform-origin:50% 95%}
-.leaf svg{display:block;width:100%;height:auto}
+.leaf img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 .leaf .in{opacity:0;transform:scale(.3) rotate(var(--r0,-40deg));transform-origin:50% 95%}
 .on .leaf .in{animation:leafin 1.4s cubic-bezier(.2,.9,.25,1) forwards,sway 6s ease-in-out 1.4s infinite alternate;animation-delay:var(--ld,0s),calc(var(--ld,0s) + 1.4s)}
 @keyframes leafin{to{opacity:var(--lo,.9);transform:scale(1) rotate(var(--r1,0deg))}}
@@ -243,27 +244,6 @@ button{font-family:inherit}
 <body>
 
 <!-- shared monstera artwork (from the homepage) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="mon" viewBox="0 0 500 640">
-      <path d="M250 30 C165 65 55 175 45 310 C35 445 115 570 240 580 C365 590 455 470 455 335 C455 200 355 55 250 30Z" fill="currentColor"/>
-      <g stroke="var(--vein,#001b16)" fill="none" stroke-linecap="round">
-        <path d="M250 30 L250 580" stroke-width="6"/>
-        <path d="M120 155 C165 200 210 210 250 192" stroke-width="5"/>
-        <path d="M75 275 C135 305 195 312 250 290" stroke-width="5"/>
-        <path d="M85 395 C145 415 205 418 250 398" stroke-width="5"/>
-        <path d="M380 155 C335 200 290 210 250 192" stroke-width="5"/>
-        <path d="M425 275 C365 305 305 312 250 290" stroke-width="5"/>
-        <path d="M415 395 C355 415 295 418 250 398" stroke-width="5"/>
-      </g>
-      <g fill="var(--vein,#001b16)">
-        <ellipse cx="130" cy="185" rx="35" ry="17"/><ellipse cx="85" cy="308" rx="30" ry="14"/><ellipse cx="110" cy="430" rx="26" ry="12"/>
-        <ellipse cx="370" cy="185" rx="35" ry="17"/><ellipse cx="415" cy="308" rx="30" ry="14"/><ellipse cx="390" cy="430" rx="26" ry="12"/>
-        <path d="M45 240 L150 236 L48 262Z"/><path d="M40 360 L140 352 L44 382Z"/><path d="M455 240 L350 236 L452 262Z"/><path d="M460 360 L360 352 L456 382Z"/>
-      </g>
-    </symbol>
-  </defs>
-</svg>
 
 <div id="gate" role="dialog" aria-labelledby="gate-h">
   <div class="gate-in">
@@ -495,11 +475,14 @@ function compute(data){
 }
 
 /* ================= markup helpers ================= */
+// the TTC monstera illustration, toned per use: lighter for mint-pale, darker for forest/jungle
+var LEAF_TONE = {'var(--mint-pale)': 'brightness(1.3) saturate(1.1)', 'var(--forest)': 'brightness(.72)', 'var(--jungle)': 'brightness(.55)'};
+var LEAF_IMG = new Image(); LEAF_IMG.src = '/monstera-leaf.webp';
 function leaf(o){
   // o: {pos, w, rot, color, vein, delay, op, flip}
   return '<div class="leaf" style="' + o.pos + ';width:' + o.w + ';' + (o.flip ? 'transform:scaleX(-1);' : '') + '">' +
     '<div class="in" style="--r0:' + (o.rot - 50) + 'deg;--r1:' + o.rot + 'deg;--ld:' + (o.delay || 0) + 's;--lo:' + (o.op || .9) + ';color:' + o.color + ';--vein:' + (o.vein || 'var(--black)') + '">' +
-    '<svg viewBox="0 0 500 640"><use href="#mon"/></svg></div></div>';
+    '<img src="/monstera-leaf.webp" alt="" decoding="async"' + (LEAF_TONE[o.color] ? ' style="filter:' + LEAF_TONE[o.color] + '"' : '') + '></div></div>';
 }
 function leaves(kind){
   var sets = {
@@ -789,7 +772,8 @@ function tick(){
     var p = parts[i]; p.life++; p.vy += .22; p.vx *= .985; p.vy *= .985; p.x += p.vx + Math.sin(p.life / 9) * .6; p.y += p.vy; p.r += p.vr;
     if (p.y > innerHeight + 40 || p.life > p.max || performance.now() - p.born > 6000) { parts.splice(i, 1); continue; }
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.min(1, (p.max - p.life) / 40); ctx.fillStyle = p.c;
-    if (p.leaf) { ctx.fillStyle = Math.random() < .5 ? '#259f8a' : '#4dbf8a'; ctx.beginPath(); ctx.ellipse(0, 0, p.w * .9, p.w * .55, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#001b16'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-p.w * .8, 0); ctx.lineTo(p.w * .8, 0); ctx.stroke(); }
+    if (p.leaf && LEAF_IMG.complete && LEAF_IMG.naturalWidth) { var lw = p.w * 2.4; ctx.drawImage(LEAF_IMG, -lw / 2, -lw * .47, lw, lw * .94); }
+    else if (p.leaf) { ctx.fillStyle = Math.random() < .5 ? '#259f8a' : '#4dbf8a'; ctx.beginPath(); ctx.ellipse(0, 0, p.w * .9, p.w * .55, 0, 0, Math.PI * 2); ctx.fill(); }
     else { ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.life / 6))); }
     ctx.restore();
   }
