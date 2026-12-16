@@ -193,6 +193,25 @@ button{font-family:inherit}
 #story .slide:last-child{overflow-y:auto}
 #story .slide:last-child .hint{display:none}
 @media(max-height:700px){.card .why{display:none}.card .sig{margin-top:.75rem}}
+/* bigger type on laptops and desktops */
+@media(min-width:900px){
+  html{font-size:19px}
+  .slide>.c{max-width:820px}
+  .kicker{font-size:15px}
+  .fine{font-size:17px}
+  .ribbon{font-size:13px}
+  .months{height:180px}.months div{font-size:14px}
+  .top5{gap:16px}.top5 li{grid-template-columns:64px 68px minmax(0,1fr) auto}.top5 .im{width:68px;height:68px}.top5 .ct{font-size:18px}
+  .chips span{font-size:15px}
+  .pal .row{font-size:19px;grid-template-columns:9em minmax(0,1fr) 3em}.pal .row i{height:22px}
+  .meter .lbls{font-size:14px}
+  .wk{height:150px}.wk div{font-size:15px}
+  .pair span{font-size:16px}
+  .card{max-width:540px;padding:28px 28px}.card .who{font-size:13px}.card .why{font-size:17px}.card .grid small{font-size:12px}.card .sig{font-size:12px}
+  .brand{font-size:15px}.brand span{font-size:11px}
+  .hint{font-size:12px}
+  .gate-in{max-width:480px}.gate-in p{font-size:17px}.field label{font-size:12px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rays,.smoke{display:none}
