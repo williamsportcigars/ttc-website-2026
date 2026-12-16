@@ -481,7 +481,7 @@ function build(x){
   // 8 best rated
   if (x.rated) S.push({cls:'bg-black', fx:'burst', html: '<div class="rays" style="color:var(--gold)"></div>' + leaves('d') +
     '<div class="c center"><p class="kicker rise mintc">Your highest-rated smoke</p><div class="stars">' + [0,1,2,3,4].map(function(i){ return '<s style="animation-delay:' + (.3 + i * .15) + 's;' + (i < x.rated.best ? '' : 'color:rgba(255,255,255,.15)') + '">★</s>'; }).join('') + '</div>' +
-    '<h2 class="title rise" style="--d:1s">' + esc(x.rated.name) + '</h2><p class="lead rise" style="--d:1.2s;margin-left:auto;margin-right:auto">You rated ' + fmt(x.ratedCount) + ' cigars in My Humidor this year. Keep the ratings coming — they help us stock what you love.</p></div>'});
+    '<h2 class="title rise" style="--d:1s">' + esc(x.rated.name) + '</h2><p class="lead rise" style="--d:1.2s;margin-left:auto;margin-right:auto">You rated ' + fmt(x.ratedCount) + (x.ratedCount === 1 ? ' cigar' : ' cigars') + ' in My Humidor this year. Keep the ratings coming — they help us stock what you love.</p></div>'});
   // 9 summary
   S.push({cls:'bg-black', fx:'finale', last: true, html: '<div class="rays" style="color:var(--gold)"></div>' + leaves('a') + smoke() +
     '<div class="c"><div class="card pop" style="--d:.1s" id="card">' + leaf({pos:'right:-30%;top:-20%', w:'260px', rot:-25, color:'var(--mint)', vein:'var(--black)', op:.18}) +
