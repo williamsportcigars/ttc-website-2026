@@ -13,4 +13,4 @@ Disallow: /wrangler.toml
 Disallow: /.assetsignore
 Disallow: /.gitignore
 
-Sitemap: https://thetobaccocenter.com/sitemap.xml
+Sitemap: https://lycomingcigarauthority.com/sitemap.xml

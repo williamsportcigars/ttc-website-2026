@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Your 2026 Wrapped | The Tobacco Center</title>
+<title>Your 2026 Wrapped | Lycoming Cigar Authority</title>
 <meta name="robots" content="noindex">
 <link rel="preload" href="/monstera-leaf.webp" as="image" type="image/webp">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -261,7 +261,7 @@ button{font-family:inherit}
 <div id="story" aria-roledescription="story" aria-label="Your 2026 Wrapped">
   <div class="bars" id="bars"></div>
   <div class="topbar">
-    <div class="brand">The Tobacco Center<span>Wrapped 2026</span></div>
+    <div class="brand">Lycoming Cigar Authority<span>Wrapped 2026</span></div>
     <div class="tb-btns">
       <button class="icon-btn" id="snd" type="button" aria-label="Sound on" title="Sound">♪</button>
       <button class="icon-btn" id="pause" type="button" aria-label="Pause" title="Pause">❚❚</button>
@@ -436,7 +436,7 @@ function compute(data){
   var persona;
   if (list.length >= 20 && (!wraps.length || wraps[0][1] / tagged < .4)) persona = ['The Humidor Explorer', list.length + ' different cigars — you never smoked the same week twice.'];
   else if (wraps.length) persona = PERSONA[wraps[0][0]];
-  else persona = ['The Lounge Regular','You made The Tobacco Center part of your week.'];
+  else persona = ['The Lounge Regular','You made Lycoming Cigar Authority part of your week.'];
   var rated = list.filter(function(o){ return o.best > 0; }).sort(function(a,b){ return b.best - a.best || b.n - a.n; });
   var fav = wk.indexOf(Math.max.apply(null, wk));
   var busy = months.indexOf(Math.max.apply(null, months));
@@ -500,7 +500,7 @@ function leaves(kind){
 }
 function smoke(){ return [0, 3, 6].map(function(d, i){ return '<div class="smoke" style="left:' + (18 + i * 28) + '%;--sd:' + d + 's;--sx:' + (i % 2 ? -50 : 60) + 'px"></div>'; }).join(''); }
 function count(n, cls){ return '<span class="countup ' + (cls || '') + '" data-to="' + n + '">' + (reduce ? fmt(n) : '0') + '</span>'; }
-function img(p, cls){ return p && p.image && /^https:\/\//.test(p.image) ? '<img src="' + esc(p.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '<span class="' + (cls || '') + '">TTC</span>'; }
+function img(p, cls){ return p && p.image && /^https:\/\//.test(p.image) ? '<img src="' + esc(p.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '<span class="' + (cls || '') + '">LCA</span>'; }
 function niceDate(d){ return d ? d.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'}) : ''; }
 
 /* ================= slides ================= */
@@ -509,7 +509,7 @@ function build(x){
   // 1 intro
   S.push({cls:'bg-black', fx:'intro', html:
     '<div class="rays gold" style="color:var(--gold)"></div>' + leaves('a') + smoke() +
-    '<div class="c"><span class="ribbon rise">The Tobacco Center · ' + YEAR + '</span>' +
+    '<div class="c"><span class="ribbon rise">Lycoming Cigar Authority · ' + YEAR + '</span>' +
     '<h1 class="title rise" style="--d:.2s;margin-top:1.25rem">' + esc(x.first) + ',<br>your year in smoke<br>is <em>wrapped.</em></h1>' +
     '<p class="lead rise" style="--d:.45s">Every visit, every stick, every favourite — rolled up just for you.</p>' +
     '<button class="btn unwrap rise" style="--d:.7s" type="button" data-act="go">Unwrap it ✦</button></div>'});
@@ -613,11 +613,11 @@ function build(x){
   // 9 summary
   S.push({cls:'bg-black', fx:'finale', last: true, html: '<div class="rays" style="color:var(--gold)"></div>' + leaves('a') + smoke() +
     '<div class="c"><div class="card pop" style="--d:.1s" id="card">' + leaf({pos:'right:-30%;top:-20%', w:'260px', rot:-25, color:'var(--mint)', vein:'var(--black)', op:.18}) +
-    '<div class="who">' + esc(x.first) + '\'s ' + YEAR + ' · The Tobacco Center</div><div class="persona">' + esc(x.persona[0]) + '</div><p class="why">' + esc(x.persona[1]) + '</p>' +
+    '<div class="who">' + esc(x.first) + '\'s ' + YEAR + ' · Lycoming Cigar Authority</div><div class="persona">' + esc(x.persona[0]) + '</div><p class="why">' + esc(x.persona[1]) + '</p>' +
     '<div class="grid"><div><b>' + fmt(x.visits) + '</b><small>Visits</small></div><div><b>' + fmt(x.sticks) + '</b><small>Cigars</small></div>' +
     (x.top ? '<div class="w"><b>' + esc(x.top.name) + '</b><small>Cigar of the year</small></div>' : '') +
     (x.brands.length ? '<div class="w"><b>' + esc(x.brands[0][0]) + '</b><small>Top maker</small></div>' : '') + '<div><b>' + (x.wraps.length ? esc(x.wraps[0][0]) : '—') + '</b><small>Top wrapper</small></div><div><b>' + DAYS[x.fav].slice(0, 3) + '</b><small>Favourite day</small></div></div>' +
-    '<div class="sig">21 W Church St · Williamsport, PA · thetobaccocenter.com</div></div>' +
+    '<div class="sig">21 W Church St · Williamsport, PA · lycomingcigarauthority.com</div></div>' +
     '<div class="actions rise" style="--d:.7s"><button class="btn" type="button" data-act="share">Share my Wrapped</button><button class="btn ghost" type="button" data-act="replay">Watch again</button></div></div>'});
   return S;
 }
@@ -738,15 +738,15 @@ $('slides').addEventListener('pointerdown', function(e){
 document.addEventListener('visibilitychange', function(){ if (document.hidden && !paused && cur > 0) setPaused(true); });
 
 function shareText(){
-  var x = stats, l = ['My ' + YEAR + ' at The Tobacco Center 🌿', x.persona[0], fmt(x.visits) + ' visits · ' + fmt(x.sticks) + ' cigars'];
+  var x = stats, l = ['My ' + YEAR + ' at Lycoming Cigar Authority 🌿', x.persona[0], fmt(x.visits) + ' visits · ' + fmt(x.sticks) + ' cigars'];
   if (x.top) l.push('Cigar of the year: ' + x.top.name);
-  l.push('Williamsport, PA · thetobaccocenter.com');
+  l.push('Williamsport, PA · lycomingcigarauthority.com');
   return l.join('\n');
 }
 async function share(){
   var text = shareText();
   try {
-    if (navigator.share) { await navigator.share({title: 'My ' + YEAR + ' Wrapped — The Tobacco Center', text: text, url: 'https://thetobaccocenter.com/'}); return; }
+    if (navigator.share) { await navigator.share({title: 'My ' + YEAR + ' Wrapped — Lycoming Cigar Authority', text: text, url: 'https://lycomingcigarauthority.com/'}); return; }
     await navigator.clipboard.writeText(text); toast('Copied — paste it anywhere!');
   } catch(e) { if (e && e.name !== 'AbortError') toast('Screenshot this card to share it!'); }
 }

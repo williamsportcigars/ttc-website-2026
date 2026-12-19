@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Tobacco Center · 2026 Wrapped</title>
+<title>Lycoming Cigar Authority · 2026 Wrapped</title>
 <meta name="robots" content="noindex">
 <link rel="preload" href="/monstera-leaf.webp" as="image" type="image/webp">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -204,7 +204,7 @@ body[data-tone=bg-mint] .bars i,body[data-tone=bg-gold] .bars i{background:var(-
 </style>
 </head>
 <body>
-<div class="top"><div class="brand">The Tobacco Center<span id="yr">2026 · Wrapped</span></div><div class="live"><i></i>Live from the register</div></div>
+<div class="top"><div class="brand">Lycoming Cigar Authority<span id="yr">2026 · Wrapped</span></div><div class="live"><i></i>Live from the register</div></div>
 <div class="slides" id="slides"></div>
 <div class="bars" id="bars"></div>
 <div id="msg">Unwrapping the year…</div>
@@ -228,7 +228,7 @@ var MONL = ['January','February','March','April','May','June','July','August','S
 var DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 var DAYL = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 $('yr').textContent = YEAR + ' · Wrapped';
-document.title = 'The Tobacco Center · ' + YEAR + ' Wrapped';
+document.title = 'Lycoming Cigar Authority · ' + YEAR + ' Wrapped';
 
 /* ---------- same rules as the customer Wrapped ---------- */
 var NOT_STICK = /^(visit|custom item|cotm club)$|clinic|tasting|ticket|event|gift|lighter|cutter|humidor|ashtray|poker|league|membership|butane|pouch|pipe tobacco|\bpipes?\b|\bpunch\b|\bcase\b|^(cigar )?box$|discount box/i;
@@ -384,7 +384,7 @@ function leaves(kind){
 function count(n){ return '<span class="countup" data-to="' + n + '">0</span>'; }
 function pic(c, cls){
   return '<div class="' + cls + (c && c.photo ? ' photo' : '') + '">' + (c && /^(https:\/\/|\/[a-z])/.test(c.image || '') ?
-    '<img src="' + esc(c.image) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '<span>TTC</span>') + '</div>';
+    '<img src="' + esc(c.image) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '<span>LCA</span>') + '</div>';
 }
 function clip(s, n){ s = String(s || ''); return s.length > n ? s.slice(0, s.lastIndexOf(' ', n)) + '…' : s; }
 function hourLabel(h){ h = +h; return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }
@@ -398,7 +398,7 @@ function build(x){
   S.push({cls: 'bg-black', html: '<div class="rays" style="color:var(--gold)"></div>' + leaves('a') +
     '<div class="c"><p class="ribbon rise">21 W Church St · Williamsport</p>' +
     '<h1 class="title rise" style="--d:.15s;font-size:5.6rem">Williamsport,<br>your ' + YEAR + ' in smoke<br>is <em>wrapped.</em></h1>' +
-    '<p class="lead rise" style="--d:.4s">Every stick, every visit, every lounge night: here’s what the year looked like at The Tobacco Center.</p></div>'});
+    '<p class="lead rise" style="--d:.4s">Every stick, every visit, every lounge night: here’s what the year looked like at Lycoming Cigar Authority.</p></div>'});
 
   S.push({cls: 'bg-gold', html: '<div class="rays" style="color:var(--warm-white)"></div>' + leaves('c') +
     '<div class="c center"><p class="kicker rise">Cigars that left our humidor this year</p>' +
@@ -532,7 +532,7 @@ function build(x){
     '<div class="c center"><p class="ribbon rise">Est. 1977 · Tabacarius qui curat</p>' +
     '<h2 class="title rise big" style="--d:.15s">Thank you,<br><em>Williamsport.</em></h2>' +
     '<p class="lead rise" style="--d:.45s;margin-left:auto;margin-right:auto">Want <b>your own</b> year wrapped? Your top cigars, your passport, your smoker persona. Log in with your phone number at</p>' +
-    '<div class="url pop" style="--d:.8s">thetobaccocenter.com/wrapped</div></div>'});
+    '<div class="url pop" style="--d:.8s">lycomingcigarauthority.com/wrapped</div></div>'});
   return S;
 }
 
