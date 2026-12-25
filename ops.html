@@ -182,12 +182,19 @@
 <script>
 (function() {
   if (sessionStorage.getItem('ttc-ops-auth') === 'yes') return;
-  var pw = prompt('Lycoming Cigar Authority — Operations Hub\nEnter access code:');
-  if (pw !== '6116') {
+  var deny = function() {
     document.body.innerHTML = '<div style="background:#001b16;color:#259f8a;font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;height:100vh;font-size:1.1rem;letter-spacing:0.1em;">ACCESS DENIED</div>';
-    return;
-  }
-  sessionStorage.setItem('ttc-ops-auth', 'yes');
+  };
+  var pw = prompt('Operations Hub\nEnter access code:');
+  if (!pw) { deny(); return; }
+  // The code is checked by the inventory Worker (ADMIN_PASSWORD secret), not stored in this page.
+  document.documentElement.style.visibility = 'hidden';
+  fetch('https://ttc-inv-api.williamsportcigars.workers.dev/inventory', {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({password: pw})
+  }).then(function(r) {
+    document.documentElement.style.visibility = '';
+    if (r.ok) sessionStorage.setItem('ttc-ops-auth', 'yes'); else deny();
+  }).catch(function() { document.documentElement.style.visibility = ''; deny(); });
 })();
 </script>
 
