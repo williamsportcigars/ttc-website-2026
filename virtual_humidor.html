@@ -386,11 +386,7 @@ function toggleMobileNav(){
 var API = 'https://ttc-inv-api.williamsportcigars.workers.dev';
 async function loadGraveyard() {
   try {
-    var r = await fetch(API + '/inventory', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({password:'6116'})
-    });
+    var r = await fetch(API + '/');
     var allItems = await r.json();
     if (!Array.isArray(allItems)) return;
     allItems = allItems.filter(function(i){ return !i.category || i.category === 'cigar'; });
