@@ -12,5 +12,6 @@ Disallow: /podcast-worker/
 Disallow: /wrangler.toml
 Disallow: /.assetsignore
 Disallow: /.gitignore
+Disallow: /docs/
 
 Sitemap: https://lycomingcigarauthority.com/sitemap.xml

@@ -25,35 +25,35 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --black:#001b16;--forest:#033d33;--jungle:#022e27;
-  --teal:#0d6354;--mint:#259f8a;--mint-pale:#e0fef8;
-  --gold:#c9a84c;--gold-light:#e8c76a;
-  --cream:#f0fdf8;--warm-white:#f7fffe;
-  --text:#001b16;--text-muted:#0d4a3a;--border:#9dd4c8;
+  --black:#0d231e;--forest:#1b4339;--jungle:#13302a;
+  --teal:#266353;--mint:#46927e;--mint-pale:#e6efe9;
+  --gold:#b8783f;--gold-light:#d39a62;
+  --cream:#f6f1e7;--warm-white:#fbf8f2;
+  --text:#0d231e;--text-muted:#2f5248;--border:#c9dcd3;
   --spotify:#1db954;--youtube:#ff0000;
   --font-display:'Playfair Display',Georgia,serif;
   --font-body:'Libre Baskerville',Georgia,serif;
   --font-sans:'Josefin Sans',sans-serif;
 }
 body{font-family:var(--font-body);background:var(--warm-white);color:var(--text);line-height:1.7}
-.site-nav{position:sticky;top:0;z-index:100;background:var(--black);border-bottom:1px solid rgba(77,191,138,0.2);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px}
+.site-nav{position:sticky;top:0;z-index:100;background:var(--black);border-bottom:1px solid rgba(70,146,126,0.2);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px}
 .nav-logo{font-family:var(--font-display);color:var(--mint);font-size:15px;letter-spacing:0.06em;text-decoration:none;font-weight:700;text-transform:uppercase}
-.nav-logo span{font-style:italic;font-weight:400;color:rgba(168,230,200,0.55);font-size:11px;display:block;letter-spacing:0.12em}
+.nav-logo span{font-style:italic;font-weight:400;color:rgba(181,213,205,0.55);font-size:11px;display:block;letter-spacing:0.12em}
 .nav-back{font-family:var(--font-sans);font-size:11px;color:rgba(224,254,248,0.5);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase}
 .nav-back:hover{color:var(--mint)}
 .eyebrow{font-family:var(--font-sans);font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--mint);display:block;margin-bottom:1.2rem}
 .eyebrow.gold{color:var(--gold-light)}
 .btn-primary{font-family:var(--font-sans);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;background:var(--mint);color:var(--black);padding:14px 28px;border:none;cursor:pointer;text-decoration:none;display:inline-block;font-weight:600;transition:background 0.2s}
 .btn-primary:hover{background:var(--mint-pale);color:var(--forest)}
-.btn-ghost{font-family:var(--font-sans);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;background:transparent;color:var(--cream);padding:13px 28px;border:1px solid rgba(77,191,138,0.4);cursor:pointer;text-decoration:none;display:inline-block;transition:border-color 0.2s,color 0.2s}
+.btn-ghost{font-family:var(--font-sans);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;background:transparent;color:var(--cream);padding:13px 28px;border:1px solid rgba(70,146,126,0.4);cursor:pointer;text-decoration:none;display:inline-block;transition:border-color 0.2s,color 0.2s}
 .btn-ghost:hover{border-color:var(--mint);color:var(--mint)}
 
 /* HERO */
 .pod-hero{background:linear-gradient(155deg,#0a0d0a 0%,#0f1a10 55%,#0a140a 100%);padding:64px 4rem 80px;text-align:center}
-.pod-status{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(201,168,76,0.35);padding:6px 16px;margin-bottom:1.5rem}
+.pod-status{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(184,120,63,0.35);padding:6px 16px;margin-bottom:1.5rem}
 .pod-status::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
-.pod-cover-art{display:block;margin:0 auto;width:220px;height:220px;object-fit:cover;border-radius:6px;border:1px solid rgba(77,191,138,0.25);box-shadow:0 20px 60px rgba(0,0,0,0.5);margin-bottom:2rem}
+.pod-cover-art{display:block;margin:0 auto;width:220px;height:220px;object-fit:cover;border-radius:6px;border:1px solid rgba(70,146,126,0.25);box-shadow:0 20px 60px rgba(0,0,0,0.5);margin-bottom:2rem}
 .pod-kicker{display:block;font-family:var(--font-sans);font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:rgba(224,254,248,0.45);margin-bottom:1rem}
 .pod-hero h1{font-family:var(--font-display);font-size:clamp(2.6rem,6vw,5rem);font-weight:900;line-height:1.05;color:var(--warm-white);max-width:800px;margin:0 auto 0.5rem}
 .pod-hero h1 em{color:var(--mint);font-style:italic}
@@ -61,27 +61,27 @@ body{font-family:var(--font-body);background:var(--warm-white);color:var(--text)
 .hero-sub{font-family:var(--font-body);font-size:1.15rem;color:rgba(224,254,248,0.68);max-width:600px;margin:0 auto 2.25rem;line-height:1.85}
 .pod-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
 .pod-platforms{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap}
-.platform-pill{font-family:var(--font-sans);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;border:1px solid rgba(77,191,138,0.3);color:rgba(224,254,248,0.55);padding:5px 14px;border-radius:20px}
+.platform-pill{font-family:var(--font-sans);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;border:1px solid rgba(70,146,126,0.3);color:rgba(224,254,248,0.55);padding:5px 14px;border-radius:20px}
 .platform-pill.live{border-color:var(--spotify);color:var(--spotify)}
 .platform-pill.live.youtube{border-color:var(--youtube);color:var(--youtube)}
 .platform-pill.live.apple{border-color:#b26ce8;color:#b26ce8}
 
 /* ABOUT / HOST */
-.pod-about{background:var(--jungle);padding:6rem 4rem;border-top:1px solid rgba(77,191,138,0.1)}
+.pod-about{background:var(--jungle);padding:6rem 4rem;border-top:1px solid rgba(70,146,126,0.1)}
 .pod-about-inner{max-width:1200px;margin:0 auto}
 .pod-about-top{max-width:780px;margin-bottom:4.5rem}
 .pod-about-top h2{font-family:var(--font-display);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:900;color:var(--warm-white);line-height:1.15;margin-bottom:1.25rem}
 .pod-about-top h2 em{color:var(--mint);font-style:italic}
 .pod-about-top p{color:rgba(253,252,248,0.72);font-size:1.05rem;line-height:1.9;margin-bottom:1.15rem}
 .pod-pillars{list-style:none;margin-top:1.5rem}
-.pod-pillars li{font-family:var(--font-sans);font-size:12px;letter-spacing:0.06em;color:var(--mint-pale);border-left:2px solid var(--mint);padding:9px 14px;margin-bottom:8px;background:rgba(77,191,138,0.06)}
+.pod-pillars li{font-family:var(--font-sans);font-size:12px;letter-spacing:0.06em;color:var(--mint-pale);border-left:2px solid var(--mint);padding:9px 14px;margin-bottom:8px;background:rgba(70,146,126,0.06)}
 .pod-hosts-label{text-align:center;margin-bottom:2rem}
 .pod-hosts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;align-items:start}
-.pod-host-card{background:rgba(10,13,10,0.7);border:1px solid rgba(77,191,138,0.15);padding:2rem}
+.pod-host-card{background:rgba(10,13,10,0.7);border:1px solid rgba(70,146,126,0.15);padding:2rem}
 .pod-host-card h4{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--warm-white);margin-bottom:0.75rem}
 .pod-host-card>p{font-size:1rem;color:rgba(253,252,248,0.7);line-height:1.8;margin-bottom:1rem}
 .pod-host-card ul{list-style:none}
-.pod-host-card li{font-size:0.95rem;color:rgba(253,252,248,0.65);padding:6px 0;border-top:1px solid rgba(77,191,138,0.1)}
+.pod-host-card li{font-size:0.95rem;color:rgba(253,252,248,0.65);padding:6px 0;border-top:1px solid rgba(70,146,126,0.1)}
 .pod-host-card li:first-child{border-top:none}
 .pod-host-card li::before{content:'— ';color:var(--mint)}
 
@@ -101,13 +101,13 @@ body{font-family:var(--font-body);background:var(--warm-white);color:var(--text)
 .ep-tab:not(.active):hover{border-color:var(--teal);color:var(--teal)}
 
 /* MEDIA KIT */
-.pod-mediakit{background:var(--black);padding:6rem 4rem;border-top:1px solid rgba(77,191,138,0.1)}
+.pod-mediakit{background:var(--black);padding:6rem 4rem;border-top:1px solid rgba(70,146,126,0.1)}
 .mk-inner{max-width:1200px;margin:0 auto}
 .mk-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem}
 .mk-head h2{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:900;color:var(--warm-white)}
 .mk-head h2 em{color:var(--gold-light);font-style:italic}
 .mk-note{font-family:var(--font-sans);font-size:10px;letter-spacing:0.08em;color:rgba(253,252,248,0.35);text-transform:uppercase}
-.mk-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(77,191,138,0.12);margin-bottom:3rem}
+.mk-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(70,146,126,0.12);margin-bottom:3rem}
 .mk-stat{background:#050805;padding:1.75rem 1.5rem}
 .mk-stat-num{font-family:var(--font-display);font-size:2.2rem;font-weight:900;color:var(--mint);display:block;line-height:1}
 .mk-stat-label{font-family:var(--font-sans);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(253,252,248,0.5);display:block;margin-top:0.5rem}
@@ -115,13 +115,13 @@ body{font-family:var(--font-body);background:var(--warm-white);color:var(--text)
 .mk-col h4{font-family:var(--font-sans);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--mint);margin-bottom:1rem}
 .mk-col p{font-size:1rem;color:rgba(253,252,248,0.7);line-height:1.85;margin-bottom:1rem}
 .mk-list{list-style:none}
-.mk-list li{font-size:1rem;color:rgba(253,252,248,0.7);padding:8px 0 8px 1.1rem;border-bottom:1px solid rgba(77,191,138,0.08);position:relative}
+.mk-list li{font-size:1rem;color:rgba(253,252,248,0.7);padding:8px 0 8px 1.1rem;border-bottom:1px solid rgba(70,146,126,0.08);position:relative}
 .mk-list li::before{content:'▸';position:absolute;left:0;color:var(--gold-light)}
-.mk-contact{margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(77,191,138,0.12)}
-.mk-contact a{color:var(--mint-pale);text-decoration:none;border-bottom:1px solid rgba(77,191,138,0.4)}
+.mk-contact{margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(70,146,126,0.12)}
+.mk-contact a{color:var(--mint-pale);text-decoration:none;border-bottom:1px solid rgba(70,146,126,0.4)}
 .mk-contact a:hover{color:var(--mint)}
 
-.site-footer{background:var(--black);border-top:1px solid rgba(77,191,138,0.1);padding:2rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.site-footer{background:var(--black);border-top:1px solid rgba(70,146,126,0.1);padding:2rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 .footer-copy{font-family:var(--font-sans);font-size:10px;letter-spacing:0.08em;color:rgba(253,252,248,0.2)}
 
 @media(max-width:900px){
@@ -133,12 +133,14 @@ body{font-family:var(--font-body);background:var(--warm-white);color:var(--text)
   .mk-head{flex-direction:column;align-items:flex-start}
 }
 </style>
+<link rel="stylesheet" href="/brand/lca.css">
+<script src="/brand/lca.js" data-age-gate defer></script>
 </head>
 <body>
 
 <nav class="site-nav">
-  <a href="index.html" class="nav-logo">Lycoming Cigar Authority <span>tabacarius qui curat</span></a>
-  <a href="index.html" class="nav-back">&larr; Back to Site</a>
+  <a href="/" class="nav-logo lca-logo-link" aria-label="Lycoming Cigar Authority home"><img src="/brand/lca-logo-sm.webp" alt="Lycoming Cigar Authority" width="153" height="104"></a>
+  <a href="/" class="nav-back">&larr; Back to Site</a>
 </nav>
 
 <section class="pod-hero">
@@ -226,7 +228,7 @@ body{font-family:var(--font-body);background:var(--warm-white);color:var(--text)
     <div class="mk-grid">
       <div class="mk-col">
         <h4>Why This Show</h4>
-        <p>Lycoming Cigar Authority has been part of Williamsport since 1977 — new ownership in 2025 brought new energy without losing the address or the regulars. The YouTube channel (@TheTobaccoCenter) already shows the format travels: individual Shorts have pulled views far beyond the subscriber base, into an audience that's mostly 25&ndash;44 &mdash; prime cigar-buying demographic.</p>
+        <p>The shop at 21 W Church St has served Williamsport since 1977. New owners took over in 2025, and in 2027 The Tobacco Center became Lycoming Cigar Authority, same address, same regulars. The YouTube channel (@TheTobaccoCenter) already shows the format travels: individual Shorts have pulled views far beyond the subscriber base, into an audience that's mostly 25&ndash;44 &mdash; prime cigar-buying demographic.</p>
         <p>The Th3rd Rule Podcast extends that same audience into long-form — the format sponsors and listeners actually stick around for.</p>
       </div>
       <div class="mk-col">
@@ -247,9 +249,14 @@ body{font-family:var(--font-body);background:var(--warm-white);color:var(--text)
   </div>
 </section>
 
-<footer class="site-footer">
-  <div class="footer-copy">&copy; 2026 Lycoming Cigar Authority LLC &middot; 21 W Church St, Williamsport, PA &middot; (570) 322-7766 &middot; Veteran-Owned &middot; Woman-Owned</div>
-  <div class="footer-copy">tabacarius qui curat</div>
+<footer class="lca-footer">
+  <img src="/brand/lca-logo-sm.webp" alt="Lycoming Cigar Authority" loading="lazy">
+  <nav aria-label="Footer">
+    <a href="/">Home</a><a href="/virtual_humidor.html">Virtual Humidor</a><a href="/pipe-cellar.html">Pipe Cellar</a><a href="/#cotm">Cigar of the Month</a><a href="/#events">Events</a><a href="/podcast.html">Podcast</a><a href="/customer_humidor.html">My Humidor</a><a href="/support.html">Support the Shop</a><a href="/#contact">Visit</a>
+  </nav>
+  <div>21 W Church St, Williamsport, PA 17701 · <a href="tel:5703227766">(570) 322-7766</a></div>
+  <div class="lca-legal">© 2027 Lycoming Cigar Authority · Formerly The Tobacco Center, est. 1977 · Veteran-Owned · Woman-Owned · Tobacco products are for adults 21+ only.</div>
+  <div class="lca-motto">tabacarius qui curat</div>
 </footer>
 
 <script>
