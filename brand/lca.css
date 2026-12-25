@@ -1,0 +1,65 @@
+/* Lycoming Cigar Authority — shared brand layer.
+   Loaded last on every public page. Colors come from Jenn's LCA logo:
+   forest #266353, copper #966132, sage #b5d5cd, on cream #f6f1e7. */
+:root {
+  --lca-cream: #f6f1e7;
+  --lca-paper: #fbf8f2;
+  --lca-forest: #266353;
+  --lca-deep: #13302a;
+  --lca-deeper: #0d231e;
+  --lca-copper: #966132;
+  --lca-copper-lt: #c58a52;
+  --lca-sage: #b5d5cd;
+  --lca-mint: #46927e;
+  --lca-ink: #1d2b27;
+}
+
+/* Shared header: cream bar so the logo reads the way Jenn drew it */
+.site-nav {
+  background: var(--lca-cream) !important;
+  border-bottom: 1px solid rgba(38, 99, 83, 0.18) !important;
+  box-shadow: 0 1px 0 rgba(150, 97, 50, 0.08);
+}
+.site-nav .nav-logo.lca-logo-link {
+  display: flex; align-items: center; text-decoration: none; flex-shrink: 0;
+}
+.site-nav .nav-logo.lca-logo-link img { height: 52px; width: auto; display: block; }
+.site-nav a, .site-nav .nav-back, .site-nav .nav-links a {
+  color: var(--lca-forest) !important;
+}
+.site-nav a:hover { color: var(--lca-copper) !important; }
+.site-nav .nav-humidor-link, .site-nav .cart-btn {
+  border-color: rgba(38, 99, 83, 0.4) !important;
+  background: rgba(181, 213, 205, 0.35) !important;
+  color: var(--lca-forest) !important;
+}
+.site-nav .nav-hamburger span { background: var(--lca-forest) !important; }
+
+/* Shared footer */
+.lca-footer {
+  background: var(--lca-deeper); color: rgba(246, 241, 231, 0.75);
+  padding: 2.5rem 1.5rem 2rem; text-align: center;
+  font-family: 'Josefin Sans', sans-serif; font-size: 14px; line-height: 1.8;
+}
+.lca-footer img { height: 72px; width: auto; margin: 0 auto 1rem; display: block;
+  background: var(--lca-cream); border-radius: 8px; padding: 6px 10px; }
+.lca-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem; margin-bottom: 1rem; }
+.lca-footer a { color: var(--lca-sage); text-decoration: none; }
+.lca-footer a:hover { color: var(--lca-copper-lt); }
+.lca-footer .lca-motto { font-family: 'Playfair Display', Georgia, serif; font-style: italic; color: var(--lca-copper-lt); margin-top: 0.6rem; }
+.lca-footer .lca-legal { font-size: 12px; color: rgba(246, 241, 231, 0.5); margin-top: 0.4rem; }
+
+/* Shared age gate (brand/lca.js) */
+#lca-age-gate {
+  position: fixed; inset: 0; z-index: 9999; background: var(--lca-cream);
+  display: flex; align-items: center; justify-content: center; padding: 2rem;
+}
+#lca-age-gate .lca-gate-box { max-width: 460px; text-align: center; }
+#lca-age-gate img { width: 240px; max-width: 70%; height: auto; margin: 0 auto 1.5rem; display: block; }
+#lca-age-gate h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.7rem, 4vw, 2.3rem); color: var(--lca-deep); margin: 0 0 0.6rem; }
+#lca-age-gate p { font-family: 'Josefin Sans', sans-serif; font-size: 16px; color: #3d4f49; line-height: 1.6; margin: 0 0 1.6rem; }
+#lca-age-gate .lca-gate-btns { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+#lca-age-gate button { font-family: 'Josefin Sans', sans-serif; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 28px; cursor: pointer; border-radius: 4px; }
+#lca-age-gate .lca-yes { background: var(--lca-forest); color: #fff; border: none; font-weight: 600; }
+#lca-age-gate .lca-no { background: transparent; color: var(--lca-forest); border: 1px solid rgba(38, 99, 83, 0.4); }
+#lca-age-gate small { display: block; margin-top: 1.4rem; font-family: 'Josefin Sans', sans-serif; font-size: 12px; color: #6b7a75; }

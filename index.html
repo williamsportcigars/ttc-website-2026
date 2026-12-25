@@ -3,1158 +3,449 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Tobacco Center — Cigar Lounge | Williamsport, PA</title>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Lycoming Cigar Authority | Boutique Cigar Lounge in Williamsport, PA</title>
+<meta name="description" content="Lycoming Cigar Authority, formerly The Tobacco Center, is Williamsport's boutique cigar lounge. Hand-picked cigars, a comfortable lounge and the Cigar of the Month Club at 21 W Church St. Veteran-Owned and Woman-Owned since 2025, on the same corner since 1977.">
+<meta name="robots" content="index, follow">
+<meta name="geo.region" content="US-PA">
+<meta name="geo.placename" content="Williamsport, Pennsylvania">
+<meta name="geo.position" content="41.2412;-77.0011">
+<link rel="canonical" href="https://lycomingcigarauthority.com/">
+<meta property="og:type" content="business.business">
+<meta property="og:title" content="Lycoming Cigar Authority | Williamsport's Boutique Cigar Lounge">
+<meta property="og:description" content="Formerly The Tobacco Center. Hand-picked boutique cigars, a lounge worth staying in, and the Cigar of the Month Club. 21 W Church St, Williamsport, PA.">
+<meta property="og:url" content="https://lycomingcigarauthority.com/">
+<meta property="og:site_name" content="Lycoming Cigar Authority">
+<meta property="og:image" content="https://lycomingcigarauthority.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://pub-8596cac0edf54e0e81ac8a62402528bf.r2.dev" crossorigin>
-  <link rel="dns-prefetch" href="https://pub-8596cac0edf54e0e81ac8a62402528bf.r2.dev">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --black: #001b16; --dark: #001b16; --forest: #033d33; --jungle: #022e27;
-  --teal: #0d6354; --teal-light: #259f8a; --mint: #259f8a; --mint-pale: #e0fef8;
-  --gold: #c9a84c; --gold-light: #e8c76a;
-  --cream: #f0fdf8; --warm-white: #f7fffe;
-  --text: #001b16; --text-muted: #0d4a3a; --border: #9dd4c8;
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Libre Baskerville', Georgia, serif;
-  --font-sans: 'Josefin Sans', sans-serif;
-}
-html { scroll-behavior: smooth; }
-body { font-family: var(--font-body); background: var(--warm-white); color: var(--text); font-size: 16px; line-height: 1.7; }
-
-/* NAV */
-.site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--black); border-bottom: 1px solid rgba(77,191,138,0.2); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.nav-logo { font-family: var(--font-display); color: var(--mint); font-size: 15px; letter-spacing: 0.06em; text-decoration: none; font-weight: 700; text-transform: uppercase; }
-.nav-logo span { font-style: italic; font-weight: 400; color: rgba(168,230,200,0.55); font-size: 11px; display: block; letter-spacing: 0.12em; }
-.nav-links { display: flex; gap: 1.5rem; list-style: none; }
-.nav-links a { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
-.nav-links a:hover { color: var(--mint); }
-.humidor-badge { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgba(201,168,76,0.3); border-radius: 20px; font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.08em; color: var(--gold-light); background: rgba(201,168,76,0.06); white-space: nowrap; }
-.humidor-badge .hb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 6px var(--mint); flex-shrink: 0; }
-.humidor-badge .hb-sep { opacity: 0.4; }
-.humidor-badge.hb-stale .hb-dot { background: #e07a5f; box-shadow: 0 0 6px #e07a5f; }
-@media (max-width: 900px) { .humidor-badge { font-size: 10px; padding: 5px 10px; gap: 4px; } }
-
-/* SHARED */
-.page-section { padding-top: 64px; }
-.eyebrow { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mint); display: block; margin-bottom: 1rem; }
-.eyebrow.gold { color: var(--gold-light); }
-.eyebrow.dark-teal { color: var(--teal); }
-.leaf { position: absolute; pointer-events: none; height: auto; user-select: none; }
-
-.btn-primary { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; background: var(--mint); color: var(--black); padding: 14px 28px; border: none; cursor: pointer; text-decoration: none; display: inline-block; font-weight: 600; transition: background 0.2s; }
-.btn-primary:hover { background: var(--mint-pale); color: var(--forest); }
-.btn-ghost { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; background: transparent; color: var(--cream); padding: 13px 28px; border: 1px solid rgba(77,191,138,0.4); cursor: pointer; text-decoration: none; display: inline-block; transition: border-color 0.2s, color 0.2s; }
-.btn-ghost:hover { border-color: var(--mint); color: var(--mint); }
-.btn-gold { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; background: var(--gold); color: var(--black); padding: 14px 28px; border: none; cursor: pointer; text-decoration: none; display: inline-block; font-weight: 600; }
-.btn-gold:hover { background: var(--gold-light); }
-
-/* ======= HOME ======= */
-#home { background: var(--black); }
-.hero { min-height: calc(100vh - 64px); display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem 4rem; position: relative; overflow: hidden; background: linear-gradient(155deg,#0a0d0a 0%,#0f1a10 55%,#0a140a 100%); }
-.hero-rule { width: 60px; height: 2px; background: var(--mint); margin-bottom: 2rem; }
-.hero h1 { font-family: var(--font-display); font-size: clamp(3rem,6vw,5.5rem); font-weight: 900; line-height: 1.05; color: var(--warm-white); max-width: 700px; margin-bottom: 1.5rem; }
-.hero h1 em { color: var(--mint); font-style: italic; }
-.hero-sub { font-size: 1.05rem; color: rgba(253,252,248,0.68); max-width: 520px; margin-bottom: 2.5rem; line-height: 1.85; }
-.hero-badges { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
-.badge-pill { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid rgba(77,191,138,0.35); color: var(--mint-pale); padding: 4px 12px; border-radius: 2px; }
-.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
-.announce-bar { display: inline-block; margin-bottom: 2rem; padding: 10px 20px; border: 1px solid rgba(201,168,76,0.4); background: rgba(201,168,76,0.08); color: var(--gold-light); font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.04em; text-decoration: none; border-radius: 3px; transition: border-color 0.2s, background 0.2s; }
-.announce-bar:hover { border-color: var(--gold); background: rgba(201,168,76,0.14); }
-@media (max-width: 700px) { .announce-bar { font-size: 11px; white-space: normal; } }
-
-.value-strip { background: var(--forest); padding: 4rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 3rem; position: relative; overflow: hidden; border-top: 1px solid rgba(77,191,138,0.12); }
-.value-item h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--mint); margin-bottom: 0.75rem; }
-.value-item p { font-size: 0.9rem; color: rgba(253,252,248,0.65); line-height: 1.85; }
-
-.tr-home { background: var(--dark); padding: 6rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; position: relative; overflow: hidden; border-top: 1px solid rgba(77,191,138,0.1); }
-.tr-home h2 { font-family: var(--font-display); font-size: clamp(2rem,4vw,3.2rem); font-weight: 900; color: var(--warm-white); line-height: 1.1; margin-bottom: 1.25rem; }
-.tr-home h2 em { color: var(--mint); font-style: italic; }
-.tr-home p { color: rgba(253,252,248,0.68); font-size: 0.95rem; line-height: 1.9; margin-bottom: 1.15rem; }
-.spec-stack { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 2rem; }
-.spec-row { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; border-left: 2px solid var(--mint); padding: 6px 12px; color: var(--mint-pale); background: rgba(77,191,138,0.06); }
-.spec-row strong { color: var(--mint); margin-right: 0.5rem; }
-.tr-box { display: flex; align-items: center; justify-content: center; width: 100%; border: 1px solid rgba(37,159,138,0.18); position: relative; overflow: hidden; background: #001b16; border-radius: 4px; }
-.tr-box-num { font-family: var(--font-display); font-size: 9rem; font-weight: 900; font-style: italic; color: var(--mint); opacity: 0.12; line-height: 1; position: relative; z-index: 1; }
-.tr-box-label { position: absolute; bottom: 0.75rem; left: 50%; transform: translateX(-50%); font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mint); opacity: 0.6; white-space: nowrap; }
-
-.cotm-home { background: var(--cream); padding: 6rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; position: relative; overflow: hidden; }
-.cotm-home h2 { font-family: var(--font-display); font-size: clamp(2rem,3.5vw,3rem); font-weight: 900; color: var(--black); line-height: 1.1; margin-bottom: 1.25rem; }
-.cotm-home h2 em { color: var(--teal); font-style: italic; }
-.cotm-home p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.9; margin-bottom: 1.15rem; }
-.cotm-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; border-left: 2px solid var(--teal); padding-left: 2rem; }
-.stat-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; color: var(--black); line-height: 1; display: block; }
-.stat-label { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); display: block; margin-top: 0.25rem; }
-
-.testimonials { background: var(--black); padding: 5rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; position: relative; overflow: hidden; }
-.testimonial { border-left: 2px solid var(--mint); padding-left: 1.5rem; }
-.testimonial blockquote { font-family: var(--font-display); font-style: italic; font-size: 1.05rem; color: var(--cream); line-height: 1.75; margin-bottom: 1rem; }
-.testimonial cite { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint); font-style: normal; }
-
-.hours-bar { background: var(--forest); padding: 4rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; border-top: 1px solid rgba(77,191,138,0.12); position: relative; overflow: hidden; }
-.hours-bar h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--cream); margin-bottom: 1rem; grid-column: 1/-1; }
-.hours-col h4 { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mint); margin-bottom: 0.75rem; }
-.hours-col p, .hours-col address { font-size: 0.9rem; color: rgba(253,252,248,0.68); line-height: 1.9; font-style: normal; }
-.hours-col a { color: var(--mint-pale); text-decoration: none; }
-.motto { font-family: var(--font-display); font-style: italic; color: var(--mint); font-size: 0.85rem; margin-top: 0.5rem; display: block; opacity: 0.8; }
-
-/* ======= THIRD RULE PAGE ======= */
-#thirdrule { background: var(--black); }
-.tr-hero { min-height: calc(100vh - 64px); display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem; position: relative; overflow: hidden; background: linear-gradient(145deg,#020704 0%,#0a1a0c 50%,#071008 100%); }
-.tr-hero-content { position: relative; z-index: 1; max-width: 660px; }
-.tr-exclusive { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); border: 1px solid rgba(201,168,76,0.35); padding: 6px 14px; margin-bottom: 2rem; }
-.tr-exclusive::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
-.tr-hero h2 { font-family: var(--font-display); font-size: clamp(3rem,7vw,6rem); font-weight: 900; line-height: 1; color: var(--warm-white); margin-bottom: 0.5rem; }
-.tr-hero h2 .th3 { color: var(--mint); font-style: italic; }
-.tr-hero-sub { font-size: 1.05rem; color: rgba(253,252,248,0.62); max-width: 540px; margin: 1.5rem 0 2.5rem; line-height: 1.85; }
-.tr-specs-hero { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(77,191,138,0.1); margin-bottom: 2.5rem; max-width: 560px; }
-.tr-spec-cell { background: rgba(10,13,10,0.85); padding: 1.25rem 1rem; }
-.tr-spec-cell-label { font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mint); display: block; margin-bottom: 0.4rem; }
-.tr-spec-cell-val { font-size: 0.85rem; color: var(--cream); line-height: 1.4; }
-.tr-hero-visual { position: absolute; right: 0; top: 0; bottom: 0; width: 40%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.tr-hero-visual::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#020704 0%,transparent 40%); z-index: 1; }
-.tr-big-3 { font-family: var(--font-display); font-size: 30vw; font-weight: 900; font-style: italic; color: var(--mint); opacity: 0.04; line-height: 1; position: absolute; right: -3vw; }
-
-.tr-story { background: var(--jungle); padding: 6rem 4rem; display: grid; grid-template-columns: 3fr 2fr; gap: 5rem; position: relative; overflow: hidden; }
-.tr-story h2 { font-family: var(--font-display); font-size: clamp(1.8rem,3vw,2.6rem); font-weight: 900; color: var(--warm-white); margin-bottom: 1.25rem; line-height: 1.15; }
-.tr-story h2 em { color: var(--mint); font-style: italic; }
-.tr-story p { color: rgba(253,252,248,0.7); font-size: 0.95rem; line-height: 1.95; margin-bottom: 1.25rem; }
-.tr-story strong { color: var(--mint-pale); }
-.tr-quote { border-left: 2px solid var(--mint); padding: 1rem 1.5rem; margin: 2rem 0; font-family: var(--font-display); font-style: italic; font-size: 1.05rem; color: var(--mint-pale); line-height: 1.72; }
-.tr-quote cite { display: block; font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint); font-style: normal; margin-top: 0.75rem; }
-
-.tr-sidebar-card { background: rgba(10,13,10,0.7); border: 1px solid rgba(77,191,138,0.15); padding: 1.75rem; margin-bottom: 1.25rem; }
-.tr-sidebar-card h4 { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mint); margin-bottom: 0.75rem; }
-.tr-sidebar-card p { font-size: 0.875rem; color: rgba(253,252,248,0.62); line-height: 1.8; }
-.spec-table { width: 100%; border-collapse: collapse; }
-.spec-table tr { border-bottom: 1px solid rgba(77,191,138,0.1); }
-.spec-table tr:last-child { border-bottom: none; }
-.spec-table td { padding: 0.6rem 0; font-size: 0.875rem; }
-.spec-table td:first-child { font-family: var(--font-sans); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mint); width: 38%; }
-.spec-table td:last-child { color: rgba(253,252,248,0.72); }
-
-.tr-cta { background: var(--dark); padding: 5rem 4rem; text-align: center; position: relative; overflow: hidden; border-top: 1px solid rgba(77,191,138,0.1); }
-.tr-cta h2 { font-family: var(--font-display); font-size: clamp(2rem,4vw,3.2rem); font-weight: 900; color: var(--warm-white); margin-bottom: 1rem; line-height: 1.2; }
-.tr-cta h2 em { color: var(--mint); font-style: italic; }
-.tr-cta p { color: rgba(253,252,248,0.62); max-width: 480px; margin: 0 auto 2rem; font-size: 0.95rem; }
-
-/* ======= LOCATOR ======= */
-#locator { background: var(--warm-white); }
-.locator-hero { background: var(--jungle); padding: 6rem 4rem 4rem; text-align: center; }
-.locator-hero h2 { font-family: var(--font-display); font-size: clamp(2.2rem,4.5vw,3.6rem); font-weight: 900; color: var(--warm-white); line-height: 1.1; max-width: 700px; margin: 0 auto; }
-.locator-hero h2 em { color: var(--mint); font-style: italic; }
-.locator-hero p { color: rgba(253,252,248,0.62); max-width: 560px; margin: 1rem auto 0; }
-.locator-panel { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem; }
-.locator-search input { width: 100%; padding: 16px 20px; font-family: var(--font-body); font-size: 1rem; border: 1px solid var(--border); border-radius: 4px; outline: none; }
-.locator-search input:focus { border-color: var(--teal); }
-.locator-status { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 1rem 0; text-align: center; }
-.locator-list { display: flex; flex-direction: column; gap: 1rem; }
-.locator-card { border: 1px solid var(--border); background: var(--cream); padding: 1.25rem 1.5rem; border-radius: 4px; }
-.locator-card h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--black); margin: 0 0 0.4rem; }
-.locator-card .loc-addr { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
-.locator-card .loc-meta { margin-top: 0.5rem; font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.05em; }
-.locator-card .loc-meta a { color: var(--teal); text-decoration: none; margin-right: 1rem; }
-.locator-card .loc-meta a:hover { text-decoration: underline; }
-.locator-note { text-align: center; padding: 0 1.5rem 4rem; font-size: 0.9rem; color: var(--text-muted); }
-
-/* ======= ABOUT ======= */
-#about { background: var(--warm-white); }
-.about-hero { background: var(--dark); padding: 7rem 4rem 5rem; min-height: 48vh; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
-.about-hero h2 { font-family: var(--font-display); font-size: clamp(2.5rem,5vw,4.5rem); font-weight: 900; color: var(--warm-white); line-height: 1.05; max-width: 640px; position: relative; z-index: 1; }
-.about-hero h2 em { color: var(--mint); font-style: italic; }
-.about-hero p { color: rgba(253,252,248,0.62); max-width: 520px; margin-top: 1.25rem; position: relative; z-index: 1; }
-.about-body { padding: 5rem 4rem; display: grid; grid-template-columns: 3fr 2fr; gap: 5rem; }
-.about-main h2 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--black); margin-bottom: 1.25rem; line-height: 1.2; margin-top: 2.5rem; }
-.about-main h2:first-child { margin-top: 0; }
-.about-main p { color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.95rem; line-height: 1.9; }
-.about-main p strong { color: var(--text); font-weight: 700; }
-.sidebar-card { background: var(--forest); padding: 1.75rem; margin-bottom: 1.25rem; border-left: 3px solid var(--mint); }
-.sidebar-card h4 { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mint); margin-bottom: 0.75rem; }
-.sidebar-card p { font-size: 0.875rem; color: rgba(253,252,248,0.7); line-height: 1.8; }
-.mission-strip { background: var(--mint); padding: 4rem; text-align: center; }
-.mission-strip h2 { font-family: var(--font-display); font-size: clamp(1.5rem,3vw,2.5rem); font-weight: 900; font-style: italic; color: var(--black); max-width: 700px; margin: 0 auto; line-height: 1.3; }
-.mission-strip p { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(10,13,10,0.5); margin-top: 1rem; }
-
-/* ======= COTM ======= */
-#cotm { background: var(--cream); }
-.cotm-hero { background: var(--black); padding: 7rem 4rem 5rem; min-height: 42vh; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
-.cotm-hero h2 { font-family: var(--font-display); font-size: clamp(2.5rem,5vw,4rem); font-weight: 900; color: var(--warm-white); line-height: 1.05; max-width: 600px; position: relative; z-index: 1; }
-.cotm-hero h2 em { color: var(--mint); font-style: italic; }
-.cotm-hero p { color: rgba(253,252,248,0.62); max-width: 500px; margin-top: 1rem; position: relative; z-index: 1; }
-.cotm-perks { background: var(--forest); padding: 4rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 2.5rem; position: relative; overflow: hidden; border-bottom: 1px solid rgba(77,191,138,0.12); }
-.perk h4 { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mint); margin-bottom: 0.6rem; }
-.perk p { font-size: 0.9rem; color: rgba(253,252,248,0.68); line-height: 1.85; }
-.cotm-selection { padding: 5rem 4rem; }
-.cotm-selection h2 { font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: var(--black); margin-bottom: 0.5rem; }
-.cotm-selection > p { color: var(--text-muted); margin-bottom: 3rem; font-size: 0.95rem; }
-.cigar-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 1.5rem; margin-bottom: 3rem; }
-.cigar-card { background: var(--warm-white); border: 1px solid var(--border); padding: 1.75rem; }
-.cigar-card::before { content: ''; display: block; width: 28px; height: 2px; background: var(--mint); margin-bottom: 1rem; }
-.cigar-card h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--black); margin-bottom: 0.5rem; line-height: 1.3; }
-.cigar-meta { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.75rem; }
-.cigar-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.8; }
-.cotm-archive { padding: 0 4rem 5rem; }
-.cotm-archive h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--black); margin-bottom: 1.5rem; }
-.archive-list { display: flex; flex-direction: column; gap: 0.9rem; }
-.archive-row { display: grid; grid-template-columns: 90px 1fr; gap: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
-.archive-row strong { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
-.archive-row span { color: var(--text-muted); line-height: 1.6; }
-@media (max-width: 700px) { .archive-row { grid-template-columns: 1fr; gap: 0.25rem; } }
-.cotm-cta { background: var(--dark); padding: 5rem 4rem; text-align: center; position: relative; overflow: hidden; }
-.cotm-cta h2 { font-family: var(--font-display); font-size: clamp(1.8rem,3.5vw,3rem); font-weight: 900; color: var(--warm-white); margin-bottom: 1rem; line-height: 1.2; }
-.cotm-cta h2 em { color: var(--mint); font-style: italic; }
-.cotm-cta p { color: rgba(253,252,248,0.62); max-width: 480px; margin: 0 auto 2rem; font-size: 0.95rem; }
-
-/* ======= TRS EMAIL MODAL ======= */
-.trs-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,27,22,0.72); z-index: 200; align-items: center; justify-content: center; padding: 1.5rem; }
-.trs-modal-overlay.open { display: flex; }
-.trs-modal { background: var(--warm-white); max-width: 420px; width: 100%; padding: 2.5rem 2rem 2rem; position: relative; border-top: 3px solid var(--mint); }
-.trs-modal-close { position: absolute; top: 0.75rem; right: 1rem; background: none; border: none; font-size: 1.5rem; line-height: 1; color: var(--text-muted); cursor: pointer; }
-.trs-modal-close:hover { color: var(--black); }
-.trs-modal h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; color: var(--black); margin-bottom: 0.5rem; }
-.trs-modal > p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; }
-.trs-modal-form { display: flex; flex-direction: column; gap: 0.75rem; }
-.trs-modal-form input { background: #fff; border: 1px solid var(--border); padding: 12px 14px; color: var(--text); font-family: var(--font-body); font-size: 0.9rem; outline: none; border-radius: 3px; width: 100%; }
-.trs-modal-form input:focus { border-color: var(--teal); }
-.trs-modal-form button { margin-top: 0.5rem; }
-.trs-modal-msg { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.05em; line-height: 1.5; color: #b03020; display: none; }
-
-/* ======= EVENTS ======= */
-#events { background: var(--warm-white); }
-.events-hero { background: var(--jungle); padding: 7rem 4rem 5rem; min-height: 38vh; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
-.events-hero h2 { font-family: var(--font-display); font-size: clamp(2.5rem,5vw,4rem); font-weight: 900; color: var(--warm-white); line-height: 1.05; position: relative; z-index: 1; }
-.events-hero h2 em { color: var(--mint); font-style: italic; }
-.events-hero p { color: rgba(253,252,248,0.62); margin-top: 1rem; max-width: 520px; position: relative; z-index: 1; }
-.events-grid { padding: 5rem 4rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(300px,100%),1fr)); gap: 2rem; }
-.event-card { border: 1px solid var(--border); padding: 2rem; background: var(--warm-white); position: relative; overflow: hidden; }
-.event-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--mint); }
-.event-day { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.6rem; }
-.event-card h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--black); margin-bottom: 0.75rem; line-height: 1.25; }
-.event-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; }
-.event-list { margin-top: 0.75rem; padding-left: 0; list-style: none; }
-.event-list li { font-size: 0.875rem; color: var(--text-muted); padding: 0.35rem 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
-.event-list li:last-child { border-bottom: none; }
-.event-list .date { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.08em; color: var(--teal); font-weight: 600; white-space: nowrap; margin-left: 1rem; }
-
-@keyframes trPulseGlow { 0%,100% { box-shadow: 0 0 0 rgba(201,168,76,0); } 50% { box-shadow: 0 0 26px rgba(201,168,76,0.45); } }
-.event-card.featured { grid-column: span 2; border: 2px solid var(--gold); background: linear-gradient(135deg, rgba(201,168,76,0.12), var(--warm-white) 60%); animation: trPulseGlow 3.2s ease-in-out infinite; scroll-margin-top: 84px; }
-.event-card.featured::after { background: var(--gold); height: 4px; }
-.event-card.featured h3 { font-size: 1.55rem; }
-.event-ribbon { position: absolute; top: 18px; right: -40px; width: 170px; text-align: center; background: var(--gold); color: var(--black); font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 0; transform: rotate(35deg); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-.tr-back-badge { animation: trPulseGlow 2.6s ease-in-out infinite; }
-@media (max-width: 700px) { .event-card.featured { grid-column: 1 / -1; } .event-ribbon { right: -46px; } }
-.events-note { background: var(--forest); padding: 3rem 4rem; text-align: center; }
-.events-note p { color: rgba(253,252,248,0.7); font-size: 0.95rem; margin-bottom: 1.5rem; }
-.events-note strong { color: var(--mint); }
-
-/* ======= CONTACT ======= */
-#contact { background: var(--cream); }
-.contact-hero { background: var(--black); padding: 7rem 4rem 5rem; min-height: 33vh; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
-.contact-hero h2 { font-family: var(--font-display); font-size: clamp(2.5rem,5vw,4rem); font-weight: 900; color: var(--warm-white); line-height: 1.05; position: relative; z-index: 1; }
-.contact-hero h2 em { color: var(--mint); font-style: italic; }
-.contact-hero p { color: rgba(253,252,248,0.62); margin-top: 1rem; position: relative; z-index: 1; }
-.contact-grid { padding: 5rem 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
-.contact-info h2 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--black); margin-bottom: 2rem; }
-.contact-block { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
-.contact-block:last-child { border-bottom: none; }
-.contact-block h4 { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.6rem; }
-.contact-block p, .contact-block address { font-size: 0.95rem; color: var(--text); line-height: 1.85; font-style: normal; }
-.contact-block a { color: var(--teal); }
-.cotm-lead-form { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; max-width: 340px; }
-.cotm-lead-form input { background: var(--warm-white); border: 1px solid var(--border); padding: 11px 14px; color: var(--text); font-family: var(--font-body); font-size: 0.9rem; outline: none; border-radius: 3px; }
-.cotm-lead-form input:focus { border-color: var(--teal); }
-.cotm-lead-form .cotm-lead-msg { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.05em; line-height: 1.5; }
-.cotm-lead-form .cotm-lead-msg.ok { color: var(--teal); }
-.cotm-lead-form .cotm-lead-msg.err { color: #b03020; }
-.map-placeholder { background: var(--forest); border: 1px solid rgba(77,191,138,0.15); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; min-height: 380px; font-family: var(--font-sans); font-size: 11px; text-align: center; padding: 2rem; }
-.map-placeholder strong { color: rgba(253,252,248,0.5); letter-spacing: 0.08em; font-size: 12px; }
-.map-placeholder p { color: rgba(253,252,248,0.3); max-width: 220px; line-height: 1.6; font-size: 12px; }
-
-/* ======= INSIDER ======= */
-#insider { background: var(--black); }
-.insider-hero { min-height: calc(100vh - 64px); display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem; position: relative; overflow: hidden; background: linear-gradient(155deg,#020704 0%,#0a1a0c 60%,#020704 100%); }
-.insider-content { max-width: 600px; position: relative; z-index: 1; }
-.insider-content h2 { font-family: var(--font-display); font-size: clamp(2.5rem,5vw,4.5rem); font-weight: 900; color: var(--warm-white); line-height: 1.05; margin-bottom: 1.5rem; }
-.insider-content h2 em { color: var(--mint); font-style: italic; }
-.insider-content p { color: rgba(253,252,248,0.65); font-size: 1rem; line-height: 1.9; margin-bottom: 1rem; }
-.insider-perks { margin: 2rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
-.insider-perk { display: flex; align-items: flex-start; gap: 1rem; font-size: 0.9rem; color: rgba(253,252,248,0.75); }
-.perk-dot { width: 6px; height: 6px; background: var(--mint); border-radius: 50%; margin-top: 0.55rem; flex-shrink: 0; }
-.signup-form { margin-top: 2.5rem; display: flex; max-width: 480px; border: 1px solid rgba(77,191,138,0.35); }
-.signup-form input { flex: 1; background: rgba(255,255,255,0.04); border: none; padding: 14px 18px; color: var(--cream); font-family: var(--font-body); font-size: 0.9rem; outline: none; }
-.signup-form input::placeholder { color: rgba(253,252,248,0.25); }
-.signup-form button { background: var(--mint); color: var(--black); border: none; padding: 14px 24px; font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.signup-form button:hover { background: var(--mint-pale); color: var(--forest); }
-.form-note { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.08em; color: rgba(253,252,248,0.22); margin-top: 0.75rem; }
-.insider-tagline { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(77,191,138,0.15); font-family: var(--font-display); font-style: italic; color: var(--mint); font-size: 1.1rem; opacity: 0.8; }
-
-/* FOOTER */
-.site-footer { background: var(--black); border-top: 1px solid rgba(77,191,138,0.1); padding: 2rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-.footer-copy { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.08em; color: rgba(253,252,248,0.25); }
-.footer-motto { font-family: var(--font-display); font-style: italic; color: var(--mint); font-size: 0.9rem; opacity: 0.65; }
-
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-  .value-strip,.tr-home,.cotm-home,.testimonials,.hours-bar,.about-body,.cotm-perks,.contact-grid,.tr-story { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2rem; }
-  .hero,.about-hero,.cotm-hero,.events-hero,.contact-hero,.insider-hero,.tr-hero { padding: 5rem 1.5rem 3rem; }
-  .events-grid,.cotm-selection { padding: 3rem 1.5rem; }
-  .cotm-archive { padding: 0 1.5rem 3rem; }
-  .mission-strip,.events-note,.cotm-cta,.tr-cta { padding: 3rem 1.5rem; }
-  .site-footer { padding: 2rem 1.5rem; }
-  .hours-bar h2 { grid-column: 1; }
-  .signup-form { flex-direction: column; }
-  .tr-specs-hero { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
-}
-
-/* HAMBURGER & MOBILE NAV */
-.nav-hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none; z-index: 200; flex-shrink: 0; }
-.nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--mint); border-radius: 2px; transition: all 0.3s; }
-.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-hamburger.open span:nth-child(2) { opacity: 0; }
-.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-.nav-mobile { display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; background: var(--black); z-index: 150; overflow-y: auto; padding: 2rem 1.5rem; flex-direction: column; }
-.nav-mobile.open { display: flex; }
-.nav-mobile a { font-family: var(--font-sans); font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.65); text-decoration: none; padding: 1.1rem 0; border-bottom: 1px solid rgba(37,159,138,0.12); display: flex; align-items: center; justify-content: space-between; }
-.nav-mobile a::after { content: '→'; color: rgba(37,159,138,0.35); }
-.nav-mobile-title { font-family: var(--font-display); font-size: 1.1rem; color: var(--mint); font-weight: 700; text-transform: uppercase; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(37,159,138,0.2); letter-spacing: 0.06em; }
-.nav-highlight-teal { color: #259f8a !important; }
-.nav-highlight-gold { color: #c9a84c !important; }
-@media (max-width: 800px) {
-  .nav-hamburger { display: flex; }
-  .nav-links { display: none !important; }
-  .site-nav > img { display: none; }
-}
-/* The full desktop nav needs ~1120px; below that, use the hamburger menu instead of wrapping */
-.nav-links a { white-space: nowrap; }
-@media (max-width: 1150px) {
-  .nav-hamburger { display: flex; }
-  .nav-links { display: none !important; }
-}
-</style>
-
-  <!-- ═══════════════════════════════════════
-       SEO & LOCAL BUSINESS META TAGS
-  ═══════════════════════════════════════ -->
-
-  <!-- Primary Meta -->
-  <meta name="description" content="The Tobacco Center — Williamsport's premier boutique cigar lounge. Veteran-owned & Woman-owned. Premium cigars, comfortable lounge, Cigar of the Month Club. 21 W Church St, Williamsport PA. Est. 1977.">
-  <meta name="keywords" content="cigar shop Williamsport PA, cigar lounge Williamsport, boutique cigars Pennsylvania, tobacco shop Williamsport, cigar of the month club, veteran owned cigar shop, woman owned cigar shop, cigars near me, The Tobacco Center, pipe tobacco Williamsport">
-  <meta name="googlebot" content="index, follow">
-  <meta name="author" content="The Tobacco Center LLC">
-  <meta name="robots" content="index, follow">
-  <meta name="geo.region" content="US-PA">
-  <meta name="geo.placename" content="Williamsport, Pennsylvania">
-  <meta name="geo.position" content="41.2412;-77.0011">
-  <meta name="ICBM" content="41.2412, -77.0011">
-
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://thetobaccocenter.com/">
-
-  <!-- Open Graph (Facebook, LinkedIn sharing) -->
-  <meta property="og:type" content="business.business">
-  <meta property="og:title" content="The Tobacco Center — Williamsport's Boutique Cigar Lounge">
-  <meta property="og:description" content="Premium boutique cigars, comfortable lounge, and the Cigar of the Month Club. Veteran-owned & Woman-owned. 21 W Church St, Williamsport PA.">
-  <meta property="og:url" content="https://thetobaccocenter.com/">
-  <meta property="og:site_name" content="The Tobacco Center">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://thetobaccocenter.com/og-image.jpg">
-  <meta property="business:contact_data:street_address" content="21 W Church St">
-  <meta property="business:contact_data:locality" content="Williamsport">
-  <meta property="business:contact_data:region" content="PA">
-  <meta property="business:contact_data:postal_code" content="17701">
-  <meta property="business:contact_data:country_name" content="United States">
-  <meta property="business:contact_data:phone_number" content="+15703227766">
-  <meta property="business:hours:day" content="Monday">
-  <meta property="business:hours:start" content="09:00">
-  <meta property="business:hours:end" content="19:00">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="The Tobacco Center — Williamsport PA">
-  <meta name="twitter:description" content="Boutique cigars, comfortable lounge, Veteran-owned & Woman-owned. 21 W Church St, Williamsport PA.">
-  <meta name="twitter:image" content="https://thetobaccocenter.com/og-image.jpg">
-
-  <!-- Local Business Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TobaccoShop",
-  "name": "The Tobacco Center",
-  "alternateName": [
-    "The Tobacco Center LLC",
-    "TTC Williamsport"
-  ],
-  "description": "Williamsport's premier boutique cigar lounge. Veteran-owned and Woman-owned. Premium boutique cigars, comfortable lounge, and exclusive Cigar of the Month Club. Established 1977, new ownership 2025.",
-  "url": "https://thetobaccocenter.com",
+  "name": "Lycoming Cigar Authority",
+  "alternateName": ["The Tobacco Center", "LCA Williamsport"],
+  "description": "Williamsport's boutique cigar lounge. Veteran-Owned and Woman-Owned. Hand-picked premium cigars, a comfortable lounge and the Cigar of the Month Club. Formerly The Tobacco Center, established 1977.",
+  "url": "https://lycomingcigarauthority.com/",
   "telephone": "+1-570-322-7766",
   "email": "gray@thetobaccocenter.com",
   "foundingDate": "1977",
   "slogan": "tabacarius qui curat",
-  "logo": "https://thetobaccocenter.com/logo.webp",
-  "image": "https://thetobaccocenter.com/logo.webp",
+  "logo": "https://lycomingcigarauthority.com/brand/lca-logo.png",
+  "image": "https://lycomingcigarauthority.com/og-image.jpg",
   "priceRange": "$$",
-  "currenciesAccepted": "USD",
-  "paymentAccepted": "Cash, Credit Card",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "21 W Church St",
-    "addressLocality": "Williamsport",
-    "addressRegion": "PA",
-    "postalCode": "17701",
-    "addressCountry": "US"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 41.2412,
-    "longitude": -77.0011
-  },
+  "address": {"@type": "PostalAddress", "streetAddress": "21 W Church St", "addressLocality": "Williamsport", "addressRegion": "PA", "postalCode": "17701", "addressCountry": "US"},
+  "geo": {"@type": "GeoCoordinates", "latitude": 41.2412, "longitude": -77.0011},
   "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday"
-      ],
-      "opens": "11:00",
-      "closes": "21:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "11:00",
-      "closes": "22:00"
-    }
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "11:00", "closes": "21:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "11:00", "closes": "22:00"}
   ],
-  "sameAs": [
-    "https://www.facebook.com/TheTobaccoCenter/",
-    "https://www.instagram.com/thetobaccocenter/",
-    "https://www.youtube.com/@TheTobaccocenter/"
-  ],
-  "hasMap": "https://maps.google.com/?q=The+Tobacco+Center+21+W+Church+St+Williamsport+PA",
-  "keywords": "cigar shop, cigar lounge, boutique cigars, tobacco shop, pipe tobacco, cigar of the month, Williamsport PA",
-  "additionalType": [
-    "http://www.productontology.org/doc/Cigar",
-    "http://www.productontology.org/doc/Tobacco_shop"
-  ],
-  "areaServed": {
-    "@type": "GeoCircle",
-    "geoMidpoint": {
-      "@type": "GeoCoordinates",
-      "latitude": 41.2412,
-      "longitude": -77.0011
-    },
-    "geoRadius": "80000"
-  },
-  "founder": [
-    {
-      "@type": "Person",
-      "name": "Gray Hogan",
-      "jobTitle": "Owner & Proprietor",
-      "description": "100% Permanent & Total Service-Disabled Navy Veteran"
-    },
-    {
-      "@type": "Person",
-      "name": "Jennifer Hogan",
-      "jobTitle": "Operations Manager & Co-Owner"
-    }
-  ],
-  "award": [
-    "Veteran-Owned Small Business",
-    "Woman-Owned Small Business"
-  ]
+  "sameAs": ["https://www.facebook.com/TheTobaccoCenter/", "https://www.instagram.com/thetobaccocenter/", "https://www.youtube.com/@TheTobaccocenter/"]
 }
 </script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#f6f1e7;--paper:#fbf8f2;--forest:#266353;--deep:#13302a;--deeper:#0d231e;
+  --copper:#966132;--copper-lt:#c58a52;--sage:#b5d5cd;--sage-pale:#e4eee9;--ink:#1d2b27;--muted:#4b5d57;
+  --display:'Playfair Display',Georgia,serif;--sans:'Josefin Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper)}
+img{max-width:100%;height:auto}
+a{color:var(--forest)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem}
+.eyebrow{display:block;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);margin-bottom:.8rem;font-weight:600}
+h1,h2,h3{font-family:var(--display);color:var(--deep);line-height:1.15}
+h1{font-size:clamp(2.4rem,5.5vw,4rem);font-weight:900}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;margin-bottom:1rem}
+h3{font-size:1.35rem;font-weight:700;margin-bottom:.4rem}
+h1 em,h2 em{color:var(--forest);font-style:italic}
+p+p{margin-top:.9rem}
+section{padding:5rem 0;position:relative;overflow:hidden}
+.btn{display:inline-block;font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:14px 26px;border-radius:4px;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s}
+.btn-primary{background:var(--forest);color:#fff}
+.btn-primary:hover{background:var(--deep)}
+.btn-ghost{background:transparent;color:var(--forest);border-color:rgba(38,99,83,.45)}
+.btn-ghost:hover{border-color:var(--copper);color:var(--copper)}
+.on-dark .btn-ghost{color:var(--cream);border-color:rgba(246,241,231,.4)}
+.on-dark .btn-ghost:hover{color:var(--copper-lt);border-color:var(--copper-lt)}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.leaf{position:absolute;pointer-events:none;user-select:none;opacity:.07;z-index:0}
+.rel{position:relative;z-index:1}
 
-  <!-- Breadcrumb Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://thetobaccocenter.com"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "The Third Rule",
-        "item": "https://thetobaccocenter.com/#thirdrule"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Cigar of the Month Club",
-        "item": "https://thetobaccocenter.com/#cotm"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "Events",
-        "item": "https://thetobaccocenter.com/#events"
-      },
-      {
-        "@type": "ListItem",
-        "position": 5,
-        "name": "Contact",
-        "item": "https://thetobaccocenter.com/#contact"
-      }
-    ]
-  }
-  </script>
+/* header */
+.site-head{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid rgba(38,99,83,.18)}
+.site-head .wrap{display:flex;align-items:center;gap:1.2rem;height:76px;max-width:1320px}
+.site-head .logo img{height:58px;width:auto;display:block}
+.nav{display:flex;gap:1.1rem;list-style:none;margin-left:auto;align-items:center}
+.nav a{white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);text-decoration:none}
+.nav a:hover{color:var(--copper)}
+.nav .nav-btn{border:1px solid rgba(38,99,83,.45);border-radius:4px;padding:7px 12px;background:rgba(181,213,205,.35)}
+.humidor-badge{display:flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid rgba(150,97,50,.35);border-radius:20px;font-size:14px;color:var(--copper);white-space:nowrap}
+.hb-dot{width:7px;height:7px;border-radius:50%;background:var(--forest)}
+.humidor-badge.hb-stale .hb-dot{background:#c0563b}
+.burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2px;background:var(--forest);margin:5px 0}
+@media(max-width:1180px){
+  .humidor-badge{display:none}
+  .burger{display:block}
+  .nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:flex-start;padding:1rem 1.5rem 1.5rem;gap:1rem;border-bottom:1px solid rgba(38,99,83,.18)}
+  .nav.open{display:flex}
+}
 
+/* hero */
+.hero{background:var(--cream);padding:4.5rem 0 5rem}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero p.lede{font-size:1.2rem;color:var(--muted);max-width:34rem;margin-top:1.2rem}
+.hero-logo{text-align:center}
+.hero-logo img{width:100%;max-width:460px}
+.badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.badges span{font-size:14px;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(150,97,50,.4);color:var(--copper);padding:5px 12px;border-radius:20px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-logo{order:-1}.hero-logo img{max-width:320px}}
+
+/* name change strip */
+.strip{background:var(--forest);color:var(--cream);padding:1.6rem 0;text-align:center}
+.strip p{font-size:1.1rem;max-width:56rem;margin:0 auto}
+.strip strong{color:#fff}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem}
+.card{background:#fff;border:1px solid rgba(38,99,83,.15);border-radius:8px;padding:1.6rem}
+.card p{color:var(--muted)}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+
+/* dark sections */
+.on-dark{background:var(--deep);color:rgba(246,241,231,.85)}
+.on-dark h2,.on-dark h3{color:var(--cream)}
+.on-dark h2 em{color:var(--sage)}
+.on-dark .eyebrow{color:var(--copper-lt)}
+.on-dark .card{background:rgba(255,255,255,.04);border-color:rgba(181,213,205,.18)}
+.on-dark .card p{color:rgba(246,241,231,.75)}
+.on-dark a{color:var(--sage)}
+
+/* club */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.6rem}
+.fact{border-top:2px solid var(--copper-lt);padding-top:.6rem}
+.fact b{display:block;font-family:var(--display);font-size:1.8rem;color:var(--cream)}
+.fact span{font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,1fr)}}
+.picks{list-style:none;margin-top:1rem}
+.picks li{padding:.8rem 0;border-bottom:1px solid rgba(181,213,205,.15)}
+.picks li b{color:var(--cream);font-family:var(--display);font-size:1.1rem}
+.picks li span{display:block;font-size:15px;color:rgba(246,241,231,.65)}
+details{margin-top:1.6rem;border:1px solid rgba(181,213,205,.2);border-radius:6px;padding:1rem 1.2rem}
+summary{cursor:pointer;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:15px;color:var(--sage)}
+.archive-row{display:grid;grid-template-columns:90px 1fr;gap:1rem;padding:.6rem 0;border-bottom:1px solid rgba(181,213,205,.1);font-size:15px}
+.archive-row strong{color:var(--copper-lt)}
+.join{background:var(--cream);color:var(--ink);border-radius:8px;padding:1.8rem;margin-top:2rem}
+.join h3{color:var(--deep)}
+.join p{color:var(--muted)}
+.join .fields{display:grid;gap:.7rem;margin-top:1rem}
+.join input{font:inherit;font-size:16px;padding:12px 14px;border:1px solid rgba(38,99,83,.3);border-radius:4px;background:#fff}
+.cotm-lead-msg{display:none;margin-top:.8rem;font-size:15px}
+.cotm-lead-msg.ok{color:var(--forest)}.cotm-lead-msg.err{color:#a3402a}
+blockquote{font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--deep);border-left:3px solid var(--copper);padding-left:1rem;margin-top:1.2rem}
+blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);margin-top:.3rem}
+
+/* third rule */
+.tr-specs{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.2rem;margin-top:1.2rem;font-size:16px}
+.tr-specs dt{font-weight:600;color:var(--copper);text-transform:uppercase;letter-spacing:.08em;font-size:14px;padding-top:2px}
+.band img{border-radius:6px;box-shadow:0 8px 30px rgba(19,48,42,.25)}
+.locator{background:#fff;border:1px solid rgba(38,99,83,.15);border-radius:8px;padding:1.6rem;margin-top:2.5rem}
+.locator input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid rgba(38,99,83,.3);border-radius:4px;margin-top:.8rem}
+.locator-status{font-size:15px;color:var(--muted);margin:.8rem 0}
+.locator-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.locator-card{border:1px solid rgba(38,99,83,.15);border-radius:6px;padding:1rem;font-size:15px}
+.locator-card h4{font-family:var(--display);font-size:1.1rem;color:var(--deep)}
+.loc-meta{display:flex;gap:1rem;margin-top:.4rem}
+
+/* events */
+.event b{display:block;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.4rem}
+
+/* visit */
+.hours{width:100%;border-collapse:collapse;margin-top:.6rem}
+.hours td{padding:.45rem 0;border-bottom:1px solid rgba(38,99,83,.12)}
+.hours td:last-child{text-align:right}
+.contact-list{list-style:none;margin-top:1rem}
+.contact-list li{padding:.35rem 0}
+.contact-list b{display:inline-block;min-width:88px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.insider{background:var(--sage-pale);border-radius:8px;padding:1.8rem;margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between}
+.insider p{max-width:40rem;color:var(--muted)}
+
+/* age gate */
+#age-gate{position:fixed;inset:0;z-index:9999;background:var(--cream);display:flex;align-items:center;justify-content:center;padding:2rem;text-align:center}
+#age-gate .box{max-width:460px}
+#age-gate img.gate-logo{width:260px;max-width:72%;margin:0 auto 1.5rem;display:block}
+#age-gate p{color:var(--muted);margin:.6rem 0 1.6rem}
+#age-gate small{display:block;margin-top:1.4rem;font-size:13px;color:#6b7a75}
+</style>
+<link rel="stylesheet" href="/brand/lca.css">
 </head>
 <body>
 <noscript>
-  <div style="font-family:Georgia;padding:2rem;background:#001b16;color:white;max-width:800px;margin:0 auto">
-    <h2>The Tobacco Center — Cigar Lounge | Williamsport, PA</h2>
-    <p>Veteran-Owned &amp; Woman-Owned boutique cigar lounge at 21 W Church St, Williamsport, PA 17701.</p>
-    <p>Hours: Monday–Thursday 11AM–9PM | Friday–Saturday 11AM–10PM | Sunday Closed</p>
-    <p>Phone: (570) 322-7766</p>
+  <div style="padding:2rem;max-width:800px;margin:0 auto">
+    <h2>Lycoming Cigar Authority, Williamsport, PA</h2>
+    <p>Boutique cigar lounge at 21 W Church St, Williamsport, PA 17701. Formerly The Tobacco Center. Phone (570) 322-7766. Tobacco products are for adults 21+ only.</p>
   </div>
 </noscript>
-<!-- AGE GATE -->
-<div id="age-gate" style="position:fixed;inset:0;z-index:9999;background:#001b16;display:flex;align-items:center;justify-content:center;padding:2rem;">
-  <div style="max-width:480px;width:100%;text-align:center;position:relative;">
 
-    <!-- Monstera leaf decorations -->
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute;left:-15%;top:-20%;width:55%;opacity:0.07;pointer-events:none;">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute;right:-15%;bottom:-20%;width:45%;opacity:0.06;pointer-events:none;">
-
-    <!-- Logo -->
-    <div style="width:90px;height:90px;margin:0 auto 2rem;border:1px solid rgba(37,159,138,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(37,159,138,0.05);">
-      <svg viewBox="0 0 60 60" fill="none" style="width:48px;height:48px;opacity:0.8;">
-        <circle cx="30" cy="30" r="28" stroke="#259f8a" stroke-width="1.5"/>
-        <text x="30" y="36" font-family="Georgia,serif" font-size="13" font-weight="900" fill="#259f8a" text-anchor="middle" font-style="italic">TTC</text>
-      </svg>
+<!-- AGE GATE: same session key as the shop page and brand/lca.js -->
+<div id="age-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="box">
+    <img class="gate-logo" src="/brand/lca-logo-sm.webp" alt="Lycoming Cigar Authority" width="360" height="244">
+    <h2 id="gate-title">You must be 21 or older.</h2>
+    <p>We sell tobacco products to adults only. By entering, you confirm you are 21 years of age or older.</p>
+    <div class="btns" style="justify-content:center;margin-top:0">
+      <button class="btn btn-primary" onclick="enterSite()">Yes, I am 21+</button>
+      <button class="btn btn-ghost" onclick="denySite()">No, take me back</button>
     </div>
-
-    <!-- Rule -->
-    <div style="width:40px;height:2px;background:#259f8a;margin:0 auto 1.5rem;"></div>
-
-    <!-- Heading -->
-    <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;color:#f7fffe;line-height:1.1;margin-bottom:0.75rem;">You Must Be <em style="color:#259f8a;font-style:italic;">21 or Older</em></h2>
-    <p style="font-family:'Libre Baskerville',Georgia,serif;font-size:0.9rem;color:rgba(253,252,248,0.6);line-height:1.8;margin-bottom:2.5rem;">The Tobacco Center sells tobacco products for adults only. By entering, you confirm you are 21 years of age or older.</p>
-
-    <!-- Buttons -->
-    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;">
-      <button onclick="enterSite()" style="font-family:'Josefin Sans',sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;background:#259f8a;color:#001b16;padding:15px 36px;border:none;cursor:pointer;font-weight:600;">Yes, I Am 21+</button>
-      <button onclick="denySite()" style="font-family:'Josefin Sans',sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;background:transparent;color:rgba(253,252,248,0.5);padding:14px 36px;border:1px solid rgba(253,252,248,0.15);cursor:pointer;">No, Take Me Back</button>
-    </div>
-
-    <!-- Fine print -->
-    <p style="font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(253,252,248,0.2);line-height:1.7;">The Tobacco Center LLC · 21 W Church St, Williamsport, PA<br>Tobacco products are intended for adults 21+ only.</p>
+    <small>Lycoming Cigar Authority · 21 W Church St, Williamsport, PA · Tobacco products are for adults 21+ only.</small>
   </div>
 </div>
-
 <script>
-  (function() {
-    // Check session — don't show again if already verified this session
-    if (sessionStorage.getItem('ttc-age-verified') === 'yes') {
-      document.getElementById('age-gate').style.display = 'none';
-    }
-  })();
-
-  function enterSite() {
-    sessionStorage.setItem('ttc-age-verified', 'yes');
-    var gate = document.getElementById('age-gate');
-    gate.style.transition = 'opacity 0.4s ease';
-    gate.style.opacity = '0';
-    setTimeout(function() { gate.style.display = 'none'; }, 400);
-  }
-
-  function denySite() {
-    window.location.href = 'https://www.google.com';
-  }
+  if (sessionStorage.getItem('ttc-age-verified') === 'yes') document.getElementById('age-gate').style.display = 'none';
+  function enterSite(){ sessionStorage.setItem('ttc-age-verified','yes'); var g=document.getElementById('age-gate'); g.style.transition='opacity .3s'; g.style.opacity='0'; setTimeout(function(){ g.style.display='none'; },300); }
+  function denySite(){ window.location.href='https://www.google.com'; }
 </script>
-<!-- END AGE GATE -->
 
-
-<!-- NAV -->
-<nav class="site-nav">
-  <a href="#home" class="nav-logo">The Tobacco Center <span>tabacarius qui curat</span></a>
-  <div id="humidor-badge" class="humidor-badge" title="Live humidor conditions">
-    <span class="hb-dot"></span>
-    <span id="hb-temp">--°F</span>
-    <span class="hb-sep">·</span>
-    <span id="hb-rh">--% RH</span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#thirdrule">The Third Rule</a></li>
-    <li><a href="#locator">Find It Near You</a></li>
-    <li><a href="/virtual_humidor.html" title="See what's in the shop's humidor right now" style="background:rgba(37,159,138,0.12);border:1px solid rgba(37,159,138,0.35);padding:4px 12px;border-radius:4px;color:#259f8a;">Virtual Humidor</a></li>
-    <li><a href="/pipe-cellar.html" title="Browse our current pipe tobacco" style="background:rgba(37,159,138,0.12);border:1px solid rgba(37,159,138,0.35);padding:4px 12px;border-radius:4px;color:#259f8a;">The Pipe Cellar</a></li>
-    <li><a href="/customer_humidor.html" title="Log in to see everything you've purchased" style="background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.4);padding:4px 12px;border-radius:4px;color:#c9a84c;">My Humidor</a></li>
-    <li><a href="#contact">Visit Us</a></li>
-    <li><a href="podcast.html">Podcast</a></li>
-  </ul>
-  <img src="/logo.webp" alt="The Tobacco Center" style="height:50px;width:50px;object-fit:contain;flex-shrink:0;margin-left:1rem;opacity:0.95;">
-
-  <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" onclick="toggleMobileNav()">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- MOBILE NAV OVERLAY -->
-<div class="nav-mobile" id="nav-mobile">
-  <div class="nav-mobile-title">The Tobacco Center</div>
-  <a href="/virtual_humidor.html" class="nav-highlight-teal">🌿 Virtual Humidor</a>
-  <a href="/pipe-cellar.html" class="nav-highlight-teal">🪈 The Pipe Cellar</a>
-  <a href="/customer_humidor.html" class="nav-highlight-gold">⭐ My Humidor</a>
-  <a href="#thirdrule" onclick="closeMobileNav()">The Third Rule</a>
-  <a href="#locator" onclick="closeMobileNav()">Find It Near You</a>
-  <a href="#about" onclick="closeMobileNav()">About Us</a>
-  <a href="#cotm" onclick="closeMobileNav()">COTM Club</a>
-  <a href="#events" onclick="closeMobileNav()">Events</a>
-  <a href="#contact" onclick="closeMobileNav()">Visit Us</a>
-  <a href="#insider" onclick="closeMobileNav()">Insiders</a>
-  <a href="podcast.html">Podcast</a>
-  <a href="/graveyard.html" class="nav-highlight-gold">⚰️ The Graveyard</a>
-  <a href="/support.html" class="nav-highlight-teal">🤝 Support the Shop</a>
-</div>
-
-
-<!-- ════════ HOME ════════ -->
-<section class="page-section" id="home">
-  <div class="hero">
-    <a href="#thirdrule" class="announce-bar">The Third Rule Is Back In The Humidor →</a>
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-4%;top:3%;width:52%;opacity:0.06;">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:-6%;bottom:-8%;width:38%;opacity:0.045;">
-    <div class="hero-rule"></div>
-    <h1>Williamsport's Premier <em>Cigar Lounge.</em></h1>
-    <p class="hero-sub">Premium boutique cigars. A lounge worth settling into. Every stick in our humidor was chosen because it earns its place — rare, curated, and worth every dollar.</p>
-    <div class="hero-badges">
-      <span class="badge-pill">Veteran-Owned</span>
-      <span class="badge-pill">Woman-Owned</span>
-      <span class="badge-pill">Est. 1977 · New Chapter 2025</span>
-      <span class="badge-pill">21 W Church St · Williamsport, PA</span>
+<header class="site-head">
+  <div class="wrap">
+    <a href="#home" class="logo" aria-label="Lycoming Cigar Authority home"><img src="/brand/lca-logo-sm.webp" alt="Lycoming Cigar Authority" width="153" height="104"></a>
+    <div id="humidor-badge" class="humidor-badge" title="Live conditions in our walk-in humidor">
+      <span class="hb-dot"></span><span id="hb-temp">--°F</span><span>·</span><span id="hb-rh">--% RH</span>
     </div>
-    <div class="hero-ctas">
-      <a href="http://eepurl.com/jEkdTk" target="_blank" rel="noopener" class="btn-primary">Join the Insider List</a>
-      <a href="#thirdrule" class="btn-ghost">The Third Rule →</a>
-    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    <ul class="nav" id="nav">
+      <li><a href="/virtual_humidor.html">Humidor</a></li>
+      <li><a href="/pipe-cellar.html">Pipe Cellar</a></li>
+      <li><a href="#cotm">The Club</a></li>
+      <li><a href="#thirdrule">The Third Rule</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="/podcast.html">Podcast</a></li>
+      <li><a href="#contact">Visit</a></li>
+      <li><a href="/customer_humidor.html" class="nav-btn">My Humidor</a></li>
+    </ul>
   </div>
+</header>
 
-  <div class="value-strip">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-1%;bottom:-15%;width:28%;opacity:0.07;">
-    <div class="value-item"><h3>Boutique Only.</h3><p>We don't carry filler brands. Every stick in our humidor was chosen because it earns its place — rare, curated, and worth every dollar.</p></div>
-    <div class="value-item"><h3>Concierge Service.</h3><p>Walk in not knowing what you want. Walk out with exactly the right cigar. We'll take you through the humidor personally — no rush, no pressure.</p></div>
-    <div class="value-item"><h3>Stay a While.</h3><p>Two big screens. Comfortable seating. Home of the PA Pipe Club, Billtown Chapter. Watch us on <a href="https://www.youtube.com/@TheTobaccocenter/" style="color:var(--mint-pale);text-decoration:underline;">YouTube</a> before you even walk in.</p></div>
-  </div>
-
-  <div class="tr-home">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:-4%;top:0;width:35%;opacity:0.07;">
-    <div style="position:relative;z-index:1;">
-      <span class="eyebrow">Our Private Label · Born Here, Now Statewide</span>
-      <h2>Introducing <em>The Third Rule.</em></h2>
-      <p>Gray Hogan's personal cigar — blended by Karen Berger, the "Queen of Cigars," to his exact specifications. An AJ Fernandez Cameroon wrapper over a rich Nicaraguan Oscuro binder, with double ligero filler from Estelí, Nicaragua.</p>
-      <p>Bold, complex, and built to stand out. Back in stock at the shop, and still available at select shops across PA.</p>
-      <div class="spec-stack">
-        <div class="spec-row"><strong>Wrapper</strong>AJ Fernandez Cameroon</div>
-        <div class="spec-row"><strong>Binder</strong>Nicaraguan Oscuro</div>
-        <div class="spec-row"><strong>Filler</strong>Double Ligero · Estelí, Nicaragua</div>
+<main>
+<section class="hero" id="home">
+  <img src="/monstera-leaf.webp" alt="" aria-hidden="true" class="leaf" style="right:-6%;top:-10%;width:42%" loading="lazy">
+  <div class="wrap rel">
+    <div>
+      <span class="eyebrow">Williamsport, PA · Since 1977</span>
+      <h1>Williamsport's <em>boutique</em> cigar lounge.</h1>
+      <p class="lede">Hand-picked cigars, a lounge worth settling into, and people who learn what you smoke. Same shop at 21 W Church St, under a new name.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/virtual_humidor.html">See what's in the humidor</a>
+        <a class="btn btn-ghost" href="#contact">Plan a visit</a>
       </div>
-      <a href="#thirdrule" class="btn-primary">The Full Story →</a>
-      <a href="/virtual_humidor.html" class="btn-primary" style="margin-left:10px;background:transparent;border:1px solid rgba(37,159,138,0.5);color:var(--mint)">Virtual Humidor →</a>
-      <p style="margin-top:1.25rem;font-size:0.85rem;"><a href="#locator" style="color:var(--mint);text-decoration:underline;">Now wholesaling statewide — find The Third Rule near you →</a></p>
+      <div class="badges"><span>Veteran-Owned</span><span>Woman-Owned</span><span>Est. 1977</span></div>
     </div>
-    <div class="tr-box" style="position:relative">
-      <a href="#thirdrule" style="position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:10;text-decoration:none;cursor:pointer;">
-        <div style="text-align:center">
-          <div class="tr-back-badge" style="color:white;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:18px;letter-spacing:0.3em;text-transform:uppercase;border:2px solid var(--gold);padding:10px 24px;margin-bottom:8px;border-radius:2px;">Now Available</div>
-          <div style="color:rgba(255,255,255,0.75);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-family:'Josefin Sans',sans-serif">In the humidor now →</div>
-        </div>
-      </a>
-      <img src="/third-rule-band.jpg" alt="The Third Rule cigars with official band" style="width:100%;height:auto;display:block;border-radius:0;">
-      <div class="tr-box-label">The Third Rule · Private Label · The Tobacco Center</div>
-    </div>
-  </div>
-
-  <div class="cotm-home">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-2%;top:-8%;width:30%;opacity:0.05;">
-    <div style="position:relative;z-index:1;">
-      <span class="eyebrow dark-teal">Cigar of the Month Club</span>
-      <h2>$50 a Month. <em>Curated by Us.</em></h2>
-      <p>Every first Friday of the month, members pick up a hand-selected flight of premium and rare cigars — including exclusive releases you won't find anywhere else in the region.</p>
-      <p>Plus 10% off all tobacco, access to members-only lounge events, and first dibs on limited drops. Membership is exclusive and capped. If a spot opens, you'll want to already be on the list.</p>
-      <a href="#cotm" class="btn-gold">See This Month's Selection →</a>
-    </div>
-    <div class="cotm-stats">
-      <div><span class="stat-num">$50</span><span class="stat-label">Per month</span></div>
-      <div><span class="stat-num">10%</span><span class="stat-label">Member discount</span></div>
-      <div><span class="stat-num">4–5</span><span class="stat-label">Cigars per box</span></div>
-      <div><span class="stat-num">1st Fri</span><span class="stat-label">Box pickup day</span></div>
-    </div>
-  </div>
-
-  <div class="testimonials">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-3%;bottom:-8%;width:35%;opacity:0.05;">
-    <div class="testimonial"><blockquote>"Knowledgeable owner and staff. Great selection of boutique cigars. They give you a tour and explain the whole humidor. Comfortable lounge area."</blockquote><cite>— Michael J., Yelp</cite></div>
-    <div class="testimonial"><blockquote>"They don't carry the crappy cigars just to fill the shop. Well priced, and the owner gives you top notch customer service."</blockquote><cite>— John S., Yahoo Local</cite></div>
-  </div>
-
-  <div class="hours-bar">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:0;bottom:-5%;width:25%;opacity:0.08;">
-    <h2>Come Find Us.</h2>
-    <div class="hours-col"><h4>Hours</h4><p>Monday – Thursday: 11:00 AM – 9:00 PM<br>Friday – Saturday: 11:00 AM – 10:00 PM<br><br>Sunday: Closed</p></div>
-    <div class="hours-col"><h4>Location</h4><address>21 W Church St<br>Williamsport, PA 17701<br><br><a href="tel:5703227766">(570) 322-7766</a></address></div>
-    <div class="hours-col"><h4>Find Us Online</h4><p><a href="https://www.facebook.com/TheTobaccoCenter/">Facebook: @TheTobaccoCenter</a><br><br><a href="https://www.instagram.com/thetobaccocenter/">Instagram: @thetobaccocenter</a></p><span class="motto">tabacarius qui curat</span></div>
+    <div class="hero-logo"><img src="/brand/lca-logo.webp" alt="Lycoming Cigar Authority logo" width="1000" height="677"></div>
   </div>
 </section>
 
-<!-- ════════ THE THIRD RULE ════════ -->
-<section class="page-section" id="thirdrule">
-  <div class="tr-hero">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:-4%;top:8%;width:32%;opacity:0.09;">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:22%;top:-8%;width:24%;opacity:0.06;">
-    <div class="tr-hero-content">
-      <div class="tr-exclusive">Born at The Tobacco Center · Now Wholesaling Across PA</div>
-      <h2>The <span class="th3">Th3rd</span> Rule</h2>
-      <p class="tr-hero-sub">Gray Hogan's personal cigar, blended by Karen Berger — the "Queen of Cigars." Bold, complex, and built to stand out in any humidor. Find it here, or at select shops across Pennsylvania.</p>
-      <div class="tr-specs-hero">
-        <div class="tr-spec-cell"><span class="tr-spec-cell-label">Wrapper</span><span class="tr-spec-cell-val">AJ Fernandez Cameroon</span></div>
-        <div class="tr-spec-cell"><span class="tr-spec-cell-label">Binder</span><span class="tr-spec-cell-val">Nicaraguan Oscuro</span></div>
-        <div class="tr-spec-cell"><span class="tr-spec-cell-label">Filler</span><span class="tr-spec-cell-val">Double Ligero · Estelí, NIC</span></div>
-      </div>
-      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-        <a href="#contact" class="btn-primary">Come Try It</a>
-        <a href="#insider" class="btn-ghost">Get Insider Alerts</a>
-      </div>
+<div class="strip">
+  <div class="wrap"><p><strong>The Tobacco Center is now Lycoming Cigar Authority.</strong> Same shop, same address, same people. Your club membership and My Humidor login stay the same.</p></div>
+</div>
 
-      <div style="margin-top:3rem;width:100%;max-width:620px;">
-        <img src="/third-rule-band.jpg" alt="The Third Rule cigars with official band" style="width:100%;height:auto;display:block;box-shadow:0 4px 32px rgba(0,0,0,0.7);border:1px solid rgba(37,159,138,0.15);">
-        <p style="font-family:var(--font-sans);font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(224,254,248,0.3);margin-top:0.6rem;text-align:center;">The Official Cigar Band — Designed by Jennifer Hogan</p>
+<section id="about">
+  <div class="wrap">
+    <span class="eyebrow">Why people drive here</span>
+    <h2>Every cigar <em>earns its place.</em></h2>
+    <div class="grid3">
+      <div class="card"><h3>Boutique only</h3><p>No filler brands. Small-batch makers like RoMa Craft, Foundation and Stolen Throne, plus exclusives you won't find elsewhere in the region.</p></div>
+      <div class="card"><h3>We walk the humidor with you</h3><p>Not sure what you want? Tell us what you like and we'll take you through the humidor. No rush, no pressure.</p></div>
+      <div class="card"><h3>Stay a while</h3><p>Comfortable seats, two big screens and good company. Home of the PA Pipe Club, Billtown Chapter.</p></div>
+    </div>
+    <div class="split" style="margin-top:3.5rem">
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h3 style="font-size:1.7rem">We didn't start a cigar shop. We saved one.</h3>
+        <p>This shop has served Williamsport from 21 W Church St since 1977, most of that time as The Tobacco Center. Gray and Jennifer Hogan took it over in 2025 and reopened with a ribbon cutting on Veterans Day, November 11, 2025.</p>
+        <p>Gray is a 100% Permanent &amp; Total Service-Disabled Navy veteran and a cigar smoker of more than 30 years. Jennifer, co-owner and Operations Manager, designed the lounge and the brand. Together they grew the humidor around boutique makers and built the business on knowing customers by name.</p>
+        <p>In 2027 the shop took the name Lycoming Cigar Authority. The address, the people and the humidor are the same.</p>
+      </div>
+      <div>
+        <blockquote>"Knowledgeable owner and staff. Great selection of boutique cigars. They give you a tour and explain the whole humidor."<cite>Michael J., Yelp</cite></blockquote>
+        <blockquote>"They don't carry the crappy cigars just to fill the shop. Well priced, and the owner gives you top notch customer service."<cite>John S., Yahoo Local</cite></blockquote>
+        <p style="margin-top:1.4rem"><a href="/support.html">Leave us a review or support the shop →</a></p>
       </div>
     </div>
   </div>
+</section>
 
-  <div style="background:#001b16;padding:3rem 4rem;text-align:center;border-top:1px solid rgba(37,159,138,0.15);border-bottom:1px solid rgba(37,159,138,0.15);">
-    <span style="font-family:var(--font-sans);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#259f8a;display:block;margin-bottom:1.5rem;">The Cigar Band</span>
-    <img src="/third-rule-band.jpg" alt="The Third Rule cigars with official band" style="max-width:780px;width:100%;box-shadow:0 4px 32px rgba(0,0,0,0.5);display:block;margin:0 auto;">
-    <p style="font-family:var(--font-sans);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(224,254,248,0.35);margin-top:1.25rem;">Designed by Jennifer Hogan · The Tobacco Center · Williamsport, PA</p>
-  </div>
-
-  <div class="tr-story">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-4%;top:8%;width:32%;opacity:0.09;">
-    <div style="position:relative;z-index:1;">
-      <span class="eyebrow">The Story Behind the Cigar</span>
-      <h2>Discipline, Standards, and a <em>Serious Smoke.</em></h2>
-      <p>The Third Rule isn't a house cigar that exists to fill a shelf. It's the result of a real collaboration between The Tobacco Center's owner Gray Hogan — a cigar smoker of more than 30 years — and one of the most respected blenders in the world.</p>
-      <p>Gray brought a precise vision, shaped by three decades of smoking, collecting, and chasing down the right blend: a cigar bold enough to stand out, balanced enough to reward the patient smoker. He took that vision to Karen Berger at her factory in Estelí, Nicaragua, and together they built something worth talking about.</p>
-      <p>The cigar is headlined by a rare AJ Fernandez Cameroon wrapper, known for its distinctive spice and subtle sweetness. Beneath that sits a rich Nicaraguan Oscuro binder and a potent double ligero filler from the legendary growing region of Estelí. This cigar packs a serious punch. It's not for the timid, and it's not trying to be.</p>
-      <div class="tr-quote">
-        "I wanted something new — a blend I'd thought about for years and finally had the chance to build. Bold double ligero filler, a dark, oily Oscuro binder, and AJ Fernandez — a name you can trust — behind the Cameroon wrapper. I'm genuinely proud of this cigar. So far, nobody's told me they don't prefer it."
-        <cite>— Gray Hogan, Owner, The Tobacco Center</cite>
+<section class="on-dark" id="cotm">
+  <img src="/monstera-leaf.webp" alt="" aria-hidden="true" class="leaf" style="left:-8%;bottom:-12%;width:36%;opacity:.05" loading="lazy">
+  <div class="wrap rel split">
+    <div>
+      <span class="eyebrow">Cigar of the Month Club</span>
+      <h2>$50 a month. <em>Picked by Gray.</em></h2>
+      <p>Each first Friday, members pick up a box of hand-selected premium and rare cigars, including shop exclusives you won't find anywhere else in the region. Membership is capped, and when it's full we keep a waitlist.</p>
+      <div class="facts">
+        <div class="fact"><b>$50</b><span>Per month</span></div>
+        <div class="fact"><b>4–5</b><span>Cigars a box</span></div>
+        <div class="fact"><b>10%</b><span>Off all tobacco</span></div>
+        <div class="fact"><b>1st Fri</b><span>Pickup day</span></div>
       </div>
-      <p>Named after The Tobacco Center's 3rd Lounge Rule — the heart of what makes this place what it is — The Third Rule was born right here, exclusive to us from day one. It's since grown beyond our humidor: The Third Rule is now wholesaled to select tobacco shops across Pennsylvania, so more smokers can get their hands on it.</p>
-      <p><strong>Available in singles and bundles.</strong> <a href="#locator" style="color:var(--mint);text-decoration:underline;">Find a store near you →</a></p>
+      <p style="margin-top:1.4rem">Members also get the Discovery Box, a lounge humidor of rotating rare and classic cigars to smoke free or leave a stick for another member, plus members-only events and first dibs on limited drops.</p>
+      <div class="join" id="join">
+        <h3>Hold my spot</h3>
+        <p>Leave your name and number and we'll call or text when a spot opens.</p>
+        <div class="fields">
+          <input type="text" id="cotm-lead-name" placeholder="Your name" autocomplete="name">
+          <input type="tel" id="cotm-lead-phone" placeholder="Phone number" autocomplete="tel">
+          <input type="email" id="cotm-lead-email" placeholder="Email (optional)" autocomplete="email">
+          <button type="button" class="btn btn-primary" id="cotm-lead-btn" onclick="submitCotmLead()">Hold my spot</button>
+        </div>
+        <div id="cotm-lead-msg" class="cotm-lead-msg"></div>
+      </div>
     </div>
     <div>
-      <div class="tr-sidebar-card">
-        <h4>Product Specifications</h4>
-        <table class="spec-table">
-          <tr><td>Name</td><td>The Third Rule</td></tr>
-          <tr><td>Blender</td><td>Karen Berger</td></tr>
-          <tr><td>Wrapper</td><td>AJ Fernandez Cameroon</td></tr>
-          <tr><td>Binder</td><td>Nicaraguan Oscuro</td></tr>
-          <tr><td>Filler</td><td>Double Ligero, Estelí, Nicaragua</td></tr>
-          <tr><td>Formats</td><td>Singles &amp; Bundles</td></tr>
-          <tr><td>Availability</td><td>The Tobacco Center + select PA retailers</td></tr>
-        </table>
+      <span class="eyebrow">December 2026 · The Wish List Collection</span>
+      <ul class="picks">
+        <li><b>Red Rider</b><span>Privada/LCA Exclusive · LCA #158. Privada's December tradition, blended with AJ Fernandez.</span></li>
+        <li><b>Raspberry Beret</b><span>LCA Vault · El Titan de Bronze. Nicaraguan Habano, candied ginger, cedar, vanilla.</span></li>
+        <li><b>Watch Series, Red &amp; Blue GMT</b><span>LCA Vault · Raices Cubanas. Creamy nuts, cedar, light espresso, cocoa.</span></li>
+        <li><b>Christmas Cookies</b><span>LCA #159 · Rested in Privada bourbon barrels, in one of three wrappers.</span></li>
+        <li><b>The Third Rule</b><span>Our own house blend. AJ Fernandez Cameroon wrapper, double ligero Estelí filler.</span></li>
+      </ul>
+      <p style="margin-top:1rem"><a href="/december-cotm.html">Full tasting notes for December →</a></p>
+      <details>
+        <summary>Every box so far</summary>
+        <div class="archive-row"><strong>Dec 2025</strong><span>The Appreciation Collection — LCA Red Ryder 2025, LCA+ D'Crossier Lumina, New World Dorado, K Decadencia No. 1, RoMa Craft CroMagnon (PA Broadleaf)</span></div>
+<div class="archive-row"><strong>Feb 2026</strong><span>The Heavy Hitters Collection — LCA Culebra, LCA Super Sea Monkey, Powstanie San Andres, K-Fire by Karen Berger</span></div>
+<div class="archive-row"><strong>Mar 2026</strong><span>Luck of the Leaf — LCA Milk Shake (Lake Edition), The Purple People Eater, LFD Double Claro Candela, Arturo Fuente Candela Lonsdale, RoMa Craft Fomorian</span></div>
+<div class="archive-row"><strong>Apr 2026</strong><span>The Boutique Powerhouse Collection — Stolen Throne Crook of the Crown, LCA Year of Ed, LCA The G.O.A.T., Cavalier Genève Paca 3yr, Tradecraft Azorian Corona Gorda</span></div>
+<div class="archive-row"><strong>May 2026</strong><span>Privada/LCA Cajun Microwave #143, Privada/LCA BBQ Pig 2026 #142, Crowned Heads Tennessee Waltz, Crowned Heads La Imperiosa Magicos, Chip's Mystery Pick</span></div>
+<div class="archive-row"><strong>Jun 2026</strong><span>Privada Not Brian LCA #144, Bucket de Pepe LCA #145, Casa Magna D. Magnus II Tiberius, JDN Antaño CT, Quesada España</span></div>
+<div class="archive-row"><strong>Jul 2026</strong><span>One-Year Anniversary Edition — Privada Moon Traveler LCA #146, Fuego LCA #148, W.A. Fireworks LCA #147, King Musa El Negro Maduro Toro, King Musa Empire</span></div>
+<div class="archive-row"><strong>Aug 2026</strong><span>The Grand Slam Collection — Apex LCA #149, Supermarket Sushi LCA #150, Fable Fourth Prime Mersenne, Guaimaro Robusto, Dissident bLoc Lonsdale</span></div>
+<div class="archive-row"><strong>Sep 2026</strong><span>The Knockout Collection — Killer Cameroon LCA #151, Newsboys LCA #152, 601 Blue Label Maduro 20th Anniversary, Espinosa Crema Rabito, Espinosa Knuckle Sandwich Puro Nicaragua</span></div>
+<div class="archive-row"><strong>Oct 2026</strong><span>The Land of Oz — Coco Berry LCA #154, Mexican Chocolate LCA #153, Oz Family Cigars Maracana Gordo, Oz Family Cigars Karatoba Robusto Extra, Crowned Heads Broadway Toro</span></div>
+<div class="archive-row"><strong>Nov 2026</strong><span>The Thanksgiving Feast Collection — Turducken 2026 LCA #155, Pumpkin Spice LCA #156, Gravy LCA #157, Asylum Schizo Maduro, Asylum Schizo (Natural), Privada Farm Rolled Maduro</span></div>
+<div class="archive-row"><strong>Dec 2026</strong><span>The Wish List Collection — Red Rider LCA #158, LCA Vault Raspberry Beret &amp; Watch Series Red &amp; Blue GMT, Christmas Cookies LCA #159, The Third Rule</span></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="thirdrule">
+  <div class="wrap">
+    <div class="split" style="align-items:center">
+      <div>
+        <span class="eyebrow">Our private label</span>
+        <h2>The <em>Third Rule.</em></h2>
+        <p>Gray's own cigar, blended with Karen Berger, the "Queen of Cigars," at her factory in Estelí, Nicaragua. Bold, dark and built for the patient smoker. It's named for house rule #3: no politics, no religion, don't be a dick.</p>
+        <dl class="tr-specs">
+          <dt>Wrapper</dt><dd>AJ Fernandez Cameroon</dd>
+          <dt>Binder</dt><dd>Nicaraguan Oscuro</dd>
+          <dt>Filler</dt><dd>Double Ligero, Estelí</dd>
+          <dt>Formats</dt><dd>Singles and bundles</dd>
+        </dl>
+        <blockquote>"I wanted a blend I'd thought about for years and finally had the chance to build. I'm genuinely proud of this cigar."<cite>Gray Hogan, owner</cite></blockquote>
       </div>
-      <div class="tr-sidebar-card">
-        <h4>About Karen Berger</h4>
-        <p>Known as the "Queen of Cigars," Karen Berger is a world-renowned blender and the driving force behind K. by Karen Berger. Based in Estelí, Nicaragua, she is one of the few women leading a major cigar operation — celebrated for her mastery of traditional Nicaraguan tobacco.</p>
-      </div>
-      <div class="tr-sidebar-card">
-        <h4>Now Wholesaling Statewide</h4>
-        <p>Born at The Tobacco Center, 21 W Church St, Williamsport, PA — and now carried by select tobacco shops across Pennsylvania. <a href="#locator" style="color:var(--mint);">See where to find it →</a></p>
-      </div>
+      <div class="band"><img src="/third-rule-band.jpg" alt="The Third Rule cigars with the band designed by Jennifer Hogan" loading="lazy"></div>
     </div>
-  </div>
-
-  <div class="tr-cta">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:-2%;bottom:-8%;width:28%;opacity:0.07;">
-    <span class="eyebrow">Now Available Across Pennsylvania</span>
-    <h2>The Third Rule Is <em>Waiting for You.</em></h2>
-    <p>Singles and bundles available in-store at The Tobacco Center, and now at select tobacco shops statewide. Stop in, ask for it by name, or find a location near you.</p>
-    <a href="#locator" class="btn-primary">Find a Store Near You</a>
-    &nbsp;&nbsp;
-    <a href="#contact" class="btn-ghost">Or Visit Us · 21 W Church St</a>
+    <div class="locator" id="locator">
+      <h3>Find The Third Rule near you</h3>
+      <p style="color:var(--muted)">It started here and is now carried by select shops across Pennsylvania. Search by city, zip or shop name.</p>
+      <input type="text" id="locator-search" placeholder="City, zip or shop name" oninput="filterLocatorStores()" aria-label="Search stores">
+      <div id="locator-status" class="locator-status"></div>
+      <div id="locator-list" class="locator-list"></div>
+      <p style="margin-top:1.2rem;font-size:15px">Own a shop? <a href="/third-rule-wholesale.html">See wholesale terms for The Third Rule →</a></p>
+    </div>
   </div>
 </section>
 
-<!-- ════════ THIRD RULE LOCATOR ════════ -->
-<section class="page-section" id="locator">
-  <div class="locator-hero">
-    <span class="eyebrow">Find The Third Rule</span>
-    <h2>Now Available <em>Across Pennsylvania.</em></h2>
-    <p>The Third Rule started as a Tobacco Center exclusive — now it's carried by select tobacco shops statewide. Search by city or zip to find a location near you.</p>
-  </div>
-
-  <div class="locator-panel">
-    <div class="locator-search">
-      <input type="text" id="locator-search" placeholder="Search by city or zip code…" oninput="filterLocatorStores()">
+<section class="on-dark" id="events">
+  <div class="wrap">
+    <span class="eyebrow">In the lounge</span>
+    <h2>Something's <em>always happening.</em></h2>
+    <p style="max-width:44rem">No event needed. Pull up a chair any day we're open. Dates for these are posted on our <a href="https://www.facebook.com/TheTobaccoCenter/" target="_blank" rel="noopener">Facebook page</a> and the board in the lounge.</p>
+    <div class="grid3">
+      <div class="card event"><b>First Friday</b><h3>Club release</h3><p>Members pick up the new box. Not a member? Stop in, see what's inside and ask about the list.</p></div>
+      <div class="card event"><b>Monthly · $25</b><h3>Palate Clinic</h3><p>A guided tasting for beginners and regulars: wrapper comparisons, vitolas and boutique picks. Call to reserve a seat.</p></div>
+      <div class="card event"><b>Monthly · $30 store-credit buy-in</b><h3>Poker Night</h3><p>Cards in the lounge, 7 PM sharp. Cigars encouraged, good attitude required.</p></div>
+      <div class="card event"><b>Mondays · 6:30 PM</b><h3>Movie Night</h3><p>A classic film, a good cigar and good company in the lounge.</p></div>
+      <div class="card event"><b>Monthly · $10</b><h3>PA Pipe Club, Billtown Chapter</h3><p>Open to every pipe smoker. Bring your pipe and try something from the <a href="/pipe-cellar.html">Pipe Cellar</a>.</p></div>
+      <div class="card event"><b>On air</b><h3>Th3rd Rule Podcast</h3><p>Cigar reviews, industry talk and lounge stories, recorded right here. <a href="/podcast.html">Listen →</a></p></div>
     </div>
-    <div id="locator-status" class="locator-status"></div>
-    <div id="locator-list" class="locator-list"></div>
-  </div>
-
-  <div class="locator-note">
-    <p>Own a shop that wants to carry The Third Rule? <a href="#contact" style="color:var(--mint);text-decoration:underline;">Get in touch</a> about becoming a wholesale account.</p>
   </div>
 </section>
 
-<!-- ════════ ABOUT ════════ -->
-<section class="page-section" id="about">
-  <div class="about-hero">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-2%;top:8%;width:38%;opacity:0.09;">
-    <span class="eyebrow">Our Story</span>
-    <h2>49 Years of History. <em>A New Chapter.</em></h2>
-    <p>The Tobacco Center has been a Williamsport institution since 1977. In 2025, it found its next chapter.</p>
-  </div>
-
-  <div class="about-body">
-    <div class="about-main">
-      <h2>We Didn't Start a Cigar Shop. We Saved One.</h2>
-      <p>The Tobacco Center has been part of Williamsport since 1977 — nearly five decades — going on 50 years of serving the community from 21 W Church Street. When new ownership came in 2025, the goal wasn't to reinvent it. It was to make it everything it always had the potential to be.</p>
-      <p><strong>Gray Hogan</strong> is a 100% Permanent &amp; Total Service-Disabled Navy Veteran. He didn't open a cigar shop because it seemed like a good idea — he opened it because he believed Williamsport deserved a lounge that took the craft seriously. One that treated every customer like they belonged there. One worth driving to.</p>
-      <p><strong>Jennifer Hogan</strong> brings deep operational experience and a designer's eye to everything from the lounge layout to the brand identity. The space you walk into — the warmth of it, the way it's organized, the way it feels — that's her work.</p>
-      <p>Together, they expanded the humidor with boutique brands not found elsewhere in the region, built out a comfortable lounge with two large screens, and established a model built around one thing: knowing their customers by name and knowing what they smoke.</p>
-      <p>They opened with a ribbon cutting on Veterans Day, November 11, 2025. That timing wasn't accidental.</p>
-      <h2>What "Boutique Only" Actually Means</h2>
-      <p>The Tobacco Center does not carry brands to fill space. If a cigar is in the humidor, it earned its place — through quality, through character, through the kind of smoking experience that gives you something to talk about afterward.</p>
-      <p>The selection is weighted toward small-batch, artisan producers: LCA releases, RomaCraft, Foundation, Stolen Throne, and others that most shops in the region don't carry at all. When you walk in, you'll find things you haven't tried. That's deliberate. And if you don't know where to start — that's what we're here for.</p>
-    </div>
-    <div class="about-sidebar">
-      <div class="sidebar-card"><h4>Veteran-Owned</h4><p>Gray Hogan served in the United States Navy and is a 100% P&T Service-Disabled Veteran. The Tobacco Center is proud to support Veteran-owned brands and give back to the Veteran community.</p></div>
-      <div class="sidebar-card"><h4>Woman-Owned</h4><p>Jennifer Hogan is co-owner and Operations Manager. The Tobacco Center is proud to be a Woman-Owned small business.</p></div>
-      <div class="sidebar-card"><h4>Est. 1977</h4><p>Nearly five decades serving Williamsport. New ownership. New energy. Same address.</p></div>
-      <div class="sidebar-card"><h4>PA Pipe Club — Billtown Chapter</h4><p>The Tobacco Center is the proud home of the Pennsylvania Pipe Club, Billtown Chapter. Monthly meetings open to all pipe enthusiasts.</p></div>
-      <div class="sidebar-card"><h4>Our Private Label</h4><p>The Third Rule — Gray's personal cigar, blended by Karen Berger to his exact specifications. Ask for it by name.</p></div>
-    </div>
-  </div>
-
-  <div class="mission-strip">
-    <h2>"The tobacconist who cares."</h2>
-    <p>tabacarius qui curat — The Tobacco Center · Williamsport, PA</p>
-  </div>
-</section>
-
-<!-- ════════ COTM ════════ -->
-<section class="page-section" id="cotm">
-  <div class="cotm-hero">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-2%;bottom:-8%;width:38%;opacity:0.09;">
-    <span class="eyebrow">Cigar of the Month Club</span>
-    <h2>Exclusive Membership. <em>No Exceptions.</em></h2>
-    <p>A monthly flight of hand-selected premium and rare cigars — curated by Gray, picked up on the 1st. Membership is capped. Exclusivity is the point.</p>
-  </div>
-
-  <div class="cotm-perks">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:-2%;bottom:-12%;width:28%;opacity:0.07;">
-    <div class="perk"><h4>Monthly Selection</h4><p>4–5 premium cigars every month — including exclusive LCA drops, boutique releases, and limited-run sticks you won't find anywhere else. Box pickup the first Friday of every month.</p></div>
-    <div class="perk"><h4>10% Member Discount</h4><p>As a COTM member, you get 10% off all tobacco purchases in-store. Every visit. Every stick. Whether you're stocking up or trying something new.</p></div>
-    <div class="perk"><h4>Members' Discovery Box</h4><p>Our community humidor is stocked with rotating rare and classic cigars — free for members to enjoy in the lounge. Try one or leave a stick for a fellow member.</p></div>
-  </div>
-
-  <div class="cotm-selection">
-    <span class="eyebrow dark-teal">December 2026 Selection</span>
-    <h2>The Wish List Collection</h2>
-    <p>Everything on this year's list. Privada's Red Rider is the holiday tradition, now in its fourth year. Raspberry Beret and the Watch Series come from the LCA Vault, the Christmas Cookies come in one of three bourbon-barrel-rested wrappers, and The Third Rule, our own house blend, is your fifth cigar. Don't shoot your eye out. <a href="december-cotm.html" style="color:var(--teal);text-decoration:underline;">Full details &rarr;</a></p>
-    <div class="cigar-grid">
-      <div class="cigar-card"><h3>Red Rider</h3><div class="cigar-meta">Privada/LCA Exclusive · LCA #158</div><p>Privada's December tradition since 2022, blended with AJ Fernandez. Warm spice, caramel, cedar, dried fruit, black pepper.</p></div>
-      <div class="cigar-card"><h3>Raspberry Beret</h3><div class="cigar-meta">LCA Vault · El Titan de Bronze</div><p>A Nicaraguan Habano blend. Oak and spice over creamy smoke, candied ginger, cedar, cinnamon and caramel, finishing on vanilla and crisp apple.</p></div>
-      <div class="cigar-card"><h3>Watch Series — Red &amp; Blue GMT</h3><div class="cigar-meta">LCA Vault · Raices Cubanas</div><p>A nod to the red and blue bezel on a classic GMT watch. Creamy nuts and cedar with soft pepper, light espresso, earth and cocoa.</p></div>
-      <div class="cigar-card"><h3>Christmas Cookies</h3><div class="cigar-meta">LCA #159 · Bourbon Barrel Rested</div><p>Three wrappers — Mexican San Andrés maduro, Ecuadorian Habano Rosado, and US Connecticut Shade — each rested in Privada bourbon barrels. Yours may differ from the next member's.</p></div>
-      <div class="cigar-card"><h3>The Third Rule</h3><div class="cigar-meta">Our Own House Blend</div><p>Named for house rule #3: no politics, no religion, don't be a dick. AJ Fernandez Cameroon wrapper, double ligero Estelí filler.</p></div>
-    </div>
-  </div>
-
-  <div class="cotm-archive">
-    <span class="eyebrow dark-teal">Past Selections</span>
-    <h3>Every Month So Far</h3>
-    <div class="archive-list">
-      <div class="archive-row"><strong>Dec 2025</strong><span>The Appreciation Collection — LCA Red Ryder 2025, LCA+ D'Crossier Lumina, New World Dorado, K Decadencia No. 1, RoMa Craft CroMagnon (PA Broadleaf)</span></div>
-      <div class="archive-row"><strong>Feb 2026</strong><span>The Heavy Hitters Collection — LCA Culebra, LCA Super Sea Monkey, Powstanie San Andres, K-Fire by Karen Berger</span></div>
-      <div class="archive-row"><strong>Mar 2026</strong><span>Luck of the Leaf — LCA Milk Shake (Lake Edition), The Purple People Eater, LFD Double Claro Candela, Arturo Fuente Candela Lonsdale, RoMa Craft Fomorian</span></div>
-      <div class="archive-row"><strong>Apr 2026</strong><span>The Boutique Powerhouse Collection — Stolen Throne Crook of the Crown, LCA Year of Ed, LCA The G.O.A.T., Cavalier Genève Paca 3yr, Tradecraft Azorian Corona Gorda</span></div>
-      <div class="archive-row"><strong>May 2026</strong><span>Privada/LCA Cajun Microwave #143, Privada/LCA BBQ Pig 2026 #142, Crowned Heads Tennessee Waltz, Crowned Heads La Imperiosa Magicos, Chip's Mystery Pick</span></div>
-      <div class="archive-row"><strong>Jun 2026</strong><span>Privada Not Brian LCA #144, Bucket de Pepe LCA #145, Casa Magna D. Magnus II Tiberius, JDN Antaño CT, Quesada España</span></div>
-      <div class="archive-row"><strong>Jul 2026</strong><span>One-Year Anniversary Edition — Privada Moon Traveler LCA #146, Fuego LCA #148, W.A. Fireworks LCA #147, King Musa El Negro Maduro Toro, King Musa Empire</span></div>
-      <div class="archive-row"><strong>Aug 2026</strong><span>The Grand Slam Collection — Apex LCA #149, Supermarket Sushi LCA #150, Fable Fourth Prime Mersenne, Guaimaro Robusto, Dissident bLoc Lonsdale</span></div>
-      <div class="archive-row"><strong>Sep 2026</strong><span>The Knockout Collection — Killer Cameroon LCA #151, Newsboys LCA #152, 601 Blue Label Maduro 20th Anniversary, Espinosa Crema Rabito, Espinosa Knuckle Sandwich Puro Nicaragua</span></div>
-      <div class="archive-row"><strong>Oct 2026</strong><span>The Land of Oz — Coco Berry LCA #154, Mexican Chocolate LCA #153, Oz Family Cigars Maracana Gordo, Oz Family Cigars Karatoba Robusto Extra, Crowned Heads Broadway Toro</span></div>
-      <div class="archive-row"><strong>Nov 2026</strong><span>The Thanksgiving Feast Collection — Turducken 2026 LCA #155, Pumpkin Spice LCA #156, Gravy LCA #157, Asylum Schizo Maduro, Asylum Schizo (Natural), Privada Farm Rolled Maduro</span></div>
-      <div class="archive-row"><strong>Dec 2026</strong><span>The Wish List Collection — Red Rider LCA #158, LCA Vault Raspberry Beret &amp; Watch Series Red &amp; Blue GMT, Christmas Cookies LCA #159, The Third Rule</span></div>
-    </div>
-  </div>
-
-  <div class="cotm-cta">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-2%;top:-5%;width:32%;opacity:0.07;">
-    <span class="eyebrow">Ready to Join?</span>
-    <h2>Membership is <em>$50 a Month.</em></h2>
-    <p>Membership is exclusive and capped. When the club is full, we maintain a waitlist. The best time to get on the list is now.</p>
-    <a href="http://eepurl.com/jEkdTk" target="_blank" rel="noopener" class="btn-primary">Get on the List</a>
-    &nbsp;&nbsp;
-    <a href="#contact" class="btn-ghost">Call Us to Join</a>
-    &nbsp;&nbsp;
-    <button type="button" class="btn-ghost" onclick="openTrsModal()">Email to Join</button>
-  </div>
-</section>
-
-<!-- ════════ TRS EMAIL MODAL ════════ -->
-<div class="trs-modal-overlay" id="trs-modal-overlay" onclick="if(event.target===this)closeTrsModal()">
-  <div class="trs-modal">
-    <button type="button" class="trs-modal-close" onclick="closeTrsModal()" aria-label="Close">&times;</button>
-    <h3>Join the Third Rule Society</h3>
-    <p>Fill in your info below and we'll open an email to us with your details — we'll take it from there.</p>
-    <div class="trs-modal-form">
-      <input type="text" id="trs-modal-name" placeholder="Your name">
-      <input type="tel" id="trs-modal-phone" placeholder="Phone number">
-      <input type="email" id="trs-modal-email" placeholder="Email address">
-      <div id="trs-modal-msg" class="trs-modal-msg"></div>
-      <button type="button" class="btn-primary" onclick="submitTrsModal()">Send Email</button>
-    </div>
-  </div>
-</div>
-
-<!-- ════════ EVENTS ════════ -->
-<section class="page-section" id="events">
-  <div class="events-hero">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-2%;top:0;width:38%;opacity:0.1;">
-    <span class="eyebrow">Lounge Events</span>
-    <h2>Something's Always <em>Happening.</em></h2>
-    <p>The lounge isn't just a place to smoke. It's a place to show up. Regulars, new faces, and the occasional great movie — all welcome.</p>
-  </div>
-
-  <div class="events-grid">
-
-    <div class="event-card">
-      <div class="event-day">First Friday · Sept 4 &amp; Oct 2</div>
-      <h3>Cigar of the Month Club Release</h3>
-      <p>Members pick up their new monthly selection. Stop in, see what's in the box, and stay for a smoke. Not a member? Ask us about the list.</p>
-      <ul class="event-list">
-        <li>September Release <span class="date">Fri, Sept 4</span></li>
-        <li>October Release <span class="date">Fri, Oct 2</span></li>
+<section id="contact">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Visit</span>
+      <h2>We're right <em>downtown.</em></h2>
+      <ul class="contact-list">
+        <li><b>Address</b> <a href="https://maps.google.com/?q=21+W+Church+St,+Williamsport,+PA+17701" target="_blank" rel="noopener">21 W Church St, Williamsport, PA 17701</a></li>
+        <li><b>Phone</b> <a href="tel:5703227766">(570) 322-7766</a></li>
+        <li><b>Email</b> <a href="mailto:gray@thetobaccocenter.com">gray@thetobaccocenter.com</a></li>
+        <li><b>Follow</b> <a href="https://www.facebook.com/TheTobaccoCenter/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/thetobaccocenter/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@TheTobaccocenter/" target="_blank" rel="noopener">YouTube</a></li>
       </ul>
     </div>
-
-    <div class="event-card">
-      <div class="event-day">First Friday · Sept 4 &amp; Oct 2</div>
-      <h3>Privada LCA First Friday Release</h3>
-      <p>Exclusive limited cigar releases drop on the first Friday of the month — available in-store only while supplies last. These go fast. Get on the Insider List to be notified first.</p>
-      <ul class="event-list">
-        <li>September Release <span class="date">Fri, Sept 4</span></li>
-        <li>October Release <span class="date">Fri, Oct 2</span></li>
-      </ul>
+    <div>
+      <h3>Hours</h3>
+      <table class="hours">
+        <tr><td>Monday – Thursday</td><td>11 AM – 9 PM</td></tr>
+        <tr><td>Friday – Saturday</td><td>11 AM – 10 PM</td></tr>
+        <tr><td>Sunday</td><td>Closed</td></tr>
+      </table>
+      <p style="margin-top:1rem;font-size:15px;color:var(--muted)">See what's on the shelves before you come: <a href="/virtual_humidor.html">Virtual Humidor</a> · <a href="/pipe-cellar.html">Pipe Cellar</a>. Bought from us before? <a href="/customer_humidor.html">My Humidor</a> shows every cigar you've purchased.</p>
     </div>
-
-    <div class="event-card">
-      <div class="event-day">Weekly · 6:30 PM</div>
-      <h3>Movie Nights</h3>
-      <p>A classic film, a great cigar, and good company. In the lounge, 6:30 PM.</p>
-      <ul class="event-list">
-        <li>9 to 5 <span class="date">Mon, Sept 7</span></li>
-        <li>Clue <span class="date">Mon, Sept 14</span></li>
-        <li>The Birdcage <span class="date">Mon, Sept 21</span></li>
-        <li>Varsity Blues <span class="date">Mon, Sept 28</span></li>
-        <li>The Hunt for Red October <span class="date">Mon, Oct 5</span></li>
-        <li>Beetlejuice <span class="date">Mon, Oct 12</span></li>
-        <li>Young Frankenstein <span class="date">Mon, Oct 19</span></li>
-        <li>Ghostbusters <span class="date">Mon, Oct 26</span></li>
-      </ul>
-    </div>
-
-    <div class="event-card">
-      <div class="event-day">$25 · 6:30 PM</div>
-      <h3>Palate Clinic: Cigars 101 Tasting</h3>
-      <p>A guided cigar tasting experience for beginners and enthusiasts alike. A deep dive into wrapper comparisons, vitola education, and premium boutique selections. Reserve your seat by calling or stopping in.</p>
-      <ul class="event-list">
-        <li>Cigars 101 Tasting <span class="date">Mon, Sept 8</span></li>
-        <li>Cigars 101 Tasting <span class="date">Wed, Sept 16</span></li>
-        <li>Cigars 101 Tasting <span class="date">Wed, Oct 7</span></li>
-        <li>Cigars 101 Tasting <span class="date">Tue, Oct 14</span></li>
-      </ul>
-    </div>
-
-    <div class="event-card">
-      <div class="event-day">$30 Buy-In (Store Credit) · 7 PM</div>
-      <h3>Poker Night</h3>
-      <p>Shuffle up and deal. Monthly poker nights in the lounge — cigars encouraged, good attitude required. 7 PM sharp.</p>
-      <ul class="event-list">
-        <li>Poker Night <span class="date">Thu, Sept 10</span></li>
-        <li>Poker Night <span class="date">Thu, Oct 8</span></li>
-      </ul>
-    </div>
-
-    <div class="event-card">
-      <div class="event-day">Monthly · 2–5 PM · $10</div>
-      <h3>PA Pipe Club — Billtown Chapter</h3>
-      <p>The Tobacco Center is the proud home of the Pennsylvania Pipe Club, Billtown Chapter. Monthly meetings open to all pipe enthusiasts — bring your pipe, try something from the tin selection, and connect with fellow smokers.</p>
-      <ul class="event-list">
-        <li>Pipe Club Meeting <span class="date">Sun, Sept 20</span></li>
-        <li>Pipe Club Meeting <span class="date">Sun, Oct 18</span></li>
-      </ul>
-    </div>
-
-    <div class="event-card">
-      <div class="event-day">Always Open</div>
-      <h3>The Lounge</h3>
-      <p>No event required. Pull up a chair, pick a great cigar, and stay as long as you like. Two screens. Coffee. Good company.</p>
-      <ul class="event-list">
-        <li>Mon – Thu <span class="date">9 AM – 7 PM</span></li>
-        <li>Fri – Sat <span class="date">9 AM – 8 PM</span></li>
-        <li>Sunday <span class="date">Closed</span></li>
-      </ul>
-    </div>
-
   </div>
-
-  <div class="events-note">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:0;bottom:-8%;width:22%;opacity:0.08;">
-    <p>Events are posted on <strong>Facebook (@TheTobaccoCenter)</strong> and on the events board inside the lounge. Follow along so you don't miss a thing.</p>
-    <a href="https://www.facebook.com/TheTobaccoCenter/" class="btn-primary">Follow on Facebook</a>
-  </div>
-</section>
-
-<!-- ════════ CONTACT ════════ -->
-<section class="page-section" id="contact">
-  <div class="contact-hero">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-2%;top:0;width:36%;opacity:0.08;">
-    <span class="eyebrow">Visit Us</span>
-    <h2>We're Right <em>Downtown.</em></h2>
-    <p>21 W Church Street, Williamsport, PA. Come in, stay a while.</p>
-  </div>
-
-  <div class="contact-grid">
-    <div class="contact-info">
-      <h2>Find The Tobacco Center</h2>
-      <div class="contact-block"><h4>Address</h4><address>21 W Church St<br>Williamsport, PA 17701</address></div>
-      <div class="contact-block"><h4>Phone</h4><p><a href="tel:5703227766">(570) 322-7766</a></p></div>
-      <div class="contact-block"><h4>Email</h4><p><a href="mailto:gray@thetobaccocenter.com">gray@thetobaccocenter.com</a></p></div>
-      <div class="contact-block"><h4>Hours</h4><p>Monday – Thursday: 11:00 AM – 9:00 PM<br>Friday – Saturday: 11:00 AM – 10:00 PM<br>Sunday: Closed</p></div>
-      <div class="contact-block"><h4>Social</h4><p><a href="https://www.facebook.com/TheTobaccoCenter/">Facebook: @TheTobaccoCenter</a><br><a href="https://www.instagram.com/thetobaccocenter/">Instagram: @thetobaccocenter</a><br>
-          <a href="https://www.youtube.com/@TheTobaccocenter/">YouTube: @TheTobaccoCenter</a></p></div>
-      <div class="contact-block">
-        <h4>Membership &amp; COTM Club</h4>
-        <p>To join the Cigar of the Month Club or ask about membership, call or stop in. Membership is handled in person.</p>
-        <div class="cotm-lead-form">
-          <input type="text" id="cotm-lead-name" placeholder="Your name">
-          <input type="tel" id="cotm-lead-phone" placeholder="Phone number">
-          <input type="email" id="cotm-lead-email" placeholder="Email (optional)">
-          <button type="button" class="btn-primary" id="cotm-lead-btn" onclick="submitCotmLead()" style="align-self:flex-start;">Hold my spot</button>
-          <div id="cotm-lead-msg" class="cotm-lead-msg" style="display:none;"></div>
-        </div>
+  <div class="wrap">
+    <div class="insider" id="insider">
+      <div>
+        <h3>Get on the Insider List</h3>
+        <p>New arrivals before they hit the floor, limited drops, club openings and event invites. No spam.</p>
       </div>
-    </div>
-    <div style="border:1px solid rgba(37,159,138,0.2);border-radius:4px;overflow:hidden;min-height:420px;height:100%;">
-      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3000.1695888057106!2d-77.0040799239478!3d41.23986367131914!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89cfa6229e5bc8ef%3A0x7c6fb7c8fe727b45!2sThe%20Tobacco%20Center!5e0!3m2!1sen!2sus!4v1777342009311!5m2!1sen!2sus" width="100%" height="100%" style="border:0;display:block;min-height:420px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a class="btn btn-primary" href="http://eepurl.com/jEkdTk" target="_blank" rel="noopener">Join the list</a>
     </div>
   </div>
 </section>
+</main>
 
-<!-- ════════ INSIDER ════════ -->
-<section class="page-section" id="insider">
-  <div class="insider-hero">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="right:-4%;top:5%;width:42%;opacity:0.08;">
-    <img src="/monstera-leaf.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" class="leaf" style="left:-4%;bottom:8%;width:26%;opacity:0.06;">
-    <div class="insider-content">
-      <span class="eyebrow">Tobacco Center Insiders</span>
-      <h2>First to Know. <em>Always.</em></h2>
-      <p>The Insider List is how we communicate with our people. New arrivals before they hit the floor. Limited drops before they sell out. Event announcements, lounge news, and the occasional note from Gray.</p>
-      <p>No spam. No nonsense. Just the stuff worth knowing.</p>
-      <div class="insider-perks">
-        <div class="insider-perk"><div class="perk-dot"></div><span>Early access to new cigar arrivals and limited releases</span></div>
-        <div class="insider-perk"><div class="perk-dot"></div><span>First notice when a COTM Club spot opens up</span></div>
-        <div class="insider-perk"><div class="perk-dot"></div><span>Event invitations — Poker Nights, Palate Clinics, Smoke Outs</span></div>
-        <div class="insider-perk"><div class="perk-dot"></div><span>Monthly COTM reveal — see what members are smoking before anyone else</span></div>
-        <div class="insider-perk"><div class="perk-dot"></div><span>Third Rule updates — new vitolas, bundle drops, and limited releases</span></div>
-        <div class="insider-perk"><div class="perk-dot"></div><span>Behind-the-scenes content and cigar reviews on our <a href="https://www.youtube.com/@TheTobaccocenter/" style="color:var(--mint);">YouTube channel</a></span></div>
-      </div>
-      <p style="margin-top:1.5rem;color:rgba(253,252,248,0.65);font-size:0.9rem;line-height:1.7;">Already love what's in your humidor? Ask about the <a href="#cotm" style="color:var(--mint);text-decoration:underline;">Cigar of the Month Club</a> — members get first dibs on everything you'll see here first.</p>
-      <a href="http://eepurl.com/jEkdTk" target="_blank" rel="noopener" class="btn-primary" style="display:inline-block;margin-top:1.5rem;font-size:12px;padding:16px 36px;">Join the Insider List</a>
-      <p class="form-note" style="margin-top:0.75rem;">Opens our secure Mailchimp signup — takes 30 seconds.</p>
-      <div class="insider-tagline">tabacarius qui curat — the tobacconist who cares.</div>
-    </div>
-  </div>
-</section>
-
-
-<section style="background:#022e27;padding:5rem 2rem;text-align:center;border-top:1px solid rgba(37,159,138,0.2);">
-  <div style="max-width:900px;margin:0 auto;">
-    <div style="font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:#259f8a;margin-bottom:1rem;">Explore</div>
-    <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#f7fffe;margin-bottom:0.5rem;">Our Digital <em style="color:#259f8a;font-style:italic;">Humidor.</em></h2>
-    <p style="color:rgba(255,255,255,0.45);font-size:13px;max-width:500px;margin:0 auto 3rem;line-height:1.7;">Two humidors: see what's on the shelves at the shop right now, or log in to see everything you've bought from us.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:700px;margin:0 auto;">
-      <div style="background:#001b16;border:1px solid rgba(37,159,138,0.25);border-radius:10px;padding:2rem;text-align:left;">
-        <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#259f8a;margin-bottom:8px;">What's in the shop</div>
-        <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:1.4rem;color:#f7fffe;margin-bottom:8px;">Virtual Humidor</h3>
-        <p style="font-size:13px;color:rgba(255,255,255,0.45);line-height:1.6;margin-bottom:1.5rem;">Everything on our shelves right now, with strength, wrapper &amp; blend specs. No login needed.</p>
-        <a href="/virtual_humidor.html" style="display:inline-block;background:#c9a84c;color:#001b16;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;padding:10px 20px;text-decoration:none;border-radius:4px;">Open Virtual Humidor</a>
-      </div>
-      <div style="background:#001b16;border:1px solid rgba(201,168,76,0.25);border-radius:10px;padding:2rem;text-align:left;">
-        <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#c9a84c;margin-bottom:8px;">What you've bought</div>
-        <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:1.4rem;color:#f7fffe;margin-bottom:8px;">My Humidor</h3>
-        <p style="font-size:13px;color:rgba(255,255,255,0.45);line-height:1.6;margin-bottom:1.5rem;">Log in with your phone number to see every cigar you've purchased, plus your ratings, notes &amp; wishlist.</p>
-        <a href="/customer_humidor.html" style="display:inline-block;background:transparent;border:1px solid #c9a84c;color:#c9a84c;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;padding:10px 20px;text-decoration:none;border-radius:4px;">Open My Humidor</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="footer-copy">© 2026 The Tobacco Center LLC · 21 W Church St, Williamsport, PA · (570) 322-7766 · Veteran-Owned · Woman-Owned</div>
-  <div class="footer-motto">tabacarius qui curat</div>
+<footer class="lca-footer">
+  <img src="/brand/lca-logo-sm.webp" alt="Lycoming Cigar Authority" loading="lazy">
+  <nav aria-label="Footer">
+    <a href="/">Home</a><a href="/virtual_humidor.html">Virtual Humidor</a><a href="/pipe-cellar.html">Pipe Cellar</a><a href="/#cotm">Cigar of the Month</a><a href="/#events">Events</a><a href="/podcast.html">Podcast</a><a href="/customer_humidor.html">My Humidor</a><a href="/support.html">Support the Shop</a><a href="/#contact">Visit</a>
+  </nav>
+  <div>21 W Church St, Williamsport, PA 17701 · <a href="tel:5703227766">(570) 322-7766</a></div>
+  <div class="lca-legal">© 2027 Lycoming Cigar Authority · Formerly The Tobacco Center, est. 1977 · Veteran-Owned · Woman-Owned · Tobacco products are for adults 21+ only.</div>
+  <div class="lca-motto">tabacarius qui curat</div>
 </footer>
 
-
 <script>
-function toggleMobileNav() {
-  var btn = document.getElementById('nav-hamburger');
-  var menu = document.getElementById('nav-mobile');
-  btn.classList.toggle('open');
-  menu.classList.toggle('open');
-  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
-}
-function closeMobileNav() {
-  document.getElementById('nav-hamburger').classList.remove('open');
-  document.getElementById('nav-mobile').classList.remove('open');
-  document.body.style.overflow = '';
-}
+function toggleNav(){var n=document.getElementById('nav'),b=document.getElementById('burger');var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');}
+document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('nav').classList.remove('open');});});
 </script>
 <script>
 (function(){
   var API = "https://ttc-inv-api.williamsportcigars.workers.dev/humidor-log";
-  var tempEl = document.getElementById("hb-temp"), rhEl = document.getElementById("hb-rh"), badge = document.getElementById("humidor-badge");
+  var t = document.getElementById("hb-temp"), h = document.getElementById("hb-rh"), badge = document.getElementById("humidor-badge");
   if (!badge) return;
   function poll(){
     fetch(API, { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(d){
-      var readings = d.readings || [];
-      if (!readings.length) return;
-      var latest = readings[readings.length - 1];
-      var ageMs = Date.now() - new Date(latest.timestamp).getTime();
-      tempEl.textContent = Math.round(latest.temp) + "°F";
-      rhEl.textContent = Math.round(latest.humidity) + "% RH";
-      badge.classList.toggle("hb-stale", ageMs > 30 * 60 * 1000);
+      var r = d.readings || []; if (!r.length) return;
+      var last = r[r.length - 1];
+      t.textContent = Math.round(last.temp) + "°F"; h.textContent = Math.round(last.humidity) + "% RH";
+      badge.classList.toggle("hb-stale", Date.now() - new Date(last.timestamp).getTime() > 30 * 60 * 1000);
     }).catch(function(){});
   }
-  poll();
-  setInterval(poll, 60000);
+  poll(); setInterval(poll, 60000);
 })();
 </script>
 <script>
@@ -1162,109 +453,45 @@ function closeMobileNav() {
   var LOCATOR_API = "https://locator.thetobaccocenter.com/api/stores";
   var listEl = document.getElementById("locator-list"), statusEl = document.getElementById("locator-status"), searchEl = document.getElementById("locator-search");
   if (!listEl) return;
-  var allStores = [];
-
-  function escapeHtml(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-
-  function renderStores(list){
-    if (list.length === 0) {
-      listEl.innerHTML = "";
-      statusEl.textContent = allStores.length === 0 ? "New locations are being added — check back soon, or visit us at 21 W Church St, Williamsport." : "No locations match that search.";
-      return;
-    }
+  var all = [];
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function render(list){
+    if (!list.length) { listEl.innerHTML = ""; statusEl.textContent = all.length ? "No locations match that search." : "New locations are being added. Check back soon, or visit us at 21 W Church St, Williamsport."; return; }
     statusEl.textContent = list.length + " location" + (list.length === 1 ? "" : "s") + " found";
     listEl.innerHTML = list.map(function(s){
       var meta = [];
-      if (s.phone) meta.push('<a href="tel:' + escapeHtml(s.phone.replace(/[^\d+]/g,'')) + '">' + escapeHtml(s.phone) + '</a>');
-      if (s.website) meta.push('<a href="' + escapeHtml(s.website) + '" target="_blank" rel="noopener">Visit Website</a>');
-      return '<div class="locator-card"><h4>' + escapeHtml(s.name) + '</h4><div class="loc-addr">' + escapeHtml(s.address) + '<br>' + escapeHtml(s.city) + ', ' + escapeHtml(s.state || 'PA') + ' ' + escapeHtml(s.zip || '') + '</div>' +
-        (s.notes ? '<div class="loc-addr" style="margin-top:0.4rem;font-style:italic;">' + escapeHtml(s.notes) + '</div>' : '') +
+      if (s.phone) meta.push('<a href="tel:' + esc(s.phone.replace(/[^\d+]/g,'')) + '">' + esc(s.phone) + '</a>');
+      if (s.website && /^https?:\/\//i.test(s.website)) meta.push('<a href="' + esc(s.website) + '" target="_blank" rel="noopener">Website</a>');
+      return '<div class="locator-card"><h4>' + esc(s.name) + '</h4><div>' + esc(s.address) + '<br>' + esc(s.city) + ', ' + esc(s.state || 'PA') + ' ' + esc(s.zip || '') + '</div>' +
+        (s.notes ? '<div style="margin-top:.4rem;font-style:italic">' + esc(s.notes) + '</div>' : '') +
         (meta.length ? '<div class="loc-meta">' + meta.join('') + '</div>' : '') + '</div>';
     }).join('');
   }
-
   window.filterLocatorStores = function(){
     var q = (searchEl.value || '').trim().toLowerCase();
-    if (!q) { renderStores(allStores); return; }
-    renderStores(allStores.filter(function(s){
-      return (s.city||'').toLowerCase().indexOf(q) !== -1 || (s.zip||'').toLowerCase().indexOf(q) !== -1 || (s.name||'').toLowerCase().indexOf(q) !== -1;
-    }));
+    render(!q ? all : all.filter(function(s){ return [s.city, s.zip, s.name].some(function(v){ return (v||'').toLowerCase().indexOf(q) !== -1; }); }));
   };
-
   statusEl.textContent = "Loading locations…";
-  fetch(LOCATOR_API, { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(data){
-    allStores = Array.isArray(data) ? data : [];
-    renderStores(allStores);
-  }).catch(function(){
-    statusEl.textContent = "Couldn't load locations right now — please try again later, or visit us at 21 W Church St, Williamsport.";
-  });
+  fetch(LOCATOR_API, { cache: "no-store" }).then(function(r){ return r.json(); }).then(function(d){ all = Array.isArray(d) ? d : []; render(all); })
+    .catch(function(){ statusEl.textContent = "Couldn't load locations right now. Please try again later, or visit us at 21 W Church St, Williamsport."; });
 })();
 </script>
 <script>
-async function submitCotmLead() {
-  var nameEl = document.getElementById('cotm-lead-name');
-  var phoneEl = document.getElementById('cotm-lead-phone');
-  var emailEl = document.getElementById('cotm-lead-email');
-  var msgEl = document.getElementById('cotm-lead-msg');
-  var btnEl = document.getElementById('cotm-lead-btn');
-  var name = nameEl.value.trim();
-  var phone = phoneEl.value.replace(/\D/g, '');
-  msgEl.style.display = 'none';
-  if (!name || phone.length < 10) {
-    msgEl.textContent = 'Please enter your name and a valid 10-digit phone number.';
-    msgEl.className = 'cotm-lead-msg err';
-    msgEl.style.display = 'block';
-    return;
-  }
-  btnEl.disabled = true;
-  btnEl.textContent = 'Sending...';
+async function submitCotmLead(){
+  var n = document.getElementById('cotm-lead-name'), p = document.getElementById('cotm-lead-phone'), e = document.getElementById('cotm-lead-email');
+  var m = document.getElementById('cotm-lead-msg'), b = document.getElementById('cotm-lead-btn');
+  var name = n.value.trim(), phone = p.value.replace(/\D/g, '');
+  function say(text, cls){ m.textContent = text; m.className = 'cotm-lead-msg ' + cls; m.style.display = 'block'; }
+  m.style.display = 'none';
+  if (!name || phone.length < 10) { say('Please enter your name and a 10-digit phone number.', 'err'); return; }
+  b.disabled = true; b.textContent = 'Sending…';
   try {
-    var res = await fetch('https://ttc-inv-api.williamsportcigars.workers.dev/cotm-lead', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name, phone: phone, email: emailEl.value.trim() })
-    });
+    var res = await fetch('https://ttc-inv-api.williamsportcigars.workers.dev/cotm-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, phone: phone, email: e.value.trim() }) });
     var data = await res.json();
     if (!res.ok || !data.ok) throw new Error(data.error || 'request failed');
-    msgEl.textContent = "Thanks! We'll call or text you to hold your spot.";
-    msgEl.className = 'cotm-lead-msg ok';
-    msgEl.style.display = 'block';
-    nameEl.value = ''; phoneEl.value = ''; emailEl.value = '';
-    btnEl.textContent = 'Hold my spot';
-  } catch (e) {
-    msgEl.textContent = 'Something went wrong — please call us at (570) 322-7766.';
-    msgEl.className = 'cotm-lead-msg err';
-    msgEl.style.display = 'block';
-    btnEl.textContent = 'Hold my spot';
-  }
-  btnEl.disabled = false;
-}
-
-function openTrsModal() {
-  document.getElementById('trs-modal-msg').style.display = 'none';
-  document.getElementById('trs-modal-overlay').classList.add('open');
-}
-function closeTrsModal() {
-  document.getElementById('trs-modal-overlay').classList.remove('open');
-}
-function submitTrsModal() {
-  var nameEl = document.getElementById('trs-modal-name');
-  var phoneEl = document.getElementById('trs-modal-phone');
-  var emailEl = document.getElementById('trs-modal-email');
-  var msgEl = document.getElementById('trs-modal-msg');
-  var name = nameEl.value.trim();
-  var phone = phoneEl.value.trim();
-  var email = emailEl.value.trim();
-  if (!name || !phone) {
-    msgEl.textContent = 'Please enter your name and phone number.';
-    msgEl.style.display = 'block';
-    return;
-  }
-  var subject = 'I want to be part of the Third Rule Society';
-  var body = 'Name: ' + name + '\nPhone: ' + phone + '\nEmail: ' + (email || 'n/a');
-  var mailto = 'mailto:williamsportcigars@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  window.location.href = mailto;
-  closeTrsModal();
+    say("Thanks! We'll call or text you to hold your spot.", 'ok'); n.value = ''; p.value = ''; e.value = '';
+  } catch (err) { say('Something went wrong. Please call us at (570) 322-7766.', 'err'); }
+  b.disabled = false; b.textContent = 'Hold my spot';
 }
 </script>
 </body>
