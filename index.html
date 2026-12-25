@@ -82,10 +82,10 @@ section{padding:5rem 0;position:relative;overflow:hidden}
 
 /* header */
 .site-head{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid rgba(38,99,83,.18)}
-.site-head .wrap{display:flex;align-items:center;gap:1.2rem;height:76px}
+.site-head .wrap{display:flex;align-items:center;gap:1.2rem;height:76px;max-width:1320px}
 .site-head .logo img{height:58px;width:auto;display:block}
-.nav{display:flex;gap:1.3rem;list-style:none;margin-left:auto;align-items:center}
-.nav a{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);text-decoration:none}
+.nav{display:flex;gap:1.1rem;list-style:none;margin-left:auto;align-items:center}
+.nav a{white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);text-decoration:none}
 .nav a:hover{color:var(--copper)}
 .nav .nav-btn{border:1px solid rgba(38,99,83,.45);border-radius:4px;padding:7px 12px;background:rgba(181,213,205,.35)}
 .humidor-badge{display:flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid rgba(150,97,50,.35);border-radius:20px;font-size:14px;color:var(--copper);white-space:nowrap}
@@ -93,7 +93,7 @@ section{padding:5rem 0;position:relative;overflow:hidden}
 .humidor-badge.hb-stale .hb-dot{background:#c0563b}
 .burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer;padding:8px}
 .burger span{display:block;width:24px;height:2px;background:var(--forest);margin:5px 0}
-@media(max-width:1020px){
+@media(max-width:1180px){
   .humidor-badge{display:none}
   .burger{display:block}
   .nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:flex-start;padding:1rem 1.5rem 1.5rem;gap:1rem;border-bottom:1px solid rgba(38,99,83,.18)}
