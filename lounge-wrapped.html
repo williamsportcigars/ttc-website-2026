@@ -209,6 +209,7 @@ body[data-tone=bg-mint] .bars i,body[data-tone=bg-gold] .bars i{background:var(-
 <div class="bars" id="bars"></div>
 <div id="msg">Unwrapping the year…</div>
 
+<script src="/lounge-daily.js?v=20261228a"></script>
 <script>
 (function(){
 var API = 'https://ttc-lounge-stats.williamsportcigars.workers.dev/lounge-wrapped';
@@ -351,7 +352,16 @@ function compute(d){
     hours[v.hour] = (hours[v.hour] || 0) + n; days[v.day] = (days[v.day] || 0) + n;
   });
   var dayList = sortObj(days), hourTop = sortObj(hours)[0];
-  return {
+  // Full-year counts (Jan-Apr included) and verified blends from the daily feed, when it loaded.
+  var fullYear = false;
+  if (DAILY && DAILY.lines && DAILY.lines.length && window.TTC_DAILY) {
+    var V = window.TTC_DAILY.VERIFIED, imgs = {};
+    list.forEach(function(c){ imgs[c.name.toLowerCase()] = c.image; });
+    total = DAILY.total; fullYear = true;
+    list = DAILY.lines.map(function(l){ var v = V[l.line] || {};
+      return {name: l.line, n: l.q, image: v.image || imgs[l.line.toLowerCase()] || '', photo: !!v.photo, facts: v.facts || null, src: v.src || ''}; });
+  }
+  return {fullYear: fullYear, through: DAILY && DAILY.through,
     total: total, blends: list.length, list: list, top: list.slice(0, 10),
     wrappers: sortObj(wr), wDetailed: wDetailed, strengths: STRENGTHS.map(function(s){ return {k: s[1], n: st[s[0]] || 0}; }), sDetailed: sDetailed,
     passport: passport, wrapCountry: wrapCountry, detailed: detailed, brands: sortObj(brands),
@@ -391,6 +401,9 @@ function hourLabel(h){ h = +h; return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM');
 function dayLabel(s){ var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric'}); }
 
 /* ---------- slides ---------- */
+// The wrapper / strength / origin notes on Clover items are often wrong (e.g. maduro blends tagged
+// "Ecuadorian Connecticut"), so the slides built on them stay off until those notes are checked.
+var META_OK = false;
 function build(x){
   var S = [];
   var c0 = x.community;
@@ -403,7 +416,8 @@ function build(x){
   S.push({cls: 'bg-gold', html: '<div class="rays" style="color:var(--warm-white)"></div>' + leaves('c') +
     '<div class="c center"><p class="kicker rise">Cigars that left our humidor this year</p>' +
     '<div class="mega pop" style="--d:.2s">' + count(x.total) + '</div>' +
-    '<p class="lead rise" style="--d:.6s;margin-left:auto;margin-right:auto">That’s <b>' + fmt(x.blends) + ' different cigars</b> from ' + fmt(x.brands.length) + '+ makers, sold one stick, one box and one bundle at a time.</p>' +
+    (x.fullYear ? '<p class="lead rise" style="--d:.6s;margin-left:auto;margin-right:auto">Every stick, box and bundle from January 1 through ' + dayLabel(x.through).replace(/^\w+, /, '') + ', one at a time.</p>' :
+    '<p class="lead rise" style="--d:.6s;margin-left:auto;margin-right:auto">That’s <b>' + fmt(x.blends) + ' different cigars</b> from ' + fmt(x.brands.length) + '+ makers, sold one stick, one box and one bundle at a time.</p>') +
     '<p class="fine rise" style="--d:.9s">Boxes, bundles and packs counted by the cigars inside them.</p></div>'});
 
   var mMax = Math.max.apply(null, x.months), mTop = x.months.indexOf(mMax);
@@ -424,7 +438,8 @@ function build(x){
   // spotlights: what's actually in the top three
   var spot = [['bg-mint', 'Cigar of the year', 'a'], ['bg-forest', 'Runner-up', 'b'], ['bg-black', 'Third place', 'd']];
   x.top.slice(0, 3).forEach(function(c, i){
-    var f = [['Wrapper', c.wrapper], ['Binder', c.binder], ['Filler', c.filler], ['Strength', c.strength]].filter(function(p){ return p[1]; });
+    // only blend details checked against the maker or a published review (lounge-daily.js VERIFIED)
+    var f = c.facts || [];
     var share = pct(c.n, x.total);
     S.push({cls: spot[i][0], dur: 1.2, html: (i === 0 ? '<div class="rays" style="color:var(--warm-white)"></div>' : '') + leaves(spot[i][2]) +
       '<div class="c"><div class="split"><div class="pop" style="--d:.15s">' + pic(c, 'hero-img') + '</div><div>' +
@@ -432,11 +447,11 @@ function build(x){
       '<h2 class="title rise" style="--d:.15s">' + esc(c.name) + '</h2>' +
       '<p class="lead rise" style="--d:.35s"><b>' + fmt(c.n) + ' sold</b>, about ' + (share >= 1 ? share + '%' : 'one') + ' of every ' + (share >= 1 ? 'cigar' : Math.round(x.total / c.n) + ' cigars') + ' that went out the door.</p>' +
       (f.length ? '<div class="facts">' + f.map(function(p, k){ return '<div style="--d:' + (.6 + k * .15) + 's"><small>' + p[0] + '</small><b>' + esc(p[1]) + '</b></div>'; }).join('') + '</div>' : '') +
-      (c.profile ? '<p class="profile rise" style="--d:1.3s">“' + esc(clip(c.profile, 210)) + '”</p>' : '') +
+      (c.src ? '<p class="fine rise" style="--d:1.3s">Blend source: ' + esc(c.src) + '.</p>' : '') +
       '</div></div></div>'});
   });
 
-  if (x.wrappers.length) {
+  if (META_OK && x.wrappers.length) {
     var wm = x.wrappers[0].n;
     S.push({cls: 'bg-gold', html: leaves('c') +
       '<div class="c"><p class="kicker rise">Wrapper of the year</p><h2 class="title rise" style="--d:.1s"><em>' + esc(x.wrappers[0].k) + '</em> ruled the humidor.</h2>' +
@@ -445,7 +460,7 @@ function build(x){
       '<p class="fine rise" style="--d:1.2s">Share of ' + fmt(x.wDetailed) + ' cigars with a known wrapper.</p></div>'});
   }
 
-  if (x.sDetailed) {
+  if (META_OK && x.sDetailed) {
     var sm = Math.max.apply(null, x.strengths.map(function(s){ return s.n; }));
     var sTop = x.strengths.filter(function(s){ return s.n === sm; })[0];
     S.push({cls: 'bg-forest', html: leaves('b') +
@@ -455,7 +470,7 @@ function build(x){
       '<p class="fine rise" style="--d:1.2s">Share of ' + fmt(x.sDetailed) + ' cigars with a known strength.</p></div>'});
   }
 
-  if (x.passport.length) {
+  if (META_OK && x.passport.length) {
     var pm = x.passport[0].n;
     S.push({cls: 'bg-forest', fx: 'passport', dur: 1.4, html: leaves('d') +
       '<div class="c" style="max-width:96rem"><div class="split" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:3.5rem">' +
@@ -481,7 +496,7 @@ function build(x){
   if (full && x.sDetailed) facts.push([pct(full.n, x.sDetailed) + '%', 'of cigars sold were rated <b>full strength</b>']);
   var cam = x.passport.filter(function(c){ return c.o[0] === 'Cameroon'; })[0];
   if (cam) facts.push([fmt(cam.n), 'cigars carried leaf from <b>Cameroon</b>, all the way from West Africa']);
-  if (facts.length >= 3) {
+  if (META_OK && facts.length >= 3) {
     S.push({cls: 'bg-black', html: '<div class="rays" style="color:var(--mint)"></div>' + leaves('a') +
       '<div class="c"><p class="kicker rise mintc">Did you know?</p><h2 class="title rise" style="--d:.1s">What was <em>inside</em> the cigars.</h2>' +
       '<div class="tiles">' + facts.slice(0, 6).map(function(f, i){ return '<div style="--d:' + (.5 + i * .2) + 's"><b class="' + (f[2] ? 'sm gold' : 'gold') + '">' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div></div>'});
@@ -537,10 +552,14 @@ function build(x){
 }
 
 /* ---------- loop engine ---------- */
-var slides = [], cur = -1, timer = null, data = null, loadedAt = 0;
+var slides = [], cur = -1, timer = null, data = null, loadedAt = 0, DAILY = null;
 function render(d){
   data = d; loadedAt = Date.now();
   slides = build(compute(d));
+  if (window.TTC_DAILY) {
+    var extra = window.TTC_DAILY.build(DAILY, {leaves: leaves, esc: esc, fmt: fmt, count: count, pic: pic});
+    if (extra.length) slides.splice.apply(slides, [1, 0].concat(extra));
+  }
   $('slides').innerHTML = slides.map(function(s){ return '<section class="slide ' + s.cls + '" aria-hidden="true">' + s.html + '</section>'; }).join('');
   $('bars').innerHTML = slides.map(function(){ return '<span><i></i></span>'; }).join('');
   $('msg').hidden = true;
@@ -599,8 +618,9 @@ function countUp(el, to){
 /* ---------- data: live, with a saved copy if the internet blips ---------- */
 var SAVE = 'ttc_lounge_wrapped_' + YEAR;
 function load(){
-  return fetch(API + '?year=' + YEAR).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(d){ if (!d || !d.cigars) throw new Error('bad'); try { localStorage.setItem(SAVE, JSON.stringify(d)); } catch (e) {} return d; });
+  var dl = window.TTC_DAILY ? window.TTC_DAILY.load(YEAR).then(function(x){ DAILY = x; }) : Promise.resolve();
+  return dl.then(function(){ return fetch(API + '?year=' + YEAR).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){ if (!d || !d.cigars) throw new Error('bad'); try { localStorage.setItem(SAVE, JSON.stringify(d)); } catch (e) {} return d; }); });
 }
 function boot(){
   load().catch(function(){ var s = localStorage.getItem(SAVE); if (s) return JSON.parse(s); throw new Error('offline'); })
