@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coin Merge · The Tobacco Center</title>
+<meta name="description" content="A chess-like coin merging strategy game. Each metal merges like a chess piece, from aluminum up to rhenium. Plan long chains, upgrade your gates, lanes and coins, and unlock ten power-ups.">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Outfit:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#3a0b1c;--deep:#2a0613;--ivory:#f8ece4;--ink:#35091a;--soft:#e0bfc6;--go:#5ff0d0;
+--r0:#77656c;--r1:#2c7f45;--r2:#1c62c4;--r3:#b85600;--r4:#8a2fd0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ivory);font:16px/1.45 Outfit,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1120px;margin:auto;padding:10px 16px 56px}
+h1,h2,h3,p{margin:0}
+h1,h2,#cash{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700;line-height:1.05}
+h1{font-size:17px}h2{font-size:34px;margin:48px 0 8px}h3{font-size:17px;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:4px 14px;background:#63203a}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+/* fixed columns: nothing here can wrap, however long the cash gets */
+header{display:grid;grid-template-columns:minmax(0,1fr) 52px 40px 44px;gap:10px;align-items:center;height:62px}
+#cash{font-size:30px;white-space:nowrap;overflow:hidden;font-variant-numeric:lining-nums tabular-nums}
+.hand{text-align:center;font-size:13px;line-height:1.1;color:var(--soft)}
+.hand canvas{display:block;margin:auto;width:44px;height:44px}.hand+.hand canvas{width:30px;height:30px;margin-block:7px}
+#snd{padding:0;width:44px}#snd svg{display:block;margin:auto}
+#game{display:grid;gap:8px}
+#goal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;height:46px;line-height:1.25}
+#goal b{font-weight:600;color:var(--go)}
+#turn,#yes,#ok{background:var(--go);color:var(--ink);font-weight:600}
+#board{display:block;width:100%;height:clamp(340px,52vh,430px);touch-action:manipulation;cursor:pointer;border-radius:6px}
+#stat{display:flex;justify-content:space-between;gap:10px;height:22px;font-size:15px;color:var(--soft);white-space:nowrap}
+#stat b{color:var(--ivory);font-weight:600}
+#pow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#pow button{height:54px;padding:2px;font-size:14px;line-height:1.15;color:var(--ivory)}
+#pow button small{display:block;font-size:13px;color:var(--soft)}
+#pow button[aria-pressed=true]{background:var(--go);color:var(--ink)}#pow button[aria-pressed=true] small{color:var(--ink)}
+#pow button:disabled{background:var(--deep);color:#b58e98}#pow button:disabled small{color:#b58e98}
+#ups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start}
+.up{background:var(--ivory);color:var(--ink);text-align:left;padding:8px 9px;display:flex;flex-direction:column;gap:3px;line-height:1.2}
+.up b{font-weight:600;font-size:17px}.up i{font-style:normal;font-size:14px;color:var(--c);font-weight:600}
+.up .fx{font-size:14px;flex:1;min-height:34px}
+.up .pr{font-size:16px;font-weight:600;border-radius:6px;padding:3px 7px;background:#e8d3cd;color:#6d4553;margin:2px -3px -2px}
+.up:not(:disabled) .pr{background:var(--ink);color:var(--go)}
+.pips{display:flex;gap:2px}.pips s{flex:1;height:6px;border-radius:2px;background:color-mix(in srgb,var(--p) 25%,var(--ivory))}.pips s.on{background:var(--p)}
+.note{color:var(--soft);max-width:66ch}
+ol{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px 20px}
+#moves{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#moves canvas{width:100%;max-width:190px;aspect-ratio:1;display:block;margin-bottom:6px}
+#moves small,#metals small,#goals small{display:block;font-size:14px;color:var(--soft);line-height:1.3}
+#metals{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#metals li{display:flex;gap:10px;align-items:center;line-height:1.2}#metals canvas{width:54px;height:54px;flex:none}
+#goals{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+#goals li{display:grid;grid-template-columns:30px 1fr;gap:10px;line-height:1.3}
+#goals .n{width:30px;height:30px;border-radius:50%;background:var(--deep);display:grid;place-items:center;font-weight:600;font-size:14px}
+#goals .done .n{background:var(--ivory);color:var(--ink)}#goals .now .n{background:var(--go);color:var(--ink)}
+dialog{border:0;border-radius:14px;background:var(--ivory);color:var(--ink);max-width:min(440px,calc(100vw - 32px));padding:24px}
+dialog::backdrop{background:#1c040cd0}
+dialog h2{margin:0 0 10px;font-size:30px}dialog p{margin-bottom:12px}dialog div{display:flex;gap:10px;flex-wrap:wrap}
+#no{background:#ead6cf}dialog :focus-visible{outline-color:#8a2fd0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:680px){
+main{padding-inline:28px}
+header{height:76px;grid-template-columns:minmax(0,1fr) 60px 48px 44px}h1{font-size:22px}#cash{font-size:38px}
+#game{grid-template-columns:minmax(0,1fr) clamp(220px,30%,310px);gap:10px 24px}
+#game>*{grid-column:1}#ups{grid-template-columns:none;grid-column:2;grid-row:1/6;gap:12px}
+#board{height:clamp(400px,60vh,620px)}
+.up{padding:14px 16px;gap:5px}.up b{font-size:21px}.up .fx{font-size:16px;min-height:0;flex:none}.up .pr{font-size:18px}.pips s{height:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Coin merge</h1><span id="cash">$0</span></div><div class="hand"><canvas id="now" width="132" height="132"></canvas>Now</div><div class="hand"><canvas id="next" width="90" height="90"></canvas>Next</div>
+<button id="snd" aria-label="Sound" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="son" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path id="soff" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></header>
+<section id="game" aria-label="Game">
+<div id="goal"><p id="goalt"></p><button id="turn" hidden>Next board</button></div>
+<canvas id="board" tabindex="0" role="application" aria-label="Coin board. Arrow keys move the cursor, Enter selects a coin, merges, nudges, or drops through a gate on the top row. Z undoes."></canvas>
+<p id="stat"><span id="s1"></span><span id="s2"></span><span id="s3"></span></p>
+<div id="pow"></div>
+<div id="ups"></div>
+</section>
+<p class="sr" id="say" aria-live="polite"></p>
+<h2>How each coin merges</h2>
+<p class="note">Coins never merge by themselves. Tap a coin, then tap a matching coin it can reach. The piece stamped on the coin tells you how it reaches, and the merged coin becomes a different piece.</p>
+<ol id="moves"></ol>
+<h2>A turn</h2>
+<p class="note">You can merge as many times as you like: each merge in the same turn pays one step more (×1, ×2, ×3), and from the third merge on, the coin jumps two metals instead of one. So it often pays to leave a merge waiting and build a chain. Once a turn you may also nudge any coin one square into an empty space. Tapping a gate drops your coin down that lane and ends the turn. Gates pay cash or raise the coin's rank. Dropping into a full lane pushes its bottom coin into the bank for cash, so you can never lose.</p>
+<h2>Metals, most common to rarest</h2>
+<p class="note">Ranked by roughly how many grams are in a tonne of the Earth's crust.</p>
+<ol id="metals"></ol>
+<h2>Goals and power-ups</h2>
+<p class="note">The board only resets when you reach a goal and choose to move on. Cash, coins and levels start again. Power-ups stay for good.</p>
+<ol id="goals"></ol>
+</main>
+<dialog id="dlg"><h2 id="dt"></h2><p id="dp"></p><p id="dq"></p><div><button id="yes">Next board</button><button id="no">Keep playing</button></div></dialog>
+<dialog id="intro"><h2>Every coin is a chess piece</h2><p>Coins no longer merge by themselves. Tap a coin to see the matching coins it can reach, then tap one to merge. Rooks go straight, bishops go diagonally, knights jump.</p><p>Chain merges before you drop the next coin and each one pays more. From the third on, coins jump two metals, so a merge you save can be worth more than one you take. You also get a nudge each turn to line things up.</p><div><button id="ok">Play</button></div></dialog>
+
+<script id="logic">
+// ---------- Rules (no drawing in here, so it can be tested on its own) ----------
+// symbol, name, grams per tonne of crust, colour, chess piece it merges like
+const METALS=[['Al','Aluminum','82,300','#c3ccd6','R'],['Fe','Iron','56,300','#94695f','B'],['Ti','Titanium','5,650','#7f97cc','N'],['Ni','Nickel','84','#bdb45e','R'],['Zn','Zinc','70','#62b4d2','B'],['Cu','Copper','60','#e57a35','N'],['Sn','Tin','2.3','#7fb873','R'],['Ag','Silver','0.075','#eef2f7','B'],['Pd','Palladium','0.015','#ee8db8','N'],['Pt','Platinum','0.005','#5fd6be','R'],['Au','Gold','0.004','#fbc31c','B'],['Os','Osmium','0.0015','#3d62dc','N'],['Ir','Iridium','0.001','#a357f2','K'],['Re','Rhenium','0.0007','#f2304c','Q']];
+const PIECE={R:'Rook',B:'Bishop',N:'Knight',K:'King',Q:'Queen'};
+const TOP=METALS.length, MAX=15;
+const RARITY=['Normal','Common','Rare','Legendary','Epic'];
+const rar=l=>Math.floor((l-1)/3);
+// [lanes, rows, merge pay]. The last boards are a full 8 by 8 chessboard
+const LANES=[[4,4,1],[4,5,1.1],[5,5,1.2],[5,6,1.3],[5,6,1.8],[6,6,2],[6,7,2.2],[6,7,3],[7,7,3.3],[7,7,4.5],[7,8,5],[8,8,5.5],[8,8,7],[8,8,9],[8,8,12]];
+const GOALS=[
+['Eraser','Remove any coin. Ready again after 15 drops.'],
+['Reserve','Set a coin aside and swap it back in whenever you like.'],
+['Double gates','Every cash gate pays double, for good.'],
+['Polish','Raise any coin one metal. Ready again after 20 drops.'],
+['Head start','Every new board starts with coins at level 4.'],
+['Second nudge','Two nudges every turn instead of one.'],
+['Lucky mint','One coin in six arrives one metal rarer.'],
+['Crown','Merge any coin as if it were a queen. Ready again after 10 drops.'],
+['Triple pay','Everything pays triple, for good.'],
+['Grandmaster','Upgrades cost half. Every goal is done, so play on forever.']];
+const goalTier=i=>i+6;                       // copper is goal 1, rhenium goal 9
+const goalText=i=>i<9?'Make '+METALS[goalTier(i)-1][1].toLowerCase():'Merge two rheniums';
+const val=t=>Math.round(2*2.4**(t-1));
+const COST={gate:[40,2.6],lane:[60,2.7],coin:[50,2.9]};
+const has=(S,i)=>S.page>i;
+const star=S=>has(S,8)?3:1;
+const cost=(S,k)=>S[k]>=MAX?Infinity:Math.round(COST[k][0]*COST[k][1]**(S[k]-1)*(has(S,9)?.5:1));
+const mean=l=>1+(l-1)*.28;
+const lowest=l=>Math.floor(mean(l));
+const JUMPAT=3;
+const nudges=S=>has(S,5)?2:1;
+function pick(S){
+  const m=mean(S.coin),lo=Math.floor(m),r=Math.random();
+  let t=lo+(Math.random()<m-lo?1:0)+(r<.2?1:0);
+  if(has(S,6)&&Math.random()<1/6)t++;
+  return Math.min(t,TOP);
+}
+function gateFx(S){
+  const l=S.gate,q=(l-1)/14,w=[[{},.5*(1-q)**2],[{x:2},.42*(1-q)+.02],[{x:3},l>1?.3:0],[{x:5},l>4?.3:0],[{x:10},l>8?.3:0],[{x:25},l>12?.35:0],[{u:1},.1+.14*q],[{u:2},l>9?.09:0]];
+  let r=Math.random()*w.reduce((a,b)=>a+b[1],0);
+  for(const [g,p] of w)if((r-=p)<0)return g;
+  return {x:2};
+}
+const mk=(S,t)=>({id:S.nid++,t});
+const all=S=>S.g.flat().filter(Boolean);
+function resize(S){                 // grow the grid to the current lane level
+  const [n,d]=LANES[S.lane-1];
+  while(S.g.length<n)S.g.push([]);
+  while(S.gates.length<n)S.gates.push(gateFx(S));
+  S.gates.length=n;
+  for(const c of S.g)while(c.length<d)c.push(null);
+}
+function blank(page,old){
+  const S={v:2,cash:0,gate:1,lane:1,coin:page>4?4:1,page,best:1,ever:old?old.ever:2,jack:false,nid:1,hold:0,cd:{},combo:0,used:0,drops:old?old.drops:0,pageDrops:0,seen:old?old.seen:0,g:[],gates:[]};
+  resize(S);const a=lowest(S.coin);
+  [[0,0,a+1],[2,0,a],[0,1,a],[3,0,a+2]].forEach(([c,r,t])=>S.g[c][r]=mk(S,t));
+  S.gates[1]={x:2};S.hand=a;S.next=pick(S);
+  return S;
+}
+function migrate(o){                // saves from the first version: stacks become a grid, progress is kept
+  const S=blank(o.page,o);
+  for(const k of ['cash','gate','lane','coin','best','ever','jack','hold','hand','next','drops','pageDrops'])if(o[k]!==undefined)S[k]=o[k];
+  S.cd={};S.seen=0;S.g=[];S.gates=o.gates.slice();resize(S);
+  const [n,d]=LANES[S.lane-1];
+  o.cols.forEach((col,c)=>col.forEach((x,r)=>{if(c<n&&r<d)S.g[c][r]=mk(S,x.t);else S.cash+=val(x.t)*2}));
+  return S;
+}
+const saw=(S,t)=>{S.best=Math.max(S.best,t);S.ever=Math.max(S.ever,t)};
+const goalsMet=S=>{let n=0;while(S.page+n<10&&(S.page+n<9?S.best>=goalTier(S.page+n):S.jack))n++;return n};
+const ORTH=[[1,0],[-1,0],[0,1],[0,-1]],DIAG=[[1,1],[1,-1],[-1,1],[-1,-1]],JUMP=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+const REACH={R:[ORTH,9],B:[DIAG,9],N:[JUMP,1],K:[[...ORTH,...DIAG],1],Q:[[...ORTH,...DIAG],9]};
+function mergesFrom(S,c,r,queen){   // squares holding a match this coin can reach
+  const o=S.g[c][r],out=[];if(!o)return out;
+  const [dirs,far]=REACH[queen?'Q':METALS[o.t-1][4]];
+  for(const [x,y] of dirs)for(let i=1;i<=far;i++){
+    const col=S.g[c+x*i];if(!col||r+y*i<0||r+y*i>=col.length)break;
+    const p=col[r+y*i];if(p){if(p.t===o.t)out.push([c+x*i,r+y*i]);break}
+  }
+  return out;
+}
+function nudgesFrom(S,c,r){
+  if(!S.g[c][r]||S.used>=nudges(S))return [];
+  return REACH.K[0].map(([x,y])=>[c+x,r+y]).filter(([a,b])=>S.g[a]&&S.g[a][b]===null);
+}
+function pairs(S){                  // every merge open right now, each pair counted once
+  let n=0;S.g.forEach((col,c)=>col.forEach((o,r)=>{if(o)for(const [a,b] of mergesFrom(S,c,r))if(a>c||(a===c&&b>r))n++}));return n;
+}
+function merge(S,c,r,a,b){
+  const o=S.g[c][r],p=S.g[a][b],jack=p.t>=TOP;S.g[c][r]=null;S.combo++;
+  if(jack){S.g[a][b]=null;S.jack=true}else{p.t=Math.min(TOP,p.t+(S.combo>=JUMPAT?2:1));saw(S,p.t)}   // long combos jump two metals
+  const pay=Math.round((jack?25*val(TOP):val(p.t))*LANES[S.lane-1][2]*star(S)*S.combo);S.cash+=pay;
+  return {o,p,pay,jack};
+}
+function nudge(S,c,r,a,b){S.g[a][b]=S.g[c][r];S.g[c][r]=null;S.used++}
+function takeCoin(S){const t=S.hand;S.hand=S.next;S.next=pick(S);S.drops++;S.pageDrops++;S.combo=0;S.used=0;for(const k in S.cd)if(S.cd[k]>0)S.cd[k]--;return t}
+function passGate(S,c,coin){
+  const g=S.gates[c];let pay=0;
+  if(g.x){pay=g.x*val(coin.t)*(has(S,2)?2:1)*star(S);S.cash+=pay}
+  if(g.u){coin.t=Math.min(TOP,coin.t+g.u);saw(S,coin.t)}
+  S.gates[c]=gateFx(S);
+  return {pay,up:g.u||0};
+}
+function landing(S,c){const col=S.g[c];let r=col.length-1;while(r>0&&!col[r]&&!col[r-1])r--;return r}
+function land(S,c,coin){            // returns the coin pushed into the bank, if any
+  const col=S.g[c],d=col.length;let out=null;
+  if(!col[d-1]){col[landing(S,c)]=coin;return out}
+  let gap=d-1;while(gap>=0&&col[gap])gap--;      // squeeze into the nearest gap, else push the bottom coin out
+  if(gap<0){out=col[0];out.pay=val(out.t)*2*star(S);S.cash+=out.pay;gap=0}
+  col.splice(gap,1);col.push(coin);
+  return out;
+}
+function buy(S,k){
+  const p=cost(S,k);if(S.cash<p)return false;
+  S.cash-=p;S[k]++;
+  if(k==='lane')resize(S);
+  if(k==='gate')S.gates=S.gates.map(g=>g.u?g:gateFx(S));
+  if(k==='coin'){const lo=lowest(S.coin);all(S).forEach(o=>o.t=Math.max(o.t,lo));S.hand=Math.max(S.hand,lo);S.next=Math.max(S.next,lo);if(S.hold)S.hold=Math.max(S.hold,lo)}
+  return true;
+}
+const good=s=>!!s&&s.v===2&&s.lane>=1&&s.lane<=MAX&&Array.isArray(s.g)&&s.g.length===LANES[s.lane-1][0]&&s.gates.length===s.g.length&&s.g.every(c=>c.length===LANES[s.lane-1][1]&&c.every(o=>!o||METALS[o.t-1]));
+const good1=s=>!!s&&s.v===1&&Array.isArray(s.cols)&&Array.isArray(s.gates)&&s.lane>=1&&s.lane<=MAX&&s.cols.flat().every(o=>METALS[o.t-1]);
+const load=s=>good(s)?s:good1(s)?migrate(s):null;
+const fmt=n=>{if(n<1e4)return '$'+Math.floor(n).toLocaleString('en-US');const u=['','k','M','B','T','Qa','Qi'];let i=0;while(n>=1000&&i<6){n/=1000;i++}return '$'+(n<100?Math.floor(n*10)/10:Math.floor(n))+u[i]};
+</script>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='coin-merge-notebook-1',cv=$('board'),g=cv.getContext('2d'); // key kept so old saves load
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SER='"Bodoni Moda",Didot,Georgia,serif',SANS='Outfit,"Segoe UI",sans-serif',GO='#5ff0d0';
+const RC=['#c9b3ba','#7fd48f','#74b6ff','#ffab52','#d596ff'];
+let S,busy=false,pend=null,sel=null,mode=null,hover=-1,cur=null,sound=true,W=0,H=0,dpr=1,dirty=true,lastGoal=0,undo=[];
+let bits=[],texts=[],rings=[],fly=[],tweens=[],actx=null;
+
+// ---------- coins ----------
+const mix=(h,to,p)=>{const f=i=>parseInt(h.slice(i,i+2),16);return 'rgb('+[1,3,5].map((i,k)=>Math.round(f(i)+(to[k]-f(i))*p)).join()+')'};
+const lite=(h,p)=>mix(h,[255,255,255],p),dark=(h,p)=>mix(h,[30,4,14],p);
+const SHAPE={
+R:'M-.34 .5H.34V.36L.22 .3L.2-.12L.32-.2V-.5H.16V-.36H.07V-.5H-.07V-.36H-.16V-.5H-.32V-.2L-.2-.12L-.22 .3L-.34 .36Z',
+B:'M0-.54A.08 .08 0 0 1 .05-.4C.32-.18 .28 .1 .13 .2L.18 .34L.34 .38V.5H-.34V.38L-.18 .34L-.13 .2C-.28 .1-.32-.18-.05-.4A.08 .08 0 0 1 0-.54Z',
+N:'M-.3 .5H.36V.38C.4-.05 .27-.38 .02-.42L-.05-.56L-.14-.38C-.27-.28-.36-.08-.43 .03C-.43 .16-.32 .21-.23 .14L-.06 .08C-.05 .18-.25 .24-.26 .38H-.3Z',
+K:'M-.3 .5H.3V.36C.56 .06 .4-.2 .06-.1V-.26H.18V-.37H.06V-.52H-.06V-.37H-.18V-.26H-.06V-.1C-.4-.2-.56 .06-.3 .36Z',
+Q:'M-.3 .5H.3V.36L.46-.3L.21 .02L.15-.46L0-.04L-.15-.46L-.21 .02L-.46-.3L-.3 .36Z'};
+for(const k in SHAPE)SHAPE[k]=new Path2D(SHAPE[k]);
+function piece(c,k,x,y,h,fill,lightEdge){
+  c.save();c.translate(x,y);c.scale(h,h);
+  if(lightEdge){c.save();c.translate(.03,.05);c.fillStyle=lightEdge;c.fill(SHAPE[k]);c.restore()}
+  c.fillStyle=fill;c.fill(SHAPE[k]);c.restore();
+}
+function drawCoin(c,x,y,R,t,hidden){
+  const m=METALS[t-1],h=hidden?'#6b3547':m[3],r=R*.92;c.save();
+  const disc=(q,f)=>{c.beginPath();c.arc(x,y,q,0,7);c.fillStyle=f;c.fill()};
+  c.fillStyle='#1604098c';c.beginPath();c.ellipse(x+R*.04,y+R*.13,r,r*.97,0,0,7);c.fill();
+  let f=c.createLinearGradient(x-r*.7,y-r,x+r*.7,y+r);f.addColorStop(0,lite(h,.75));f.addColorStop(.45,h);f.addColorStop(1,dark(h,.62));disc(r,f);
+  if(!hidden){c.strokeStyle=dark(h,.55);c.globalAlpha=.55;c.lineWidth=R*.035;c.beginPath();for(let i=0;i<40;i++){const a=i*.15708;c.moveTo(x+Math.cos(a)*r*.9,y+Math.sin(a)*r*.9);c.lineTo(x+Math.cos(a)*r*.985,y+Math.sin(a)*r*.985)}c.stroke();c.globalAlpha=1}
+  f=c.createLinearGradient(x-r*.6,y-r*.8,x+r*.6,y+r*.8);f.addColorStop(0,dark(h,.4));f.addColorStop(1,lite(h,.6));disc(r*.87,f);
+  f=c.createRadialGradient(x-r*.3,y-r*.42,r*.05,x,y,r*.95);f.addColorStop(0,lite(h,.72));f.addColorStop(.45,lite(h,.12));f.addColorStop(1,dark(h,.3));disc(r*.81,f);
+  if(!hidden){ // polished sheen across the face
+    c.save();c.beginPath();c.arc(x,y,r*.81,0,7);c.clip();c.translate(x,y);c.rotate(-.65);c.fillStyle='#ffffff3d';c.fillRect(-r,-r*.5,2*r,r*.24);c.fillRect(-r,-r*.18,2*r,r*.07);c.restore();
+    if(t>=8){c.fillStyle=lite(h,.8);for(let i=0;i<24;i++){const a=i*.2618;c.beginPath();c.arc(x+Math.cos(a)*r*.75,y+Math.sin(a)*r*.75,R*.028,0,7);c.fill()}}
+    if(t>=11)for(const a of t>=13?[.785,2.356,3.927,5.498]:[0,3.1416]){c.save();c.translate(x+Math.cos(a)*r*.9,y+Math.sin(a)*r*.9);c.rotate(a+.785);c.fillStyle='#fff';c.strokeStyle=dark(h,.6);c.lineWidth=R*.04;c.beginPath();c.rect(-R*.09,-R*.09,R*.18,R*.18);c.fill();c.stroke();c.restore()}
+  }
+  const deep=[2,3,12,13,14].includes(t),ink=hidden?'#c79aa7':deep?'#fff':'#2b0714',edge=hidden?null:deep?dark(h,.6):lite(h,.75);
+  if(hidden){c.font='700 '+R*.95+'px '+SER;c.textAlign='center';c.textBaseline='middle';c.fillStyle=ink;c.fillText('?',x,y)}
+  else{piece(c,m[4],x,y-r*.2,r*.84,ink,edge);c.font='600 '+R*.5+'px '+SANS;c.textAlign='center';c.textBaseline='alphabetic';if(edge){c.fillStyle=edge;c.fillText(m[0],x+R*.02,y+r*.68+R*.03)}c.fillStyle=ink;c.fillText(m[0],x,y+r*.68)}
+  c.restore();
+}
+let cache={};
+function sprite(t,R){const k=t+'|'+Math.round(R*4);if(!cache[k]){const c=document.createElement('canvas');c.width=c.height=Math.ceil(R*2.4*dpr);const x=c.getContext('2d');x.scale(dpr,dpr);drawCoin(x,R*1.2,R*1.2,R,t);cache[k]=c}return cache[k]}
+const put=(t,x,y,R,s=1)=>{const q=R*s*1.2;g.drawImage(sprite(t,R),x-q,y-q,q*2,q*2)};
+function icon(c,t,hidden){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);if(t)drawCoin(x,c.width/2,c.height*.48,c.width*.47,t,hidden)}
+
+// ---------- board ----------
+function geo(){
+  const [n,d]=LANES[S.lane-1],gh=46,cell=Math.min((W-12)/n,(H-gh-14)/d,92),x0=(W-cell*n)/2,top=gh+4+Math.max(0,(H-gh-14-cell*d)/2),floor=top+cell*d;
+  return {n,d,cell,x0,top,floor,gate:top-gh-2,R:cell*.46,x:c=>x0+cell*(c+.5),y:r=>floor-cell*(r+.5)};
+}
+const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)};
+function draw(){
+  if(W<80||H<200)return;
+  const G=geo(),{cell,x0,R}=G,k=rar(S.lane),q=rar(S.gate);
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  // frame takes the lane rarity colour
+  g.fillStyle='#22040f';rr(x0-6,G.top-6,cell*G.n+12,cell*G.d+12,8);g.fill();g.strokeStyle=RC[k];g.lineWidth=k>2?3:2;g.stroke();
+  for(let c=0;c<G.n;c++)for(let r=0;r<G.d;r++){g.fillStyle=(c+r)%2?'#96455d':'#5e1b31';g.fillRect(x0+cell*c,G.floor-cell*(r+1),cell+.5,cell+.5)}
+  // gates
+  for(let c=0;c<G.n;c++){
+    const fx=S.gates[c],x=x0+cell*c+2,w=cell-4,y=G.gate,h=37,on=hover===c||(cur&&cur[0]===c&&cur[1]===G.d);
+    g.fillStyle=fx.u?GO:fx.x?'#f8ece4':'#63203a';g.beginPath();g.moveTo(x,y+h);g.lineTo(x,y+13);g.quadraticCurveTo(x,y,x+13,y);g.lineTo(x+w-13,y);g.quadraticCurveTo(x+w,y,x+w,y+13);g.lineTo(x+w,y+h);g.closePath();g.fill();
+    g.strokeStyle=on?'#fff':RC[q];g.lineWidth=on?3:q>2?3:2;g.stroke();
+    g.fillStyle=g.strokeStyle=fx.u||fx.x?'#35091a':'#d9aab6';g.textAlign='center';g.textBaseline='middle';
+    if(fx.x){g.font='600 '+Math.min(19,w*.45)+'px '+SANS;g.fillText('×'+fx.x,x+w/2,y+h/2+1)}
+    else{const n=fx.u||1,s=fx.u?-1:1;g.lineWidth=3;g.lineCap=g.lineJoin='round';for(let i=0;i<n;i++){const a=x+w/2+(i-(n-1)/2)*14,b=y+h/2+1;g.beginPath();if(fx.u){g.moveTo(a,b+8);g.lineTo(a,b-7)}g.moveTo(a-5,b-2*s-(fx.u?4:0));g.lineTo(a,b+(fx.u?-7:4));g.lineTo(a+5,b-2*s-(fx.u?4:0));g.stroke()}}
+  }
+  if(hover>=0&&hover<G.n&&!busy&&!sel&&mode==null){const r=landing(S,hover);if(!S.g[hover][r]){g.globalAlpha=.4;put(S.hand,G.x(hover),G.y(r),R);g.globalAlpha=1}}
+  // coins
+  const T=sel?targets():null;
+  S.g.forEach((col,c)=>col.forEach((o,r)=>{
+    if(!o||o.fly)return;if(o.x==null){o.x=G.x(c);o.y=G.y(r)}
+    const me=sel&&sel.c===c&&sel.r===r,dim=(T&&!me&&!T.m.some(z=>z[0]===c&&z[1]===r));
+    if(me){g.fillStyle='#ffffff59';g.fillRect(x0+cell*c,G.floor-cell*(r+1),cell,cell)}
+    g.globalAlpha=dim?.5:1;put(o.show||o.t,o.x,o.y-(me?cell*.05:0),R,(o.s||1)*(me?1.06:1));g.globalAlpha=1;
+    if(mode!=null){g.strokeStyle=GO;g.lineWidth=2.5;g.beginPath();g.arc(o.x,o.y,R,0,7);g.stroke()}
+  }));
+  if(T){
+    for(const [a,b] of T.m){g.strokeStyle='#22040f';g.lineWidth=7;g.beginPath();g.arc(G.x(a),G.y(b),R*1.0,0,7);g.stroke();g.strokeStyle=GO;g.lineWidth=4;g.stroke()}
+    for(const [a,b] of T.n){g.fillStyle='#ffffffb3';g.beginPath();g.arc(G.x(a),G.y(b),cell*.11,0,7);g.fill()}
+  }
+  if(cur&&cur[1]<G.d&&document.activeElement===cv){g.strokeStyle='#fff';g.lineWidth=3;g.strokeRect(x0+cell*cur[0]+2,G.floor-cell*(cur[1]+1)+2,cell-4,cell-4)}
+  for(const o of fly)put(o.t,o.x,o.y,R,o.s||1);
+  for(const o of rings){g.globalAlpha=1-o.p;g.strokeStyle=o.c;g.lineWidth=5*(1-o.p)+1;g.beginPath();g.arc(o.x,o.y,R*(.9+o.p*.9),0,7);g.stroke()}
+  for(const b of bits){g.globalAlpha=Math.min(1,b.l*2);g.fillStyle=b.c;g.save();g.translate(b.x,b.y);g.rotate(b.l*6);g.fillRect(-2.5,-2.5,5,5);g.restore()}
+  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  for(const t of texts){g.globalAlpha=Math.min(1,t.l*2);g.font=(t.z>26?'700 '+t.z+'px '+SER:'600 '+t.z+'px '+SANS);g.lineWidth=6;g.strokeStyle='#22040f';const w=g.measureText(t.s).width/2+6,x=Math.max(w,Math.min(W-w,t.x));g.strokeText(t.s,x,t.y);g.fillStyle=t.c;g.fillText(t.s,x,t.y)}
+  g.globalAlpha=1;
+}
+let was=performance.now();
+function frame(now){
+  const real=Math.max(0,now-was),dt=Math.min(.05,real/1000);was=now;
+  for(const t of tweens.slice()){t.p+=real/t.ms;const p=Math.min(1,t.p);t.fn(p);dirty=true;if(p>=1){tweens.splice(tweens.indexOf(t),1);t.ok()}}
+  const G=geo(),e=1-Math.exp(-dt*18);
+  S.g.forEach((col,c)=>col.forEach((o,r)=>{if(!o||o.x==null||o.fly)return;const x=G.x(c),y=G.y(r);
+    if(Math.abs(x-o.x)+Math.abs(y-o.y)>.3){o.x+=(x-o.x)*e;o.y+=(y-o.y)*e;dirty=true}
+    if(o.s&&o.s!==1){o.s+=(1-o.s)*e*.7;if(Math.abs(o.s-1)<.01)o.s=1;dirty=true}}));
+  if(bits.length||texts.length||rings.length)dirty=true;
+  for(const b of bits){b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=420*dt;b.l-=dt*1.8}bits=bits.filter(b=>b.l>0);
+  for(const t of texts){t.y-=30*dt;t.l-=dt*.95}texts=texts.filter(t=>t.l>0);
+  for(const o of rings)o.p+=dt*2.6;rings=rings.filter(o=>o.p<1);
+  if(dirty){dirty=false;draw()}
+  requestAnimationFrame(frame);
+}
+const tween=(ms,fn)=>new Promise(ok=>tweens.push({ms:calm?1:ms,fn,ok,p:0}));
+const say=(s,x,y,z=20,c='#fff',tag)=>{if(tag)texts=texts.filter(t=>t.tag!==tag);texts.push({s,x,y,z,c,tag,l:1.1})};
+function burst(x,y,c,n){if(!calm)for(let i=0;i<n;i++){const a=Math.random()*6.28,v=70+Math.random()*170;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,c,l:.8})}}
+function ping(f,d=.12,v=.06){if(!sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();for(const [m,q] of [[1,1],[2.76,.35]]){const o=actx.createOscillator(),a=actx.createGain(),t=actx.currentTime;o.type='sine';o.frequency.value=f*m;a.gain.setValueAtTime(v*q,t);a.gain.exponentialRampToValueAtTime(.0001,t+d*2.2);o.connect(a).connect(actx.destination);o.start(t);o.stop(t+d*2.2)}}catch(e){}}
+
+// ---------- playing ----------
+const targets=()=>({m:mergesFrom(S,sel.c,sel.r,sel.queen),n:sel.queen?[]:nudgesFrom(S,sel.c,sel.r)});
+const pack=()=>JSON.parse(JSON.stringify(S,(k,v)=>['y','s','show','fly','pay'].includes(k)?undefined:v));
+const mark=()=>{undo.push(pack());if(undo.length>40)undo.shift()};
+function done(){busy=false;save();ui();if(pend){const p=pend;pend=null;p()}}
+async function doMerge(a,b){
+  mark();const {c,r,queen}=sel,m0=S.g[a][b],from=m0.t;sel=null;busy=true;
+  const knight=!queen&&METALS[from-1][4]==='N',m=merge(S,c,r,a,b);if(queen)S.cd[7]=10;
+  const G=geo(),tx=G.x(a),ty=G.y(b),sx=G.x(c),sy=G.y(r),f={t:from,x:sx,y:sy,s:1},combo=S.combo;
+  const stay={t:from,x:tx,y:ty};fly.push(stay,f);m.p.fly=1;
+  await tween(170,p=>{const e=p*p*(3-2*p);f.x=sx+(tx-sx)*e;f.y=sy+(ty-sy)*e-(knight?Math.sin(p*3.14)*G.cell*.6:0);f.s=1+Math.sin(p*3.14)*.12});
+  fly=fly.filter(o=>o!==f&&o!==stay);delete m.p.fly;m.p.x=tx;m.p.y=ty;m.p.s=1.3;
+  const col=m.jack?GO:METALS[m.p.t-1][3];rings.push({x:tx,y:ty,p:0,c:col});burst(tx,ty,col,m.jack?60:8+combo*4);
+  say('+'+fmt(m.pay),tx,ty-G.cell*.5,Math.min(26,18+combo*2));
+  if(m.jack)say('Jackpot',W/2,H*.4,46,GO);else if(combo>1)say('Combo ×'+combo+(combo>=JUMPAT?', +2 ranks':''),W/2,G.top+cv.clientHeight*.12,Math.min(38,24+combo*2),GO,'combo');
+  ping(260*1.12**Math.min(18,m.p.t+combo),.2);done();
+}
+function doNudge(a,b){mark();const o=S.g[sel.c][sel.r];nudge(S,sel.c,sel.r,a,b);sel=null;o.s=1.08;ping(200,.06,.04);done()}
+async function doDrop(c){
+  sel=null;busy=true;undo=[];
+  const coin=mk(S,takeCoin(S)),G=geo(),f={t:coin.t,x:G.x(c),y:G.gate-10,s:.7};fly.push(f);
+  await tween(110,p=>{f.y=G.gate-10+p*32;f.s=.7+.3*p});
+  const r=passGate(S,c,coin);f.t=coin.t;
+  if(r.pay){say('+'+fmt(r.pay),f.x,G.top+10,22,GO);ping(700,.1,.04)}
+  if(r.up){say('Rank up',f.x,G.top+10,22,GO);ping(520,.2)}
+  const before=S.g.map(x=>x.slice()),out=land(S,c,coin),row=S.g[c].indexOf(coin),y0=f.y;coin.fly=1;
+  if(out){const o={t:out.t,x:G.x(c),y:G.floor-G.cell/2,s:1};fly.push(o);tween(260,p=>{o.y=G.floor-G.cell/2+p*G.cell*.9;o.s=1-p*.8}).then(()=>fly=fly.filter(q=>q!==o));say('Banked '+fmt(out.pay),G.x(c),G.floor-24,20)}
+  await tween(80+(G.d-row)*22,p=>{f.y=y0+(G.y(row)-y0)*p*p});
+  fly=fly.filter(o=>o!==f);delete coin.fly;coin.x=f.x;coin.y=f.y;coin.s=1.1;ping(170,.07,.05);done();
+}
+function act(c,r){
+  if(busy){pend=()=>act(c,r);return}
+  const d=LANES[S.lane-1][1],o=S.g[c]&&S.g[c][r];dirty=true;
+  if(mode===0||mode===3){
+    if(o){if(mode===3&&o.t>=TOP){say('Already the rarest',W/2,H*.4,22);return}
+      mark();if(mode===0){S.g[c][r]=null;S.cd[0]=15;burst(o.x,o.y,'#fff',16)}else{o.t++;o.s=1.3;saw(S,o.t);S.cd[3]=20;rings.push({x:o.x,y:o.y,p:0,c:GO})}mode=null;ping(480,.15);done()}
+    else{mode=null;ui()}return}
+  if(mode===7){mode=null;if(o){sel={c,r,queen:true};if(!targets().m.length){sel=null;say('No match in reach',W/2,H*.4,22)}}ui();return}
+  if(r>=d){if(c>=0&&c<S.g.length)doDrop(c);return}
+  if(sel){const T=targets(),hit=l=>l.some(z=>z[0]===c&&z[1]===r);
+    if(hit(T.m)){doMerge(c,r);return}if(hit(T.n)){doNudge(c,r);return}
+    if(sel.c===c&&sel.r===r){sel=null;ui();return}}
+  sel=o?{c,r}:null;ui();
+}
+
+// ---------- furniture ----------
+const fxText={
+  gate:l=>({2:'Adds ×3 gates',5:'Adds ×5 gates',9:'Adds ×10 gates',10:'Adds double rank-ups',13:'Adds ×25 gates'})[l]||'Better gates more often',
+  lane:l=>{const a=LANES[l-2],b=LANES[l-1];return b[0]!==a[0]||b[1]!==a[1]?`${b[0]} by ${b[1]} board`:'Merges pay ×'+b[2]},
+  coin:l=>lowest(l)>lowest(l-1)?'Starts at '+METALS[lowest(l)-1][1].toLowerCase():'More '+METALS[lowest(l)][1].toLowerCase()
+};
+const NAMES={gate:'Gates',lane:'Lanes',coin:'Coins'},el={};
+$('ups').innerHTML=Object.keys(NAMES).map(k=>`<button class="up" id="up-${k}"><b>${NAMES[k]}</b><i></i><span class="pips">${Array.from({length:MAX},(_,i)=>`<s style="--p:var(--r${rar(i+1)})"></s>`).join('')}</span><span class="fx"></span><span class="pr"></span></button>`).join('');
+for(const k in NAMES){const b=$('up-'+k);el[k]={b,i:b.querySelector('i'),s:[...b.querySelectorAll('s')],fx:b.querySelector('.fx'),pr:b.querySelector('.pr')};
+  b.onclick=()=>{if(busy)return;const r=rar(S[k]);if(!buy(S,k))return;undo=[];sel=null;ping(440,.25);const q=rar(S[k]);if(q>r)say(RARITY[q]+' '+NAMES[k].toLowerCase(),W/2,H*.4,36,RC[q]);
+    if(k==='lane')all(S).forEach(o=>{delete o.x});save();ui()}}
+const TOOLS=[['u','Undo'],[0,'Eraser'],[1,'Reserve'],[3,'Polish'],[7,'Crown']];
+$('pow').innerHTML=TOOLS.map(([i,n])=>`<button id="pw-${i}">${n}<small></small></button>`).join('');
+const set=(e,s)=>{if(e.textContent!==s)e.textContent=s};
+let listKey='';
+function ui(){
+  dirty=true;set($('cash'),fmt(S.cash));
+  for(const [id,t] of [['now',S.hand],['next',S.next]])if($(id).dataset.t!=t){$(id).dataset.t=t;icon($(id),t)}
+  for(const k in el){const e=el[k],l=S[k],p=cost(S,k);e.b.style.setProperty('--c',`var(--r${rar(l)})`);set(e.i,`${RARITY[rar(l)]} ${l}`);e.s.forEach((s,i)=>s.className=i<l?'on':'');set(e.fx,l<MAX?fxText[k](l+1):'Fully upgraded');set(e.pr,l<MAX?fmt(p):'Done');e.b.disabled=!(S.cash>=p)}
+  const met=goalsMet(S);$('turn').hidden=!met;
+  $('goalt').innerHTML=S.page>9?'All ten goals done. Nothing resets again.':met?`<b>Goal reached.</b> Move on to unlock ${GOALS.slice(S.page,S.page+met).map(x=>x[0].toLowerCase()).join(', ')}.`:`Board ${S.page+1} of 10: <b>${goalText(S.page).toLowerCase()}</b> to unlock ${GOALS[S.page][0].toLowerCase()}.`;
+  if(met>lastGoal){ping(660,.6,.08);say('Goal reached',W/2,H*.3,42,GO);set($('say'),'Goal reached. You can move to the next board.')}lastGoal=met;
+  const n=pairs(S),left=nudges(S)-S.used;
+  $('s1').innerHTML=mode===0?'<b>Tap a coin to remove</b>':mode===3?'<b>Tap a coin to raise</b>':mode===7?'<b>Tap a coin to crown</b>':n?`<b>${n}</b> merge${n>1?'s':''} open`:'No merges open';
+  $('s2').innerHTML=`<b>${left}</b> nudge${left===1?'':'s'} left`;$('s3').innerHTML=`next: <b>×${S.combo+1}${S.combo+1>=JUMPAT?', +2 ranks':''}</b>`;
+  for(const [i] of TOOLS){const b=$('pw-'+i),s=b.querySelector('small');
+    if(i==='u'){b.disabled=!undo.length;set(s,'this turn');continue}
+    const own=has(S,i),cd=S.cd[i]||0;b.disabled=!own||cd>0;b.title=GOALS[i][1];if(i!==1)b.setAttribute('aria-pressed',mode===i);
+    set(s,!own?'goal '+(i+1):cd?cd+(cd>1?' drops':' drop'):i===1?(S.hold?METALS[S.hold-1][1].slice(0,9):'empty'):'ready')}
+  const lk=S.ever+'|'+S.page;if(lk!==listKey){listKey=lk;
+    $('metals').innerHTML=METALS.map((m,i)=>`<li><canvas width="162" height="162"></canvas><span>${m[1]}<small>${PIECE[m[4]]}, ${m[2]} g</small></span></li>`).join('');
+    [...$('metals').querySelectorAll('canvas')].forEach((c,i)=>icon(c,i+1,i+1>S.ever));
+    $('goals').innerHTML=GOALS.map((x,i)=>`<li class="${i<S.page?'done':i===S.page?'now':''}"><span class="n">${i+1}</span><div><h3>${goalText(i)}${i<S.page?' (done)':''}</h3>${x[0]}<small>${x[1]}</small></div></li>`).join('')}
+}
+const WAYS={R:'Straight lines, any distance, until something blocks it.',B:'Diagonals, any distance. It stays on its square color, so nudge it to switch.',N:'An L shape, and it jumps over other coins.',K:'Any touching square.',Q:'Straight or diagonal, any distance.'};
+$('moves').innerHTML=Object.keys(WAYS).map(k=>`<li><canvas width="380" height="380" data-k="${k}"></canvas><h3>${PIECE[k]}</h3><small>${METALS.filter(m=>m[4]===k).map(m=>m[1]).join(', ')}. ${WAYS[k]}</small></li>`).join('');
+function drawMoves(){for(const c of $('moves').querySelectorAll('canvas')){const x=c.getContext('2d'),k=c.dataset.k,u=76,[dirs,far]=REACH[k];
+  for(let a=0;a<5;a++)for(let b=0;b<5;b++){x.fillStyle=(a+b)%2?'#96455d':'#5e1b31';x.fillRect(a*u,b*u,u,u)}
+  for(const [p,q] of dirs)for(let i=1;i<=Math.min(2,far);i++){x.fillStyle=GO;x.beginPath();x.arc((2.5+p*i)*u,(2.5+q*i)*u,12,0,7);if(Math.abs(p*i)<3&&Math.abs(q*i)<3)x.fill()}
+  drawCoin(x,2.5*u,2.5*u,u*.47,METALS.findIndex(m=>m[4]===k)+1)}}
+const doUndo=()=>{if(busy||!undo.length)return;const pos={};all(S).forEach(o=>pos[o.id]=o);S=undo.pop();all(S).forEach(o=>{const p=pos[o.id];delete o.x;if(p&&p.x!=null){o.x=p.x;o.y=p.y}});sel=null;mode=null;lastGoal=goalsMet(S);save();ui()};
+$('pow').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||busy)return;const i=b.id.slice(3);
+  if(i==='u'){doUndo();return}sel=null;
+  if(i==='1'){mark();if(!S.hold){S.hold=S.hand;S.hand=S.next;S.next=pick(S);undo=[]}else [S.hold,S.hand]=[S.hand,S.hold];save()}
+  else mode=mode===+i?null:+i;ui()};
+const sndUi=()=>{$('snd').setAttribute('aria-pressed',sound);$('son').style.display=sound?'':'none';$('soff').style.display=sound?'none':''};
+$('snd').onclick=()=>{sound=!sound;sndUi();try{localStorage.setItem(KEY+'-sound',sound?'1':'0')}catch(e){}};
+$('turn').onclick=()=>{const n=goalsMet(S);if(!n)return;const u=GOALS.slice(S.page,S.page+n);
+  $('dt').textContent='Move to the next board?';$('dp').textContent='You unlock '+u.map(x=>`${x[0]}: ${x[1]}`).join(' ');
+  $('dq').textContent='Your cash, coins and gate, lane and coin levels start again. Every power-up stays.';$('dlg').showModal()};
+$('no').onclick=()=>$('dlg').close();
+$('yes').onclick=async()=>{$('dlg').close();while(busy)await new Promise(r=>setTimeout(r,40));const n=goalsMet(S);if(!n)return;
+  S=blank(S.page+n,S);sel=mode=pend=null;undo=[];lastGoal=0;bits=[];texts=[];fly=[];ping(520,.6,.08);
+  all(S).forEach(o=>o.s=.2);say(GOALS[S.page-1][0]+' unlocked',W/2,H*.4,32,GO);save();ui()};
+$('ok').onclick=()=>$('intro').close();$('intro').addEventListener('close',()=>{S.seen=1;save()});
+const at=e=>{const b=cv.getBoundingClientRect(),G=geo(),x=e.clientX-b.left,y=e.clientY-b.top,c=Math.floor((x-G.x0)/G.cell);
+  if(c<0||c>=G.n||y>G.floor+6||y<G.gate-8)return null;return [c,y<G.top-3?G.d:Math.max(0,Math.min(G.d-1,Math.floor((G.floor-y)/G.cell)))]};
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const p=at(e),h=p&&p[1]===LANES[S.lane-1][1]?p[0]:-1;if(h!==hover){hover=h;dirty=true}});
+cv.addEventListener('pointerleave',()=>{hover=-1;dirty=true});
+cv.addEventListener('click',e=>{cur=null;const p=at(e);if(p)act(...p);else{sel=mode=null;ui()}});
+cv.addEventListener('keydown',e=>{const k=e.key,[n,d]=LANES[S.lane-1],m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[k];
+  if(m){cur=cur?[Math.max(0,Math.min(n-1,cur[0]+m[0])),Math.max(0,Math.min(d,cur[1]+m[1]))]:[0,d];const o=S.g[cur[0]][cur[1]];set($('say'),cur[1]===d?`Gate ${cur[0]+1}`:o?`${METALS[o.t-1][1]}, ${PIECE[METALS[o.t-1][4]]}`:'Empty')}
+  else if((k==='Enter'||k===' ')&&cur){if(!e.repeat)act(...cur)}else if(k==='Escape'){sel=mode=null;ui()}else if(k==='z'||k==='Z')doUndo();else return;e.preventDefault();dirty=true});
+
+// ---------- saving ----------
+function save(){try{localStorage.setItem(KEY,JSON.stringify(pack()))}catch(e){}}
+function start(d){
+  let raw=d&&d.save;if(!raw)try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  try{S=load(raw)}catch(e){S=null}if(!S)S=blank(0);
+  all(S).forEach(o=>{delete o.x;delete o.y});lastGoal=goalsMet(S);
+  try{sound=localStorage.getItem(KEY+'-sound')!=='0'}catch(e){}sndUi();
+  const fit=()=>{const b=cv.getBoundingClientRect();W=b.width;H=b.height;dpr=Math.min(3,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cache={};all(S).forEach(o=>{delete o.x});dirty=true};
+  const ro=new ResizeObserver(fit);fit();ro.observe(cv);drawMoves();ui();save();requestAnimationFrame(frame);
+  if(!S.seen)$('intro').showModal();
+  if(document.fonts)Promise.all(['700 20px "Bodoni Moda"','600 20px Outfit'].map(f=>document.fonts.load(f))).then(()=>{cache={};listKey='';delete $('next').dataset.t;delete $('now').dataset.t;drawMoves();ui()}).catch(()=>{});
+}
+window.claude?.hot?.snapshot(()=>({save:pack()}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
