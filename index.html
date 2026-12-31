@@ -114,6 +114,11 @@ section{padding:5rem 0;position:relative;overflow:hidden}
 .strip{background:var(--forest);color:var(--cream);padding:1.6rem 0;text-align:center}
 .strip p{font-size:1.1rem;max-width:56rem;margin:0 auto}
 .strip strong{color:#fff}
+.strip-humidor{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem 1.6rem;max-width:56rem;margin:1.2rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(246,241,231,.25)}
+.strip-humidor p{flex:1 1 22rem;font-size:1rem;margin:0;text-align:left}
+.strip-btn{background:var(--cream);color:var(--forest);white-space:nowrap}
+.strip-btn:hover{background:#fff;color:var(--deep)}
+@media(max-width:600px){.strip-humidor p{text-align:center}}
 
 /* cards */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem}
@@ -256,7 +261,13 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 </section>
 
 <div class="strip">
-  <div class="wrap"><p><strong>The Tobacco Center is now Lycoming Cigar Authority.</strong> Same shop, same address, same people. Your club membership and My Humidor login stay the same.</p></div>
+  <div class="wrap">
+    <p><strong>The Tobacco Center is now Lycoming Cigar Authority.</strong> Same shop, same address, same people. Your club membership stays the same.</p>
+    <div class="strip-humidor">
+      <p><strong>New to My Humidor?</strong> Log in with your phone number to see every cigar you've bought from us, rate them, keep notes and build a wish list.</p>
+      <a class="btn strip-btn" href="/customer_humidor.html">Open My Humidor</a>
+    </div>
+  </div>
 </div>
 
 <section id="about">
