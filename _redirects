@@ -15,6 +15,8 @@
 /podcast-worker/*  /  302
 /.claude/*         /  302
 /CLAUDE.md         /  302
+/docs/*           /  302
+/brand/lca-logo-master.png  /brand/lca-logo.png  302
 
 # Everything else that doesn't match an existing file gets a branded 404
 # instead of Cloudflare Pages' generic default page.

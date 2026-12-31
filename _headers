@@ -23,8 +23,8 @@
 # the lounge Wrapped also plays inside the lounge board
 /lounge-wrapped
   ! X-Frame-Options
-  Content-Security-Policy: frame-ancestors 'self' https://board.thetobaccocenter.com
+  Content-Security-Policy: frame-ancestors 'self' https://board.thetobaccocenter.com https://board.lycomingcigarauthority.com
 
 /lounge-wrapped.html
   ! X-Frame-Options
-  Content-Security-Policy: frame-ancestors 'self' https://board.thetobaccocenter.com
+  Content-Security-Policy: frame-ancestors 'self' https://board.thetobaccocenter.com https://board.lycomingcigarauthority.com
