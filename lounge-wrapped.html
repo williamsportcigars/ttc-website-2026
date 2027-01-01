@@ -217,9 +217,10 @@ var qs = new URLSearchParams(location.search);
 var YEAR = parseInt(qs.get('year'), 10) || 2026;
 var DUR = Math.max(5, parseInt(qs.get('sec'), 10) || 12) * 1000;
 var REFRESH = 60 * 60 * 1000;      // re-pull the numbers hourly (between loops)
-// ?embed=1: played inside the lounge board (board.thetobaccocenter.com) - run one loop, then hand back
+// ?embed=1: played inside the lounge board (board.lycomingcigarauthority.com or board.thetobaccocenter.com) - run one loop, then hand back
 var EMBED = qs.get('embed') === '1';
-function done(){ try { parent.postMessage({ type: 'ttc-lounge-wrapped-done' }, 'https://board.thetobaccocenter.com'); } catch (e) {} }
+var BOARDS = ['https://board.lycomingcigarauthority.com', 'https://board.thetobaccocenter.com'];
+function done(){ BOARDS.forEach(function(o){ try { parent.postMessage({ type: 'ttc-lounge-wrapped-done' }, o); } catch (e) {} }); }
 var $ = function(id){ return document.getElementById(id); };
 var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 var fmt = function(n){ return Number(n || 0).toLocaleString('en-US'); };
