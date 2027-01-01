@@ -46,7 +46,7 @@ function nice(n){
 function dLabel(s){ var p = String(s).split('-'); return MONS[+p[1] - 1] + ' ' + (+p[2]); }
 
 function load(year){
-  return fetch(API + '?year=' + year).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+  return fetch(API + '?year=' + year + '&v=3').then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(d){ if (!d || !d.lines) throw new Error('bad'); try { localStorage.setItem('ttc_lounge_daily_' + year, JSON.stringify(d)); } catch (e) {} return d; })
     .catch(function(){ var s = null; try { s = localStorage.getItem('ttc_lounge_daily_' + year); } catch (e) {} return s ? JSON.parse(s) : null; });
 }
@@ -68,6 +68,12 @@ function opener(c, theme, title, lead){
     '<p class="kicker rise mintc" style="--d:.1s">Today’s deep dive · ' + theme + '</p>' +
     '<h1 class="title rise" style="--d:.2s;font-size:5.2rem">' + title + '</h1>' +
     '<p class="lead rise" style="--d:.45s">' + lead + '</p></div>'};
+}
+// The 3rd Rule sold outside the register (ttc-lounge-stats adjustments, e.g. 200 wholesale to other shops in 2026)
+function thirdNote(c){
+  var t = 'All sizes of a blend together. Boxes and bundles of The 3rd Rule counted as the 20 cigars inside; 1 YR aged boxes as the full box.';
+  var a = (c.D.adjustments || []).filter(function(x){ return x.line === 'The 3rd Rule'; })[0];
+  return a ? t + ' The 3rd Rule also counts ' + c.H.fmt(a.added) + ' sold outside the register, including 200 to other shops.' : t;
 }
 function fine(c, extra){ return '<p class="fine rise" style="--d:1.4s">' + c.span + ', from our register.' + (extra ? ' ' + extra : '') + '</p>'; }
 function spotlight(c, cls, name, rank, lead){
@@ -95,7 +101,7 @@ function race(c, tone, kicker, after){
       '<div style="--d:.5s"><b>' + H.count(lead.q) + '</b><span>' + H.esc(lead.line) + '</span></div>' +
       '<div style="--d:.8s"><b>' + H.count(trail.q) + '</b><span>' + H.esc(trail.line) + '</span></div></div>' +
     '<p class="lead rise" style="--d:1.1s">' + after + '</p>' +
-    fine(c, 'All sizes of a blend together. Boxes and bundles of The 3rd Rule counted as the 20 cigars inside.') + '</div>'};
+    fine(c, thirdNote(c)) + '</div>'};
 }
 function weekSlide(c, tone, closing){
   var H = c.H, D = c.D, wk = D.week.lines.slice(0, 5);
@@ -132,7 +138,7 @@ var DAYS = {
           '<div style="--d:.5s"><b>' + H.count(lead.q) + '</b><span>' + H.esc(lead.line) + (gap ? ', in the lead' : '') + '</span></div>' +
           '<div style="--d:.8s"><b>' + H.count(trail.q) + '</b><span>' + H.esc(trail.line) + '</span></div></div>' +
         '<p class="lead rise" style="--d:1.1s">Every stick sold before midnight on Dec 31 still counts. Your next one could decide it.</p>' +
-        fine(c, 'All sizes of a blend together. Boxes and bundles of The 3rd Rule counted as the 20 cigars inside.') + '</div>'});
+        fine(c, thirdNote(c)) + '</div>'});
     }
 
     var mk = [], mv = [];

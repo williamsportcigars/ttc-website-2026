@@ -209,7 +209,7 @@ body[data-tone=bg-mint] .bars i,body[data-tone=bg-gold] .bars i{background:var(-
 <div class="bars" id="bars"></div>
 <div id="msg">Unwrapping the year…</div>
 
-<script src="/lounge-daily.js?v=20261228b"></script>
+<script src="/lounge-daily.js?v=20261231a"></script>
 <script>
 (function(){
 var API = 'https://ttc-lounge-stats.williamsportcigars.workers.dev/lounge-wrapped';
@@ -259,6 +259,11 @@ function brandOf(n){ for (var i = 0; i < BRANDS.length; i++) if (BRANDS[i][0].te
 // boxes, bundles and packs count as the cigars inside them
 function qtyOf(n){
   if (/box press/i.test(n)) return 1;
+  if (/^(no discounts\s+)?1 ?yr\b/i.test(n)) { // 1 YR aged boxes: the whole box (same sizes as ttc-lounge-stats)
+    var y = n.match(/\b(\d{1,2})\s*-?\s*(ct|count|cigars)\b/i) || n.match(/\b1\/(\d{1,2})\b/);
+    if (y && +y[1] > 1) return +y[1];
+    return /halftime.*timeout/i.test(n) ? 50 : /tailgate/i.test(n) ? 14 : 20;
+  }
   if (/3rd rule.*\b(box|bundle)\b|\bbundle\b/i.test(n)) return 20;
   var m = n.match(/(\d{1,2})\s*-?\s*(pack|pak|pk|ct|count)\b/i);
   return m && +m[1] > 1 ? +m[1] : 1;
@@ -418,7 +423,7 @@ function build(x){
     '<div class="mega pop" style="--d:.2s">' + count(x.total) + '</div>' +
     (x.fullYear ? '<p class="lead rise" style="--d:.6s;margin-left:auto;margin-right:auto">Every stick, box and bundle from January 1 through ' + dayLabel(x.through).replace(/^\w+, /, '') + ', one at a time.</p>' :
     '<p class="lead rise" style="--d:.6s;margin-left:auto;margin-right:auto">That’s <b>' + fmt(x.blends) + ' different cigars</b> from ' + fmt(x.brands.length) + '+ makers, sold one stick, one box and one bundle at a time.</p>') +
-    '<p class="fine rise" style="--d:.9s">Boxes, bundles and packs counted by the cigars inside them.</p></div>'});
+    '<p class="fine rise" style="--d:.9s">Boxes, bundles and packs counted by the cigars inside them.' + (x.fullYear && DAILY.adjustments && DAILY.adjustments.length ? ' Includes The 3rd Rule sold outside the register, with 200 to other shops.' : '') + '</p></div>'});
 
   var mMax = Math.max.apply(null, x.months), mTop = x.months.indexOf(mMax);
   S.push({cls: 'bg-forest', html: leaves('b') +
