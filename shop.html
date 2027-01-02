@@ -25,14 +25,14 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --black:#0d231e;--forest:#1b4339;--jungle:#13302a;
-  --teal:#266353;--mint:#46927e;--mint-pale:#e6efe9;
-  --gold:#b8783f;--gold-light:#d39a62;
-  --warm-white:#fbf8f2;
+  --black:#fbf8f2;--forest:#ffffff;--jungle:#f6f1e7;
+  --teal:#266353;--mint:#266353;--mint-pale:#e6efe9;
+  --gold:#966132;--gold-light:#b5753e;
+  --warm-white:#13302a;
   --font-display:'Playfair Display',Georgia,serif;
   --font-sans:'Josefin Sans',sans-serif;
 }
-body{font-family:var(--font-sans);background:var(--black);color:white;min-height:100vh}
+body{font-family:var(--font-sans);background:var(--black);color:#1d2b27;min-height:100vh}
 
 /* NAV */
 .site-nav{background:var(--black);border-bottom:1px solid rgba(70,146,126,0.2);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
@@ -49,17 +49,17 @@ body{font-family:var(--font-sans);background:var(--black);color:white;min-height
 #age-gate{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--black);z-index:999;display:flex;align-items:center;justify-content:center;padding:2rem}
 .age-box{max-width:420px;width:100%;text-align:center}
 .age-box h2{font-family:var(--font-display);font-size:2rem;color:var(--warm-white);margin-bottom:0.5rem}
-.age-box p{color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:2rem;line-height:1.7}
+.age-box p{color:rgba(29,43,39,0.75);font-size:13px;margin-bottom:2rem;line-height:1.7}
 .age-actions{display:flex;gap:12px;justify-content:center}
 .btn-age-yes{background:var(--gold);color:var(--black);padding:12px 28px;border:none;border-radius:5px;font-family:var(--font-sans);font-weight:700;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer}
-.btn-age-no{background:transparent;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.4);padding:12px 28px;border-radius:5px;font-family:var(--font-sans);font-weight:700;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn-age-no{background:transparent;border:1px solid rgba(29,43,39,0.15);color:rgba(29,43,39,0.75);padding:12px 28px;border-radius:5px;font-family:var(--font-sans);font-weight:700;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;text-decoration:none}
 
 /* HERO */
 .shop-hero{padding:4rem 2rem 2.5rem;border-bottom:1px solid rgba(70,146,126,0.1)}
 .eyebrow{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--mint);display:block;margin-bottom:0.75rem}
 .shop-hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3rem);font-weight:900;color:var(--warm-white);line-height:1.1;margin-bottom:0.5rem}
 .shop-hero h1 em{color:var(--mint);font-style:italic}
-.shop-hero p{color:rgba(255,255,255,0.4);font-size:13px;line-height:1.7;max-width:540px}
+.shop-hero p{color:rgba(29,43,39,0.75);font-size:13px;line-height:1.7;max-width:540px}
 .shipping-badges{display:flex;gap:8px;margin-top:1.25rem;flex-wrap:wrap}
 .badge{font-size:10px;padding:4px 10px;border-radius:3px;letter-spacing:0.08em;text-transform:uppercase;font-weight:700}
 .badge-mint{background:rgba(70,146,126,0.12);border:1px solid rgba(70,146,126,0.25);color:var(--mint)}
@@ -67,11 +67,11 @@ body{font-family:var(--font-sans);background:var(--black);color:white;min-height
 
 /* CONTROLS */
 .controls{display:flex;align-items:center;gap:12px;padding:1rem 2rem;border-bottom:1px solid rgba(70,146,126,0.08);flex-wrap:wrap}
-.controls input,.controls select{padding:8px 12px;background:var(--forest);border:1px solid rgba(70,146,126,0.2);color:white;font-family:var(--font-sans);font-size:12px;border-radius:5px;outline:none}
+.controls input,.controls select{padding:8px 12px;background:var(--forest);border:1px solid rgba(70,146,126,0.2);color:#1d2b27;font-family:var(--font-sans);font-size:12px;border-radius:5px;outline:none}
 .controls input{flex:1;min-width:180px}
 .controls input:focus,.controls select:focus{border-color:var(--mint)}
 .controls select option{background:var(--forest)}
-.result-count{font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:0.08em;margin-left:auto}
+.result-count{font-size:11px;color:rgba(29,43,39,0.60);letter-spacing:0.08em;margin-left:auto}
 
 /* GRID */
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;padding:1.5rem 2rem;max-width:1400px;margin:0 auto}
@@ -79,15 +79,15 @@ body{font-family:var(--font-sans);background:var(--black);color:white;min-height
 /* CARD */
 .cigar-card{background:var(--forest);border:1px solid rgba(70,146,126,0.12);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:all 0.2s;cursor:pointer}
 .cigar-card:hover{border-color:rgba(70,146,126,0.35);transform:translateY(-2px)}
-.img-box{width:100%;aspect-ratio:1;background:rgba(0,0,0,0.25);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.img-box{width:100%;aspect-ratio:1;background:rgba(19,48,42,0.05);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
 .img-box img{width:100%;height:100%;object-fit:contain;image-rendering:auto}
-.no-img{font-family:var(--font-display);font-style:italic;font-size:0.55rem;color:rgba(255,255,255,0.1);text-align:center;padding:1rem}
+.no-img{font-family:var(--font-display);font-style:italic;font-size:0.55rem;color:rgba(29,43,39,0.45);text-align:center;padding:1rem}
 .out-badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.7);color:rgba(255,255,255,0.5);font-size:9px;padding:3px 7px;border-radius:3px;letter-spacing:0.08em;text-transform:uppercase}
 .card-body{padding:0.875rem;display:flex;flex-direction:column;gap:6px;flex:1}
 .strength-row{display:flex;align-items:center;gap:6px}
 .strength-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 .dot-mild{background:#a8d5a2}.dot-medium{background:#f0c060}.dot-medium-full{background:#e07820}.dot-full{background:#b03020}.dot-flavored{background:#7060c0}
-.strength-label{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3)}
+.strength-label{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(29,43,39,0.65)}
 .cigar-name{font-family:var(--font-display);font-size:0.875rem;font-weight:700;color:var(--warm-white);line-height:1.3}
 .cigar-specs{font-size:10px;color:rgba(70,146,126,0.65);line-height:1.6}
 .cigar-specs span{display:block}
@@ -95,24 +95,24 @@ body{font-family:var(--font-sans);background:var(--black);color:white;min-height
 .qty-row{display:flex;align-items:center;gap:6px;margin-top:4px}
 .qty-btn{width:26px;height:26px;border-radius:4px;border:1px solid rgba(70,146,126,0.25);background:transparent;color:var(--mint);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);transition:all 0.15s}
 .qty-btn:hover{background:rgba(70,146,126,0.1);border-color:var(--mint)}
-.qty-display{font-size:13px;font-weight:700;color:white;min-width:20px;text-align:center}
+.qty-display{font-size:13px;font-weight:700;color:#1d2b27;min-width:20px;text-align:center}
 .add-btn{flex:1;padding:7px;background:var(--mint);color:var(--black);border:none;border-radius:5px;font-family:var(--font-sans);font-weight:700;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.2s}
 .add-btn:hover{background:#1d8070}
 .add-btn.added{background:var(--gold);color:var(--black)}
-.add-btn:disabled{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.2);cursor:not-allowed}
+.add-btn:disabled{background:rgba(29,43,39,0.08);color:rgba(29,43,39,0.55);cursor:not-allowed}
 
 /* CART DRAWER */
 .cart-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:200}
 .cart-overlay.open{display:block}
-.cart-drawer{position:fixed;top:0;right:-420px;width:420px;max-width:100vw;height:100%;background:#13302a;border-left:1px solid rgba(70,146,126,0.2);z-index:201;display:flex;flex-direction:column;transition:right 0.3s ease}
+.cart-drawer{position:fixed;top:0;right:-420px;width:420px;max-width:100vw;height:100%;background:#fbf8f2;border-left:1px solid rgba(70,146,126,0.2);z-index:201;display:flex;flex-direction:column;transition:right 0.3s ease}
 .cart-drawer.open{right:0}
 .cart-header{padding:1.25rem 1.5rem;border-bottom:1px solid rgba(70,146,126,0.15);display:flex;align-items:center;justify-content:space-between}
 .cart-header h3{font-family:var(--font-display);font-size:1.2rem;color:var(--warm-white)}
-.cart-close{background:none;border:none;color:rgba(255,255,255,0.4);font-size:20px;cursor:pointer;padding:4px}
-.cart-close:hover{color:white}
+.cart-close{background:none;border:none;color:rgba(29,43,39,0.75);font-size:20px;cursor:pointer;padding:4px}
+.cart-close:hover{color:#1d2b27}
 .cart-items{flex:1;overflow-y:auto;padding:1rem 1.5rem}
 .cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(70,146,126,0.1)}
-.cart-item-img{width:56px;height:56px;background:rgba(0,0,0,0.2);border-radius:5px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.cart-item-img{width:56px;height:56px;background:rgba(19,48,42,0.05);border-radius:5px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .cart-item-img img{width:100%;height:100%;object-fit:contain}
 .cart-item-body{flex:1;min-width:0}
 .cart-item-name{font-size:13px;font-weight:700;color:var(--warm-white);line-height:1.3;margin-bottom:3px}
@@ -120,20 +120,20 @@ body{font-family:var(--font-sans);background:var(--black);color:white;min-height
 .cart-item-qty{display:flex;align-items:center;gap:6px;margin-top:6px}
 .cart-item-remove{background:none;border:none;color:rgba(255,100,100,0.5);font-size:11px;cursor:pointer;padding:2px 0;font-family:var(--font-sans);letter-spacing:0.05em;text-transform:uppercase}
 .cart-item-remove:hover{color:rgba(255,100,100,0.8)}
-.cart-empty{text-align:center;padding:3rem 1rem;color:rgba(255,255,255,0.2);font-family:var(--font-display);font-style:italic}
+.cart-empty{text-align:center;padding:3rem 1rem;color:rgba(29,43,39,0.55);font-family:var(--font-display);font-style:italic}
 .cart-footer{padding:1.25rem 1.5rem;border-top:1px solid rgba(70,146,126,0.15)}
-.cart-subtotal{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:6px}
+.cart-subtotal{display:flex;justify-content:space-between;font-size:13px;color:rgba(29,43,39,0.85);margin-bottom:6px}
 .cart-total{display:flex;justify-content:space-between;font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--warm-white);margin-bottom:1rem}
 .cart-total span{color:var(--gold)}
-.cart-note{font-size:10px;color:rgba(255,255,255,0.2);margin-bottom:1rem;line-height:1.6;text-align:center}
+.cart-note{font-size:10px;color:rgba(29,43,39,0.55);margin-bottom:1rem;line-height:1.6;text-align:center}
 .checkout-btn{width:100%;padding:14px;background:var(--gold);color:var(--black);border:none;border-radius:6px;font-family:var(--font-sans);font-weight:700;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background 0.2s}
 .checkout-btn:hover{background:var(--gold-light)}
-.checkout-btn:disabled{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.2);cursor:not-allowed}
+.checkout-btn:disabled{background:rgba(29,43,39,0.10);color:rgba(29,43,39,0.55);cursor:not-allowed}
 
 /* CHECKOUT MODAL */
 .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:300;align-items:flex-start;justify-content:center;padding:2rem;overflow-y:auto}
 .modal-overlay.open{display:flex}
-.modal{background:#13302a;border:1px solid rgba(70,146,126,0.25);border-radius:12px;padding:2rem;width:100%;max-width:540px;margin:auto}
+.modal{background:#fbf8f2;border:1px solid rgba(70,146,126,0.25);border-radius:12px;padding:2rem;width:100%;max-width:540px;margin:auto}
 .modal h3{font-family:var(--font-display);font-size:1.4rem;color:var(--warm-white);margin-bottom:1.5rem}
 .form-section{margin-bottom:1.5rem}
 .form-section-label{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--mint);margin-bottom:0.75rem;display:flex;align-items:center;gap:8px}
@@ -141,37 +141,37 @@ body{font-family:var(--font-sans);background:var(--black);color:white;min-height
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .form-row.full{grid-template-columns:1fr}
 .form-group{display:flex;flex-direction:column;gap:4px}
-.form-group label{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.35)}
-.form-group input,.form-group select{padding:10px 12px;background:rgba(0,0,0,0.2);border:1px solid rgba(70,146,126,0.2);color:white;font-family:var(--font-sans);font-size:13px;border-radius:5px;outline:none;transition:border-color 0.15s}
+.form-group label{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(29,43,39,0.70)}
+.form-group input,.form-group select{padding:10px 12px;background:rgba(19,48,42,0.05);border:1px solid rgba(70,146,126,0.2);color:#1d2b27;font-family:var(--font-sans);font-size:13px;border-radius:5px;outline:none;transition:border-color 0.15s}
 .form-group input:focus,.form-group select:focus{border-color:var(--mint)}
-.form-group input::placeholder{color:rgba(255,255,255,0.2)}
-.form-group select option{background:#13302a}
+.form-group input::placeholder{color:rgba(29,43,39,0.55)}
+.form-group select option{background:#fbf8f2}
 .form-error{font-size:11px;color:rgba(255,100,100,0.8);margin-top:2px}
 .age-verify-box{background:rgba(184,120,63,0.08);border:1px solid rgba(184,120,63,0.2);border-radius:6px;padding:1rem;margin-bottom:1rem}
-.age-verify-box p{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;margin-bottom:8px}
-.age-checkbox{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5}
+.age-verify-box p{font-size:12px;color:rgba(29,43,39,0.85);line-height:1.6;margin-bottom:8px}
+.age-checkbox{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12px;color:rgba(29,43,39,0.90);line-height:1.5}
 .age-checkbox input{margin-top:2px;accent-color:var(--gold)}
-.modal-order-summary{background:rgba(0,0,0,0.2);border-radius:6px;padding:1rem;margin-bottom:1.5rem}
-.summary-row{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:6px}
+.modal-order-summary{background:rgba(19,48,42,0.05);border-radius:6px;padding:1rem;margin-bottom:1.5rem}
+.summary-row{display:flex;justify-content:space-between;font-size:12px;color:rgba(29,43,39,0.75);margin-bottom:6px}
 .summary-row.total{font-size:14px;font-weight:700;color:var(--warm-white);border-top:1px solid rgba(70,146,126,0.12);padding-top:8px;margin-top:4px}
 .summary-row.total span{color:var(--gold)}
 .modal-actions{display:flex;gap:10px}
 .btn-submit{flex:1;padding:12px;background:var(--gold);color:var(--black);border:none;border-radius:5px;font-family:var(--font-sans);font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer}
-.btn-submit:disabled{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.2);cursor:not-allowed}
-.btn-cancel{padding:12px 16px;background:transparent;border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.35);border-radius:5px;font-family:var(--font-sans);font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer}
+.btn-submit:disabled{background:rgba(29,43,39,0.10);color:rgba(29,43,39,0.55);cursor:not-allowed}
+.btn-cancel{padding:12px 16px;background:transparent;border:1px solid rgba(29,43,39,0.12);color:rgba(29,43,39,0.70);border-radius:5px;font-family:var(--font-sans);font-weight:700;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer}
 
 /* SUCCESS */
 .success-screen{display:none;text-align:center;padding:3rem 1rem}
 .success-screen.show{display:block}
 .success-icon{font-size:3rem;margin-bottom:1rem}
 .success-screen h3{font-family:var(--font-display);font-size:1.5rem;color:var(--mint);margin-bottom:0.5rem;font-style:italic}
-.success-screen p{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.7;margin-bottom:0.5rem}
+.success-screen p{font-size:13px;color:rgba(29,43,39,0.75);line-height:1.7;margin-bottom:0.5rem}
 .order-number{font-family:var(--font-sans);font-size:11px;letter-spacing:0.15em;color:var(--gold);background:rgba(184,120,63,0.08);border:1px solid rgba(184,120,63,0.2);padding:8px 16px;border-radius:4px;display:inline-block;margin:1rem 0}
 
 /* COMPLIANCE BANNER */
-.compliance-bar{background:rgba(184,120,63,0.06);border-top:1px solid rgba(184,120,63,0.12);padding:0.75rem 2rem;text-align:center;font-size:11px;color:rgba(255,255,255,0.25);line-height:1.6}
+.compliance-bar{background:rgba(184,120,63,0.06);border-top:1px solid rgba(184,120,63,0.12);padding:0.75rem 2rem;text-align:center;font-size:11px;color:rgba(29,43,39,0.60);line-height:1.6}
 
-footer{text-align:center;padding:2rem;border-top:1px solid rgba(70,146,126,0.08);color:rgba(255,255,255,0.15);font-size:11px}
+footer{text-align:center;padding:2rem;border-top:1px solid rgba(70,146,126,0.08);color:rgba(29,43,39,0.50);font-size:11px}
 footer a{color:var(--mint);text-decoration:none}
 
 @media(max-width:600px){
@@ -194,7 +194,7 @@ footer a{color:var(--mint);text-decoration:none}
 .nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .nav-mobile{display:none;position:fixed;top:64px;left:0;right:0;bottom:0;background:var(--black);z-index:150;overflow-y:auto;padding:2rem 1.5rem;flex-direction:column}
 .nav-mobile.open{display:flex}
-.nav-mobile a{font-size:15px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.65);text-decoration:none;padding:1.1rem 0;border-bottom:1px solid rgba(70,146,126,0.12);display:flex;align-items:center;justify-content:space-between}
+.nav-mobile a{font-size:15px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(29,43,39,0.90);text-decoration:none;padding:1.1rem 0;border-bottom:1px solid rgba(70,146,126,0.12);display:flex;align-items:center;justify-content:space-between}
 .nav-mobile a::after{content:'→';color:rgba(70,146,126,0.35)}
 .nav-mobile-title{font-family:var(--font-display);font-size:1.1rem;color:var(--mint);font-weight:700;text-transform:uppercase;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(70,146,126,0.2);letter-spacing:0.06em}
 .nav-hl-teal{color:#46927e!important}
@@ -206,7 +206,7 @@ footer a{color:var(--mint);text-decoration:none}
 <body>
 
 <noscript>
-  <div style="font-family:Georgia;padding:2rem;background:#0d231e;color:white;max-width:800px;margin:0 auto">
+  <div style="font-family:Georgia;padding:2rem;background:#f6f1e7;color:#1d2b27;max-width:800px;margin:0 auto">
     <h2>Shop Online | Lycoming Cigar Authority</h2>
     <p>Order premium cigars online from Lycoming Cigar Authority — Williamsport's only boutique cigar lounge. Enable JavaScript to view and order from our full online catalog.</p>
     <p>Prefer to call? (570) 322-7766 — 21 W Church St, Williamsport, PA 17701.</p>
@@ -267,7 +267,7 @@ footer a{color:var(--mint);text-decoration:none}
 
 <!-- GRID -->
 <div class="shop-grid" id="shop-grid">
-  <div style="grid-column:1/-1;text-align:center;padding:3rem;color:rgba(255,255,255,0.2);font-family:var(--font-display);font-style:italic">Loading inventory...</div>
+  <div style="grid-column:1/-1;text-align:center;padding:3rem;color:rgba(29,43,39,0.55);font-family:var(--font-display);font-style:italic">Loading inventory...</div>
 </div>
 
 <!-- COMPLIANCE -->
@@ -347,10 +347,10 @@ footer a{color:var(--mint);text-decoration:none}
       <!-- Payment placeholder -->
       <div class="form-section">
         <div class="form-section-label">Payment</div>
-        <div style="background:rgba(0,0,0,0.2);border:1px solid rgba(70,146,126,0.15);border-radius:6px;padding:1rem;text-align:center;color:rgba(255,255,255,0.3);font-size:12px;line-height:1.7">
+        <div style="background:rgba(19,48,42,0.05);border:1px solid rgba(70,146,126,0.15);border-radius:6px;padding:1rem;text-align:center;color:rgba(29,43,39,0.65);font-size:12px;line-height:1.7">
           <div style="font-size:1.5rem;margin-bottom:8px">💳</div>
           Payment processor coming soon.<br>
-          <strong style="color:rgba(255,255,255,0.5)">To place your order now, call (570) 322-7766</strong><br>
+          <strong style="color:rgba(29,43,39,0.85)">To place your order now, call (570) 322-7766</strong><br>
           or email gray@thetobaccocenter.com
         </div>
       </div>
@@ -378,7 +378,7 @@ footer a{color:var(--mint);text-decoration:none}
       <h3>Order Received.</h3>
       <p>Thank you for your order! Gray will review it and contact you within 1 business day to arrange payment and confirm shipping.</p>
       <div class="order-number" id="order-number"></div>
-      <p style="font-size:11px;color:rgba(255,255,255,0.25);margin-top:1rem">Questions? Call (570) 322-7766 or email gray@thetobaccocenter.com</p>
+      <p style="font-size:11px;color:rgba(29,43,39,0.60);margin-top:1rem">Questions? Call (570) 322-7766 or email gray@thetobaccocenter.com</p>
     </div>
   </div>
 </div>
@@ -423,7 +423,7 @@ async function loadInventory() {
     });
     renderItems(allItems);
   } catch(e) {
-    document.getElementById('shop-grid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:rgba(255,255,255,0.2);font-family:var(--font-display);font-style:italic">Could not load inventory. Please try again or call (570) 322-7766.</div>';
+    document.getElementById('shop-grid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:rgba(29,43,39,0.55);font-family:var(--font-display);font-style:italic">Could not load inventory. Please try again or call (570) 322-7766.</div>';
   }
 }
 
@@ -433,7 +433,7 @@ function renderItems(items) {
   var cnt = document.getElementById('result-count');
   if (cnt) cnt.textContent = items.length + ' cigars';
   if (!items.length) {
-    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:rgba(255,255,255,0.2);font-family:var(--font-display);font-style:italic">No cigars match your search.</div>';
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:rgba(29,43,39,0.55);font-family:var(--font-display);font-style:italic">No cigars match your search.</div>';
     return;
   }
   grid.innerHTML = items.map(function(item) {
@@ -542,7 +542,7 @@ function updateCartUI() {
           '<button class="qty-btn" onclick="updateCartQty(\'' + id + '\',-1);updateCartUI()" style="width:22px;height:22px;font-size:12px">−</button>' +
           '<span style="font-size:12px;font-weight:700;min-width:24px;text-align:center">' + qty + '</span>' +
           '<button class="qty-btn" onclick="updateCartQty(\'' + id + '\',1);updateCartUI()" style="width:22px;height:22px;font-size:12px">+</button>' +
-          '<span style="font-size:11px;color:rgba(255,255,255,0.5);margin-left:4px">= $' + subtotal.toFixed(2) + '</span>' +
+          '<span style="font-size:11px;color:rgba(29,43,39,0.85);margin-left:4px">= $' + subtotal.toFixed(2) + '</span>' +
         '</div>' +
         '<button class="cart-item-remove" onclick="removeFromCart(\'' + id + '\')">Remove</button>' +
       '</div>' +
@@ -583,7 +583,7 @@ function openCheckout() {
     html += '<div class="summary-row"><span>' + item.name + ' × ' + cart[id] + '</span><span>$' + subtotal.toFixed(2) + '</span></div>';
   });
   html += '<div class="summary-row total"><span>Total</span><span>$' + total.toFixed(2) + '</span></div>';
-  html += '<div style="font-size:10px;color:rgba(255,255,255,0.2);margin-top:6px">No tax on cigars · Shipping calculated after order confirmation</div>';
+  html += '<div style="font-size:10px;color:rgba(29,43,39,0.55);margin-top:6px">No tax on cigars · Shipping calculated after order confirmation</div>';
   document.getElementById('modal-summary').innerHTML = html;
   document.getElementById('checkout-modal').classList.add('open');
   document.body.style.overflow = 'hidden';
