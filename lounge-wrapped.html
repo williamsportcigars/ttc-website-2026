@@ -210,6 +210,7 @@ body[data-tone=bg-mint] .bars i,body[data-tone=bg-gold] .bars i{background:var(-
 <div id="msg">Unwrapping the year…</div>
 
 <script src="/lounge-daily.js?v=20261231a"></script>
+<script src="/lounge-week.js?v=20270102a"></script>
 <script>
 (function(){
 var API = 'https://ttc-lounge-stats.williamsportcigars.workers.dev/lounge-wrapped';
@@ -229,8 +230,13 @@ var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 var MONL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 var DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 var DAYL = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-$('yr').textContent = YEAR + ' · Wrapped';
-document.title = 'Lycoming Cigar Authority · ' + YEAR + ' Wrapped';
+// This week's board slides (lounge-week.js): on the dates it covers, the board plays that day's set instead of the Wrapped loop.
+// Preview a day: ?week=1&day=2027-01-05
+var WEEK_DAY = /^\d{4}-\d{2}-\d{2}$/.test(qs.get('day') || '') ? qs.get('day') : (window.TTC_WEEK ? window.TTC_WEEK.localDay() : '');
+var WEEK = !!(window.TTC_WEEK && (EMBED || qs.get('week') === '1') && window.TTC_WEEK.has(WEEK_DAY));
+$('yr').textContent = WEEK ? window.TTC_WEEK.label(WEEK_DAY) : YEAR + ' · Wrapped';
+document.title = 'Lycoming Cigar Authority · ' + (WEEK ? 'Lounge board' : YEAR + ' Wrapped');
+if (WEEK) document.querySelector('.live').innerHTML = '<i></i>New on the board today';
 
 /* ---------- same rules as the customer Wrapped ---------- */
 var NOT_STICK = /^(visit|custom item|cotm club)$|clinic|tasting|ticket|event|gift|lighter|cutter|humidor|ashtray|poker|league|membership|butane|pouch|pipe tobacco|\bpipes?\b|\bpunch\b|\bcase\b|^(cigar )?box$|discount box/i;
@@ -570,6 +576,15 @@ function render(d){
   $('bars').innerHTML = slides.map(function(){ return '<span><i></i></span>'; }).join('');
   $('msg').hidden = true;
 }
+function renderWeek(){
+  loadedAt = Date.now();
+  slides = window.TTC_WEEK.build({leaves: leaves, esc: esc, fmt: fmt, count: count, pic: pic}, WEEK_DAY);
+  if (!slides.length) return false;
+  $('slides').innerHTML = slides.map(function(s){ return '<section class="slide ' + s.cls + '" aria-hidden="true">' + s.html + '</section>'; }).join('');
+  $('bars').innerHTML = slides.map(function(){ return '<span><i></i></span>'; }).join('');
+  $('msg').hidden = true;
+  return true;
+}
 function show(i){
   var els = $('slides').children;
   for (var k = 0; k < els.length; k++) {
@@ -590,6 +605,7 @@ function show(i){
 function next(){
   if (cur < slides.length - 1) return show(cur + 1);
   if (EMBED) { clearTimeout(timer); return done(); }
+  if (WEEK) return show(0);
   // end of the loop: pick up fresh numbers once an hour, then start over
   if (Date.now() - loadedAt > REFRESH) {
     load().then(function(d){ render(d); show(0); }).catch(function(){ show(0); });
@@ -629,6 +645,7 @@ function load(){
     .then(function(d){ if (!d || !d.cigars) throw new Error('bad'); try { localStorage.setItem(SAVE, JSON.stringify(d)); } catch (e) {} return d; }); });
 }
 function boot(){
+  if (WEEK && renderWeek()) { setTimeout(function(){ show(0); }, 200); return; }
   load().catch(function(){ var s = localStorage.getItem(SAVE); if (s) return JSON.parse(s); throw new Error('offline'); })
     .then(function(d){ render(d); setTimeout(function(){ show(0); }, 200); })
     .catch(function(){ if (EMBED) return done(); $('msg').textContent = 'Waiting for the numbers… retrying shortly.'; setTimeout(boot, 60000); });
